@@ -52,3 +52,15 @@
 .sot-hand-face .power-delta{font-size:.76em}
 .detail-card h3{font-size:20px;line-height:1.4}.detail-card .detail-power{font-size:16px}
 @media(max-height:520px){.sot-hand-face{height:232px;grid-template-rows:24px 34px minmax(34px,1fr) 23px 83px;padding:4px;gap:1px}.sot-hand-face .sot-cost{height:21px;width:21px;flex-basis:21px;font-size:15px}.sot-hand-face .sot-name{font-size:14px}.sot-hand-face .sot-power{font-size:15px}.sot-hand-face .sot-desc{font-size:12px;line-height:1.35;-webkit-line-clamp:4}.sot-hand-face .sot-type{font-size:10px}}
+
+/* 0.2.4: clearly visible enchantment foil, confined to illustration so labels stay readable. */
+.sot-enchanted{box-shadow:inset 0 0 0 2px var(--gem)}
+.sot-enchanted .hand-card-picture{border-color:var(--gem);box-shadow:0 0 7px var(--gem)}
+.sot-enchanted .sot-holo{display:block;z-index:1;opacity:.86;mix-blend-mode:screen;
+ background:linear-gradient(118deg,transparent 8%,#92d7ff38 20%,#ffb8ef60 29%,#fff1a17a 38%,transparent 48%,#9ef7df55 60%,#ab9bff45 73%,transparent 88%);
+ background-size:180% 180%;animation:foil-shift 5s ease-in-out infinite alternate}
+.sot-enchanted .sot-holo::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(122deg,transparent 0 15px,#fff4 16px,transparent 18px 31px);opacity:.25}
+.sot-enchanted .sot-gem{box-shadow:0 0 8px var(--gem),0 0 10px #bedfff55}
+.sot-enchanted:hover .sot-holo{opacity:1}
+@keyframes foil-shift{from{background-position:0% 0%}to{background-position:100% 80%}}
+@media(prefers-reduced-motion:reduce){.sot-enchanted .sot-holo{animation:none;background-position:45% 45%}}

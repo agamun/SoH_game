@@ -9,7 +9,7 @@
   "countsForVictory": true,
   "fireHealReduction": 0,
   "ruptureDamageIncrease": 0,
-  "passiveText": "残心：ターン開始時、練気×5のブロック。刀、そして息一つ：練気30以上で一閃。混乱で練気半減。",
+  "passiveText": "残心：ターン開始時、練気×5のブロック（1回の獲得上限40）。刀、そして息一つ：練気30以上で一閃。混乱で練気半減。",
   "phases": [
     {
       "name": "通常",

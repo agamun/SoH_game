@@ -139,3 +139,64 @@
 /* Make room for the forecast above tall enemy sprites, avoiding clipped timers. */
 .arena{height:auto;min-height:clamp(265px,38vh,390px);max-height:none}
 @media(max-height:520px){.arena{min-height:165px}}
+
+/* Explicit enemy detail affordance; whole forecast still opens the dialogue. */
+.forecast-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:4px}
+.forecast-name{min-width:0}
+.forecast-detail{flex:none;font-size:10px;font-weight:700;white-space:nowrap;padding:2px 4px;border:1px solid currentColor;border-radius:3px;background:#17171970}
+.forecast:hover .forecast-detail,.forecast:focus-visible .forecast-detail{background:#d5b77a;color:#211f1d;border-color:#d5b77a}
+#overlay aside.enemy-detail{display:block;text-align:left;inset:8vh auto auto 50%;transform:translateX(-50%);width:min(640px,94vw);max-height:82vh;color:#e8dfd0;background:#20282d}
+.enemy-detail-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.enemy-detail-head h2{font-size:24px;margin:0}
+.enemy-detail-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.enemy-detail-stats>div{display:grid;gap:4px;padding:9px;background:#181f23;border:1px solid #665843}
+.enemy-detail-stats small{color:#d6c6a6}.enemy-detail-stats strong{font-size:17px}
+.enemy-detail section{border-top:1px solid #685f4c;padding:10px 0}.enemy-detail h3{margin:0 0 6px;color:#e7c783;font-size:14px}
+#overlay .enemy-detail section p{margin:4px 0;padding:0;line-height:1.55}
+.enemy-detail>small{color:#abb6b7}
+.community-links{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.menuhead .community-links a{display:block;margin:0;padding:9px 12px;border:1px solid #807050;border-radius:5px;color:#e7c783;background:#272723}
+.community-content{max-width:760px;margin:20px auto;padding:0 10px}.community-tabs{display:flex;gap:10px;flex-wrap:wrap}.community-tabs a{padding:9px 12px;border:1px solid #8f7954;border-radius:5px;background:#22282b}
+.community-panel{scroll-margin-top:18px;padding:20px}.community-panel h2{color:#e7c783}.community-panel li{line-height:1.65}
+.community-submit{display:inline-block;padding:10px 16px;border-radius:5px;margin-top:8px}.community-pending{padding:10px 12px;border:1px solid #786c54;background:#332d24;color:#e4cfa9;font-size:13px}
+.community-note{color:#b5bdbd;font-size:13px;line-height:1.7}
+@media(max-width:720px){.forecast-detail{font-size:9px;padding:1px 3px}.enemy-detail-stats strong{font-size:14px}.community-panel{padding:14px}.menuhead .community-links{justify-content:center}}
+
+/* 0.2.4: simultaneous deck and inventory; no scrolling back and forth. */
+.beta-run:has(.deck-workspace){max-width:1440px;padding:clamp(8px,1.4vw,20px)}
+.visual-deck{padding:12px}
+.visual-deck .beta-head{gap:6px}
+.visual-deck .beta-head h2,.visual-deck .beta-head h3{margin:0}
+.deck-workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;align-items:start}
+.deck-side,.pool-side{min-width:0}
+.deck-workspace:not(:has(.pool-side)){grid-template-columns:minmax(0,1fr)}
+.deck-workspace .visual-deck-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:4px 0 8px}
+.pool-side{border-left:1px solid #78664b;padding-left:12px;position:sticky;top:8px}
+.pool-side .beta-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
+.pool-side h3,.pool-side label{grid-column:1/-1}
+.pool-side label{display:flex;align-items:center;gap:6px}
+.pool-side input{width:100%;min-width:0}
+.pool-side .visual-pool{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-height:min(65vh,680px);margin:6px 0 0;padding:5px;overscroll-behavior:contain;scrollbar-gutter:stable;background:#10171b;border:1px solid #5b5141;border-radius:5px}
+.deck-workspace .visual-card{padding:3px}
+.deck-workspace .visual-card .card{touch-action:none;cursor:grab}
+.deck-workspace .visual-card .card:active,.cardSlot .card:not(:disabled):active{cursor:grabbing}
+.deck-workspace .visual-card-tools{padding:2px;gap:2px}
+.deck-workspace .visual-card-tools button{font-size:11px;padding:3px 6px}
+.deck-workspace .visual-card .sot-hand-face{aspect-ratio:3/4;height:auto;min-height:166px;grid-template-rows:24px minmax(28px,auto) minmax(42px,1fr) 22px minmax(40px,auto);padding:3px;gap:1px}
+.deck-workspace .sot-hand-face .sot-name{font-size:12px;padding:2px;min-height:28px}
+.deck-workspace .sot-hand-face .sot-type{font-size:10px;gap:2px}
+.deck-workspace .sot-hand-face .sot-cost{width:20px;height:20px;flex-basis:20px;font-size:14px}
+.deck-workspace .sot-hand-face .sot-desc{font-size:10.5px;line-height:1.25;-webkit-line-clamp:3;max-height:42px;padding:3px}
+.deck-workspace .sot-hand-face .sot-power{font-size:13px}
+.deck-workspace .sot-hand-face .sot-gem{flex-basis:12px;height:12px}
+.deck-workspace .deck-analysis{margin:8px 0;padding:8px}
+.cardSlot .card{touch-action:none;cursor:grab}
+.card-drag-ghost{position:fixed;z-index:10000;pointer-events:none;transform:translate(-50%,-45%) rotate(-3deg);filter:drop-shadow(0 13px 15px #000c);opacity:.93;border:2px solid #c3a46d;border-radius:7px;overflow:hidden;will-change:left,top}
+.card-drag-ghost .sot-hand-face{height:clamp(175px,28vh,265px);grid-template-rows:24px 30px minmax(42px,1fr) 22px 54px;gap:1px;padding:3px}
+.card-drag-ghost .sot-name{font-size:13px}.card-drag-ghost .sot-desc{font-size:11px;-webkit-line-clamp:3}
+.card-drag-ghost.valid-drop{border-color:#ffe8a0;filter:drop-shadow(0 0 12px #eac26a)}
+.drag-origin{opacity:.43!important}
+.drop-ready{outline:3px solid #f2d38c!important;outline-offset:2px;box-shadow:0 0 18px #f2ca7677!important;border-radius:6px}
+.drag-playing .combatant:not(.dead){outline:1px dashed #cfbc8477;outline-offset:2px}
+@media(max-width:1120px){.pool-side .visual-pool{grid-template-columns:repeat(2,minmax(0,1fr))}.deck-workspace{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}}
+@media(max-width:820px){.deck-workspace{grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:8px}.deck-workspace .visual-deck-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pool-side{padding-left:6px}.deck-workspace .sot-hand-face .sot-type .concepts{display:none}.deck-workspace .visual-card .sot-hand-face{min-height:158px}}
+@media(max-width:520px){.deck-workspace .visual-deck-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pool-side .visual-pool{grid-template-columns:minmax(0,1fr);max-height:70vh}.pool-side .beta-head{grid-template-columns:1fr 1fr}.pool-side select{grid-column:1/-1}.deck-workspace .visual-card-tools small{display:none}}

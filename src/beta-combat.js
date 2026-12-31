@@ -26,7 +26,7 @@ function grand(b,e){e.grand=3;e.grandUnlocked=true;e.grandTurn=b.turn;ki(e,10);b
 export function bossSpawn(b,e){switch(bossId(e)){case'E106':e.burn=10;e.wax=0;break;case'E104':e.offense=0;e.defense=0;e.grand=0;break;case'E103':e.ether=0;break}}
 export function bossBattleStart(b){for(const e of [...b.alive()])if(bossId(e)==='E105')summon(b,e)}
 export function bossTurnStart(b,e){
- if(bossId(e)==='E101')e.block+=5*(e.ki||0);
+ if(bossId(e)==='E101')e.block+=Math.min(40,5*(e.ki||0));
  if(bossId(e)==='E105'){summon(b,e);e.hungerNext&&addModifier(e,'damageBonus',e.hungerNext,1,b.turn);e.hungerNext=0;e.hungerHeal=0;e.hungerTimes=0}
  if(bossId(e)==='E104'){e.offense=e.defense=0;e.lockEnd=null;if(e.grand&&e.grandTurn<b.turn){e.grand--;if(!e.grand)e.ki=0}}
 }
