@@ -11,10 +11,14 @@ export function swordWarning(e){
  if(['皐月一閃','殺気一閃'].includes(e.plan?.name))return 'planned';
  return (e.ki??0)>=30?'charged':'';
 }
+export function enemyActionLabel(e,a){
+ if(a?.kind==='defense'&&typeof a.power==='number'&&(e?.def?.blockGainPct??100)!==100)return '盾 '+Math.floor(a.power*e.def.blockGainPct/100)+'（獲得補正込み）';
+ return attackLabel(a);
+}
 export function forecastLabel(e){
  if(e.finaleReduction&&e.plan?.name==='フィナーレ')return Math.max(0,e.plan.power-e.finaleReduction)+'% × '+e.plan.hits;
  if(e.def?.id==='E101'&&['皐月一閃','殺気一閃'].includes(e.plan?.name))return '威力 '+(e.plan.power+(e.ki??0))+' × '+e.plan.hits+'（練気込み）';
- return attackLabel(e.plan);
+ return enemyActionLabel(e,e.plan);
 }
 export function forecastMarkup(e,i){
  const m=forecastModel(e);
@@ -32,5 +36,5 @@ export function pocketMarkup(items,slot){
 export function enemyDetailMarkup(e,end=null){
  const m=forecastModel(e),phase=e.def.phases[e.phaseIndex]?.name??'通常';
  const label=forecastLabel(e),warning=swordWarning(e);
- return '<aside class="enemy-detail" role="dialog" aria-modal="true" aria-label="'+esc(e.name)+'の詳細"><div class="enemy-detail-head"><h2>'+esc(e.name)+'</h2><button data-action="close" class="primary">閉じる</button></div><div class="enemy-detail-stats"><div><small>HP</small><strong>'+e.hp+' / '+e.maxHp+'</strong></div><div><small>混乱耐性</small><strong>'+e.st+' / '+e.maxSt+'</strong></div><div><small>ブロック</small><strong>'+e.block+(e.blockLimit?' / '+e.blockLimit:'')+'</strong></div></div><section><h3>現在の行動予告</h3><p>'+esc(phase)+'：'+esc(e.plan?.name??'待機')+' · '+esc(label)+(e.bellFlip?' · 反転':'')+'</p><p>'+(m.stun?'混乱 '+e.stun.toFixed(1)+' 秒':m.seconds.toFixed(1)+' 秒後に行動')+'</p>'+(warning?'<p class="sword-warning">'+(warning==='planned'?'一閃の表示威力は現在の練気込み。ブロックや補正適用前の値です。':'現在の行動後、一閃が選択される可能性があります。')+'</p>':'')+'</section>'+(end?'<section><h3>ターン終了時行動</h3><p>'+esc(end.name)+' · '+esc(attackLabel(end))+'</p></section>':'')+'<section><h3>固有パッシブ</h3><p>'+esc(e.def.passiveText||'なし')+'</p><p>'+esc(e.def.immune?'混乱無効。':'混乱中は通常行動をスキップ。')+'</p></section><small>詳細を開いている間、戦闘時間は停止します。</small></aside>';
+ return '<aside class="enemy-detail" role="dialog" aria-modal="true" aria-label="'+esc(e.name)+'の詳細"><div class="enemy-detail-head"><h2>'+esc(e.name)+'</h2><button data-action="close" class="primary">閉じる</button></div><div class="enemy-detail-stats"><div><small>HP</small><strong>'+e.hp+' / '+e.maxHp+'</strong></div><div><small>混乱耐性</small><strong>'+e.st+' / '+e.maxSt+'</strong></div><div><small>ブロック</small><strong>'+e.block+(e.blockLimit?' / '+e.blockLimit:'')+'</strong></div></div><section><h3>現在の行動予告</h3><p>'+esc(phase)+'：'+esc(e.plan?.name??'待機')+' · '+esc(label)+(e.bellFlip?' · 反転':'')+'</p><p>'+(m.stun?'混乱 '+e.stun.toFixed(1)+' 秒':m.seconds.toFixed(1)+' 秒後に行動')+'</p>'+(warning?'<p class="sword-warning">'+(warning==='planned'?'一閃の表示威力は現在の練気込み。ブロックや補正適用前の値です。':'現在の行動後、一閃が選択される可能性があります。')+'</p>':'')+'</section>'+(end?'<section><h3>ターン終了時行動</h3><p>'+esc(end.name)+' · '+esc(enemyActionLabel(e,end))+'</p></section>':'')+'<section><h3>固有パッシブ</h3><p>'+esc(e.def.passiveText||'なし')+'</p><p>'+esc(e.def.immune?'混乱無効。':'混乱中は通常行動をスキップ。')+'</p></section><small>詳細を開いている間、戦闘時間は停止します。</small></aside>';
 }

@@ -37,10 +37,10 @@ test('screen controller updates mode and attempts mobile fullscreen once',async(
  click('data-action');await new Promise(r=>setImmediate(r));assert.equal(requests,1);
  assert.match(screenButton(),/data-screen-toggle/);
 });
-test('public pages load responsive css last and the deck pool is not a battle aside',()=>{
+test('public pages load responsive css before 0.3 design overrides and the deck pool is not a battle aside',()=>{
  const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8');
  for(const f of ['index.html','codex.html','community.html']){
-  assert.match(read(f),/viewport-fit=cover/);assert.match(read(f),/responsive\.css"><\/head>/);
+  assert.match(read(f),/viewport-fit=cover/);assert.match(read(f),/responsive\.css"><link rel="stylesheet" href="\/src\/v03\.css"><\/head>/);
  }
  const ui=read('src/run-ui.js'),css=read('src/responsive.css');
  assert.match(ui,/<section class="pool-side"/);assert.doesNotMatch(ui,/<aside class="pool-side"/);

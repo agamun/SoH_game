@@ -26,7 +26,7 @@ function grand(b,e){e.grand=3;e.grandUnlocked=true;e.grandTurn=b.turn;ki(e,10);b
 export function bossSpawn(b,e){switch(bossId(e)){case'E106':e.burn=10;e.wax=0;break;case'E104':e.offense=0;e.defense=0;e.grand=0;break;case'E103':e.ether=0;break}}
 export function bossBattleStart(b){for(const e of [...b.alive()])if(bossId(e)==='E105')summon(b,e)}
 export function bossTurnStart(b,e){
- if(bossId(e)==='E101')e.block+=Math.min(40,5*(e.ki||0));
+ if(bossId(e)==='E101')e.block+=Math.min(30,2*(e.ki||0));
  if(bossId(e)==='E105'){summon(b,e);e.hungerNext&&addModifier(e,'damageBonus',e.hungerNext,1,b.turn);e.hungerNext=0;e.hungerHeal=0;e.hungerTimes=0}
  if(bossId(e)==='E104'){e.offense=e.defense=0;e.lockEnd=null;if(e.grand&&e.grandTurn<b.turn){e.grand--;if(!e.grand)e.ki=0}}
 }
@@ -54,7 +54,7 @@ export function bossDamage(b,a,attacker,hp,oldBlock,normal){if(!normal)return;if
 function spend(b,e,n){if(e.ether>=n){ether(e,-n);return true}b.direct(e,10,'霊電回路の誤作動',e);e.buffs=(e.buffs||[]).filter(x=>x.source!=='misfire');e.buffs.push({key:'damageTakenPct',amount:20,expires:b.turn+1,source:'misfire'});return false}
 export function bossBefore(b,e,a){const n=a.name;let fixed=0,hpPct=0,shieldFactor=1,extraSt=0,amp=false;let power=a.power;
  switch(n){
- case'呼吸法':ki(e,2);b.heal(e,10);break;case'精神統一':ki(e,4);break;case'深手の呼吸':b.direct(e,20,n,e);ki(e,5);break;
+ case'呼吸法':ki(e,2);b.heal(e,5);break;case'精神統一':ki(e,4);break;case'深手の呼吸':b.direct(e,20,n,e);ki(e,5);break;
  case'真空':if((e.ki||0)>=3){ki(e,-3);hpPct=50}break;case'閃':fixed+=Math.min(3,Math.floor((e.ki||0)/10));break;
  case'皐月一閃':fixed+=e.ki||0;e.ki=Math.min(e.ki,10);break;case'殺気一閃':fixed+=e.ki||0;e.ki=0;break;
  case'霊電連撃':if(spend(b,e,2))fixed+=2;ether(e,4);break;case'霊的スパーク':ether(e,2);break;case'キネティックシールド':e.kinetic=true;break;case'外部給電':ether(e,5);break;case'アークディスチャージ':amp=spend(b,e,5);break;case'回路再接続':if(e.ether<=3)ether(e,3);break;case'強制通電':b.applyBurn(e,5);ether(e,4);break;case'位相貫通':if(spend(b,e,3))hpPct=80;break;case'ディメンションハンド':if(spend(b,e,8))fixed+=5;break;case'電導磁力フィールド':power=e.ether*10;e.ether=0;e.fieldTurn=b.turn+1;break;
@@ -63,7 +63,7 @@ export function bossBefore(b,e,a){const n=a.name;let fixed=0,hpPct=0,shieldFacto
  case'焼け付く翼':b.applyBurn(e,5);break;case'溶解':b.applyBurn(e,8);break;case'蠟外殻':power+=e.burn;break;case'燃羽':b.applyBurn(e,10);break;case'灰燼':b.applyBurn(e,8);break;case'凝固':e.burn=Math.floor(e.burn/2);break;case'再生':b.heal(e,e.wax||0);e.wax=0;break;case'メルトダウン':b.direct(e,30,n,e);break;
  }
  if(a.kind==='attack'){if(e.rivalNext){fixed+=e.rivalNext;e.rivalNext=0}if(e.grand)fixed+=2;if(bossId(e)==='E106')fixed+=Math.min(3,Math.floor(e.burn/10))}
- return {power,fixed,hpPct,shieldFactor,extraSt,amp};
+ return {power,fixed,hpPct:hpPct+(a.hpDamagePct??0),shieldFactor,extraSt,amp};
 }
 export function bossOnHit(b,e,a,r,meta){const t=b.self,n=a.name;if(bossId(e)==='E103'){const v=Math.min(t.vibration,2),et=Math.min(t.ether,2);t.vibration-=v;t.ether-=et;ether(e,v+et)}
  switch(n){case'抜刀':if(r.hp)ki(e,2);break;case'閃':if(e.ki<=20)ki(e,1);break;case'減衰の烙印':mark(b,'減衰');break;case'苦痛の烙印':mark(b,'苦痛');break;case'脆弱の烙印':mark(b,'脆弱');break;case'渇望の烙印':mark(b,'渇望');break;case'無作為の烙印':mark(b,random(b,markNames));gainStatus(t,'ruptureCount',5);break;case'穿孔':if(r.hp)gainStatus(t,'rupture',4);break;case'刻印の摘出':b.damage(t,t.rupture,false,n,e);clearMark(b);t.rupture=Math.floor(t.rupture/2);break;case'アークディスチャージ':if(meta.amp)b.applyBurn(t,2);break;

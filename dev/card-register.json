@@ -929,6 +929,16 @@
       "hits": 2,
       "limit": 3,
       "note": "ベータ追加・仮イラスト"
+    },
+    {
+      "id": "C125",
+      "name": "血気循環",
+      "type": "defense",
+      "cost": 1,
+      "basePower": 12,
+      "hits": 1,
+      "limit": 3,
+      "note": "0.2.7：破裂の回復・防御支援。敵を選択して使用。"
     }
   ],
   "pending": [

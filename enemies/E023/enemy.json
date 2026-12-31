@@ -9,7 +9,7 @@
   "countsForVictory": true,
   "fireHealReduction": 0,
   "ruptureDamageIncrease": 0,
-  "passiveText": "探索用ベータ調整個体。",
+  "passiveText": "屈折射撃：基礎威力4。ブロックを通過したHPダメージのみ+400%（5倍）。無防備なら20、ブロック4で完全防御可能（他の補正がない場合）。",
   "phases": [
     {
       "name": "通常",
@@ -17,28 +17,30 @@
       "mode": "fixed",
       "actions": [
         {
-          "name": "連続攻撃",
+          "name": "屈折射撃",
           "kind": "attack",
-          "power": 10,
+          "power": 4,
           "powerMode": "flat",
-          "hits": 3,
+          "hits": 1,
           "period": 18,
           "guaranteed": false,
           "condition": null,
-          "effects": []
+          "effects": [],
+          "hpDamagePct": 400
         }
       ],
       "endActions": [
         {
-          "name": "連続攻撃",
+          "name": "狙撃",
           "kind": "attack",
-          "power": 10,
+          "power": 4,
           "powerMode": "flat",
-          "hits": 3,
+          "hits": 1,
           "period": 18,
           "guaranteed": false,
           "condition": null,
-          "effects": []
+          "effects": [],
+          "hpDamagePct": 400
         }
       ]
     }

@@ -8,18 +8,18 @@ import {bossTurnStart,hardStart} from '../src/beta-combat.js';
 import {Battle} from '../src/battle.js';
 import {normalize} from '../src/rules.js';
 const def=JSON.parse(fs.readFileSync(new URL('../enemies/E101/enemy.json',import.meta.url)));
-test('E101 carries at most 50 block from every assignment, other enemies unchanged',()=>{
- const e=enemyActor(def);assert.equal(e.blockLimit,50);
- e.block=48;e.block+=30;assert.equal(e.block,50);e.block-=17;assert.equal(e.block,33);
- e.ki=40;bossTurnStart({},e);assert.equal(e.block,50);
- e.block=0;hardStart({self:{},hardships:{enemy:[4]},turn:1},e,true);assert.equal(e.block,50);
+test('E101 carries at most 30 block with reduced gains from every assignment, other enemies unchanged',()=>{
+ const e=enemyActor(def);assert.equal(e.blockLimit,30);
+ e.block+=40;assert.equal(e.block,30);e.block-=17;assert.equal(e.block,13);e.block+=8;assert.equal(e.block,19);
+ e.ki=40;bossTurnStart({},e);assert.equal(e.block,30);
+ e.block=0;hardStart({self:{},hardships:{enemy:[4]},turn:1},e,true);assert.equal(e.block,30);
  const other=enemyActor(legacyEnemies[0]);other.block=90;assert.equal(other.block,90);
 });
 test('E101 defense caps actual block gain and reports the cap in passive text',()=>{
  const c=normalize({id:'C001',name:'試験',type:'attack',basePower:1,cost:0});
  const b=new Battle([c],['C001'],1,true,()=>0,{catalog:[def],ids:['E101']});
- const e=b.enemies[0];e.block=48;b.enemyHit(e,def.phases[0].actions.find(a=>a.name==='呼吸法'));
- assert.equal(e.block,50);assert.match(def.passiveText,/保有上限は50/);
+ const e=b.enemies[0];e.block+=40;e.block-=2;b.enemyHit(e,def.phases[0].actions.find(a=>a.name==='呼吸法'));
+ assert.equal(e.block,30);assert.match(def.passiveText,/保有上限は30/);
 });
 test('all guide links refer to unique valid entries; all sections are rendered',()=>{
  assert.equal(new Set(terms.map(t=>t.id)).size,terms.length);

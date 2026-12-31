@@ -1,0 +1,31 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "if",
+        "condition": {
+          "left": {
+            "stat": "rupture",
+            "target": "target"
+          },
+          "cmp": ">=",
+          "right": 10
+        },
+        "then": [
+          {
+            "op": "heal",
+            "target": "self",
+            "amount": 3
+          }
+        ],
+        "else": []
+      },
+      {
+        "op": "ruptureCount",
+        "target": "target",
+        "amount": 2
+      }
+    ]
+  }
+]

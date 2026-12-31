@@ -1,0 +1,25 @@
+{
+  "id": "C125",
+  "name": "血気循環",
+  "type": "defense",
+  "target": "target",
+  "cost": 1,
+  "basePower": 12,
+  "hits": 1,
+  "copyLimit": 3,
+  "tags": [
+    "破裂"
+  ],
+  "draw": 0,
+  "energy": 0,
+  "exhaust": false,
+  "generatedOnly": false,
+  "descriptionMode": "manual",
+  "description": "使用時、対象の破裂威力が10以上なら、体力を3回復する。対象に破裂回数2を付与する。",
+  "visual": {
+    "motion": "gauntlet_guard",
+    "effect": "rupture",
+    "duration": 480
+  },
+  "descriptionSignature": "v2-457f1ca2"
+}
