@@ -1,0 +1,568 @@
+{
+  "id": "E005",
+  "name": "楽器ギミック試験体",
+  "kind": "boss",
+  "hp": 200,
+  "stagger": 35,
+  "block": 0,
+  "immune": true,
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "混乱無効。混乱耐性が0になるたび3ターン被ダメージ+2（重複）。鐘のHP0でボスに鳴動、予告された変調・バフの対象を反転。HP30%まで第1〜3楽章を循環。ダ・カーポで双方HP50回復、摩耗していく旋律（戦闘中被ダメージ+2）。第4楽章は割合フィナーレ。数値は暫定。",
+  "phases": [
+    {
+      "name": "第一〜第三楽章",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "チューニング",
+          "kind": "attack",
+          "power": 6,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "vibration",
+              "amount": 6,
+              "target": "self"
+            },
+            {
+              "op": "vibrationCount",
+              "amount": 2,
+              "target": "self"
+            }
+          ]
+        },
+        {
+          "name": "アダージョ",
+          "kind": "attack",
+          "power": 7,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "vibration",
+              "amount": 7,
+              "target": "player"
+            },
+            {
+              "op": "vibrationCount",
+              "amount": 2,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "name": "小休止",
+          "kind": "defense",
+          "power": {
+            "math": "+",
+            "left": 8,
+            "right": {
+              "stat": "vibration",
+              "target": "self"
+            }
+          },
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "アッチェレランド",
+          "kind": "skill",
+          "power": 0,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "damageBonus",
+              "amount": 3,
+              "target": "self",
+              "duration": 2
+            }
+          ]
+        },
+        {
+          "name": "舞台調律",
+          "kind": "attack",
+          "power": 4,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "vibration",
+              "amount": 3,
+              "target": "self"
+            },
+            {
+              "op": "vibrationCount",
+              "amount": 2,
+              "target": "self"
+            }
+          ]
+        },
+        {
+          "name": "トレモロ",
+          "kind": "attack",
+          "power": 7,
+          "powerMode": "flat",
+          "hits": 2,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "vibration",
+              "amount": -5,
+              "target": "self"
+            },
+            {
+              "op": "vibration",
+              "amount": 10,
+              "target": "player"
+            },
+            {
+              "op": "vibrationCount",
+              "amount": 3,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "name": "スタッカート",
+          "kind": "attack",
+          "power": 16,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "burst",
+              "amount": 1,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "name": "スフォルツァンド",
+          "kind": "attack",
+          "power": 22,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "modulate",
+              "amount": 0,
+              "target": "player",
+              "mode": "break",
+              "when": "onHit"
+            }
+          ]
+        },
+        {
+          "name": "ピウ・アジタート",
+          "kind": "skill",
+          "power": 0,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "vibration",
+              "amount": 5,
+              "target": "player"
+            },
+            {
+              "op": "vibrationCount",
+              "amount": 1,
+              "target": "player"
+            },
+            {
+              "op": "modulate",
+              "amount": 0,
+              "target": "player",
+              "mode": "break"
+            }
+          ]
+        },
+        {
+          "name": "舞台調律",
+          "kind": "attack",
+          "power": 4,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "vibration",
+              "amount": 3,
+              "target": "self"
+            },
+            {
+              "op": "vibrationCount",
+              "amount": 2,
+              "target": "self"
+            }
+          ]
+        },
+        {
+          "name": "結晶の楽節",
+          "kind": "skill",
+          "power": 0,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "vibration",
+              "amount": 5,
+              "target": "player"
+            },
+            {
+              "op": "vibrationCount",
+              "amount": 2,
+              "target": "player"
+            },
+            {
+              "op": "modulate",
+              "amount": 0,
+              "target": "player",
+              "mode": "crystal"
+            }
+          ]
+        },
+        {
+          "name": "トレモロ",
+          "kind": "attack",
+          "power": 7,
+          "powerMode": "flat",
+          "hits": 2,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "vibration",
+              "amount": -5,
+              "target": "self"
+            },
+            {
+              "op": "vibration",
+              "amount": 10,
+              "target": "player"
+            },
+            {
+              "op": "vibrationCount",
+              "amount": 3,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "name": "アダージョ",
+          "kind": "attack",
+          "power": 7,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "vibration",
+              "amount": 7,
+              "target": "player"
+            },
+            {
+              "op": "vibrationCount",
+              "amount": 2,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "name": "不協和の楽節",
+          "kind": "skill",
+          "power": 0,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "vibration",
+              "amount": 5,
+              "target": "player"
+            },
+            {
+              "op": "vibrationCount",
+              "amount": 2,
+              "target": "player"
+            },
+            {
+              "op": "modulate",
+              "amount": 0,
+              "target": "player",
+              "mode": "dissonance"
+            }
+          ]
+        },
+        {
+          "name": "舞台調律",
+          "kind": "attack",
+          "power": 4,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "vibration",
+              "amount": 3,
+              "target": "self"
+            },
+            {
+              "op": "vibrationCount",
+              "amount": 2,
+              "target": "self"
+            }
+          ]
+        },
+        {
+          "name": "ダ・カーポ",
+          "kind": "defense",
+          "power": 30,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "heal",
+              "amount": 50,
+              "target": "self"
+            },
+            {
+              "op": "heal",
+              "amount": 50,
+              "target": "player"
+            },
+            {
+              "op": "vibrationCount",
+              "amount": 3,
+              "target": "self"
+            },
+            {
+              "op": "damageTaken",
+              "amount": 2,
+              "target": "self",
+              "duration": 999999
+            }
+          ]
+        }
+      ],
+      "endActions": [
+        {
+          "name": "舞台調律",
+          "kind": "attack",
+          "power": 4,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "vibrationCount",
+              "amount": 1,
+              "target": "self"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "第四楽章",
+      "threshold": 30,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "フィナーレ",
+          "kind": "attack",
+          "power": 20,
+          "powerMode": "percent",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "スモルツァンド",
+          "kind": "attack",
+          "power": 8,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "damageDealtPct",
+              "amount": -50,
+              "target": "self",
+              "duration": 1
+            }
+          ]
+        },
+        {
+          "name": "モルト・トレモロ",
+          "kind": "attack",
+          "power": 10,
+          "powerMode": "flat",
+          "hits": 3,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "vibration",
+              "amount": 12,
+              "target": "player"
+            },
+            {
+              "op": "vibrationCount",
+              "amount": 3,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "name": "モルト・スタッカート",
+          "kind": "attack",
+          "power": 23,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "burst",
+              "amount": 1,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "name": "モルト・アダージョ",
+          "kind": "attack",
+          "power": 12,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "vibration",
+              "amount": 10,
+              "target": "player"
+            },
+            {
+              "op": "vibrationCount",
+              "amount": 3,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "name": "モルト・アッチェレランド",
+          "kind": "attack",
+          "power": 7,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "damageBonus",
+              "amount": 3,
+              "target": "self",
+              "duration": 999999
+            }
+          ]
+        },
+        {
+          "name": "フィナーレ",
+          "kind": "attack",
+          "power": 20,
+          "powerMode": "percent",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "終了時攻撃",
+          "kind": "attack",
+          "power": 5,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "trigger": "onStagger",
+      "effects": [
+        {
+          "op": "damageTaken",
+          "amount": 2,
+          "target": "self",
+          "duration": 3
+        }
+      ]
+    }
+  ]
+}

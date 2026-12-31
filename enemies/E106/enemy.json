@@ -1,0 +1,146 @@
+{
+  "id": "E106",
+  "name": "蠟の不死鳥",
+  "hp": 500,
+  "stagger": 120,
+  "block": 0,
+  "immune": false,
+  "kind": "boss",
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "戦闘開始時火傷10。実際に受けた火傷ダメージを残蠟として蓄積、上限100。50以上で再生（全消費）。自身の火傷ダメージで混乱ダメージ半分、火傷10ごと攻撃+1（最大3）。火傷30以上でメルトダウン：自傷30、火傷半減、混乱30、次ターン被ダメージ+20%、ブロック獲得半減。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "random",
+      "actions": [
+        {
+          "name": "火の粉",
+          "power": 3,
+          "hits": 3,
+          "kind": "attack",
+          "period": 12,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "焼け付く翼",
+          "power": 8,
+          "hits": 2,
+          "kind": "attack",
+          "period": 12,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "溶解",
+          "power": 20,
+          "hits": 1,
+          "kind": "defense",
+          "period": 12,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "蠟外殻",
+          "power": 15,
+          "hits": 1,
+          "kind": "defense",
+          "period": 12,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "灼熱嘴",
+          "power": 15,
+          "hits": 1,
+          "kind": "attack",
+          "period": 12,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "燃羽",
+          "power": 2,
+          "hits": 5,
+          "kind": "attack",
+          "period": 12,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "灰燼",
+          "power": 15,
+          "hits": 1,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "輪舞",
+          "power": 5,
+          "hits": 4,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "凝固",
+          "power": 35,
+          "hits": 1,
+          "kind": "defense",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "再生",
+          "power": 0,
+          "hits": 1,
+          "kind": "defense",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "メルトダウン",
+          "power": 50,
+          "hits": 1,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

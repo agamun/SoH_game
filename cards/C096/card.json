@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C096",
+  "name": "ジャストガード",
+  "cost": 1,
+  "basePower": 5,
+  "hits": 1,
+  "draw": 0,
+  "energy": 0,
+  "type": "defense",
+  "target": "self",
+  "copyLimit": 1,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "コア・要塞"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "gauntlet_guard",
+    "effect": "core",
+    "duration": 440
+  }
+}

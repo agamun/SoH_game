@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C016",
+  "name": "夜を耐え抜く",
+  "cost": 1,
+  "basePower": 15,
+  "hits": 1,
+  "draw": 1,
+  "energy": 0,
+  "type": "defense",
+  "target": "self",
+  "copyLimit": 3,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "唯一"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "sword_guard",
+    "effect": "shield",
+    "duration": 440
+  }
+}

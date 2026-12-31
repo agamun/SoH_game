@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C116",
+  "name": "損切り",
+  "cost": 1,
+  "basePower": 8,
+  "hits": 1,
+  "draw": 0,
+  "energy": 0,
+  "type": "defense",
+  "target": "self",
+  "copyLimit": 3,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "操作"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "使用時、このターンに捨てたカード1枚につき威力+2（最大+10）。\n捨てられた時、ブロック値4を獲得する。",
+  "descriptionMode": "manual",
+  "descriptionSignature": "v2-1a2482ea",
+  "visual": {
+    "motion": "gauntlet_guard",
+    "effect": "shield",
+    "duration": 440
+  }
+}

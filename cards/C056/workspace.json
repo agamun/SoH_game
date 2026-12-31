@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "afterBase",
+      "actions": [
+        {
+          "op": "turnBlockBonus",
+          "target": "self",
+          "amount": 4
+        }
+      ]
+    }
+  ]
+}

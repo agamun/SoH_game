@@ -1,0 +1,36 @@
+[
+  {
+    "trigger": "afterBase",
+    "actions": [
+      {
+        "op": "if",
+        "condition": {
+          "left": {
+            "stat": "ether",
+            "target": "self"
+          },
+          "cmp": ">=",
+          "right": 3
+        },
+        "then": [
+          {
+            "op": "consumeEther",
+            "target": "self",
+            "amount": 3
+          },
+          {
+            "op": "draw",
+            "target": "self",
+            "amount": 2
+          },
+          {
+            "op": "ether",
+            "target": "self",
+            "amount": 4
+          }
+        ],
+        "else": []
+      }
+    ]
+  }
+]

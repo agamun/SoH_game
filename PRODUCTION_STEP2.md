@@ -1,0 +1,1 @@
+0.1.8: card visual metadata, sprite selection, duration, CSS effects. Existing cards use automatic poses unless edited. No browser visual verification. Audio, backgrounds, boss completion and multi-hit animation sequencing remain pending.

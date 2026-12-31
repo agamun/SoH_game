@@ -1,0 +1,11 @@
+// Build only static public client files. No editor/write API, no secrets.
+import fs from 'node:fs/promises';import path from 'node:path';import {fileURLToPath} from 'node:url';import {normalize,validate} from './src/rules.js';import {validateEnemy} from './src/enemy-rules.js';
+const root=path.dirname(fileURLToPath(import.meta.url)),dist=path.join(root,'dist');const read=async p=>JSON.parse(await fs.readFile(path.join(root,p),'utf8'));await fs.rm(dist,{recursive:true,force:true});await fs.mkdir(path.join(dist,'api'),{recursive:true});let cards=[],enemies=[];
+for(const name of await fs.readdir(path.join(root,'cards'))){if(!/^C\d+$/.test(name))continue;const c=normalize(await read('cards/'+name+'/card.json'),await read('cards/'+name+'/effects.json'));validate(c);cards.push(c)}
+for(const name of await fs.readdir(path.join(root,'enemies'))){if(!/^E\d+$/.test(name))continue;const e=await read('enemies/'+name+'/enemy.json');validateEnemy(e);enemies.push(e)}
+await fs.writeFile(path.join(dist,'api/cards.json'),JSON.stringify({cards,errors:[]}));await fs.writeFile(path.join(dist,'api/enemies.json'),JSON.stringify({enemies,errors:[]}));
+await fs.cp(path.join(root,'assets'),path.join(dist,'assets'),{recursive:true});await fs.mkdir(path.join(dist,'src'));
+const excluded=/^(editor|enemy-editor|qa)\./;
+for(const f of await fs.readdir(path.join(root,'src'))){if(excluded.test(f))continue;let data=await fs.readFile(path.join(root,'src',f),'utf8');data=data.replaceAll("'/api/cards'","'/api/cards.json'").replaceAll("'/api/enemies'","'/api/enemies.json'");if(f==='game.js'){data=data.replace('<a href="/editor.html">カードエディター</a><a href="/enemy-editor.html">敵エディター</a><a href="/qa.html">カード・敵検証ラボ</a>','').replace('<a href="/editor.html" id="devLink">DEV</a>','');}if(f==='game.css')data+='\n.menu>.setup{display:none}.menu{grid-template-columns:1fr;justify-items:center}.menuhead{text-align:center}';await fs.writeFile(path.join(dist,'src',f),data);}
+for(const f of ['index.html','codex.html'])await fs.copyFile(path.join(root,f),path.join(dist,f));await fs.writeFile(path.join(dist,'_headers'),'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n');
+console.log('Static build: dist/ ('+cards.length+' cards, '+enemies.length+' enemy definitions)');

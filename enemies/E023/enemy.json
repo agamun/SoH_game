@@ -1,0 +1,47 @@
+{
+  "id": "E023",
+  "name": "屈折射撃スナイパー",
+  "kind": "elite",
+  "hp": 140,
+  "stagger": 70,
+  "block": 0,
+  "immune": false,
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "探索用ベータ調整個体。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "連続攻撃",
+          "kind": "attack",
+          "power": 10,
+          "powerMode": "flat",
+          "hits": 3,
+          "period": 18,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "連続攻撃",
+          "kind": "attack",
+          "power": 10,
+          "powerMode": "flat",
+          "hits": 3,
+          "period": 18,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

@@ -1,0 +1,135 @@
+{
+  "id": "E102",
+  "name": "刻印師",
+  "hp": 300,
+  "stagger": 80,
+  "block": 0,
+  "immune": false,
+  "kind": "boss",
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "刻印は排他、2ターン。更新・消滅時に効果。減衰：与被ダメージ-30%、終了時破裂回数+10。苦痛：+30%、終了時破裂+5。脆弱：ブロック獲得半減、終了時混乱ダメージと被ダメージ+2。渇望：開始エネルギー+1、ドロー-1、終了時破裂2・回数3。破裂30以上かつ刻印があれば摘出。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "random",
+      "actions": [
+        {
+          "name": "減衰の烙印",
+          "power": 8,
+          "hits": 1,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "苦痛の烙印",
+          "power": 10,
+          "hits": 1,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "脆弱の烙印",
+          "power": 6,
+          "hits": 1,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "渇望の烙印",
+          "power": 8,
+          "hits": 1,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "穿孔",
+          "power": 8,
+          "hits": 1,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "異形の乱舞",
+          "power": 2,
+          "hits": 5,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "這い寄る触手",
+          "power": 4,
+          "hits": 3,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "閉錠",
+          "power": 15,
+          "hits": 1,
+          "kind": "defense",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "刻印の摘出",
+          "power": 10,
+          "hits": 1,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "無作為の烙印",
+          "power": 5,
+          "hits": 1,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

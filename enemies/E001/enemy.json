@@ -1,0 +1,47 @@
+{
+  "id": "E001",
+  "name": "シャドウ",
+  "kind": "normal",
+  "hp": 25,
+  "stagger": 15,
+  "block": 0,
+  "immune": false,
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "通常攻撃",
+          "kind": "attack",
+          "power": 12,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "通常攻撃",
+          "kind": "attack",
+          "power": 12,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

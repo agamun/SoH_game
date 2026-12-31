@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "afterUse",
+      "actions": [
+        {
+          "op": "nextTurnCard",
+          "target": "self",
+          "amount": 1,
+          "cardId": "C106"
+        }
+      ]
+    }
+  ]
+}

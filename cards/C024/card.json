@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C024",
+  "name": "エンジン駆動",
+  "cost": 1,
+  "basePower": 12,
+  "hits": 1,
+  "draw": 0,
+  "energy": 1,
+  "type": "defense",
+  "target": "self",
+  "copyLimit": 3,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "振動"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "gauntlet_guard",
+    "effect": "vibration",
+    "duration": 440
+  }
+}

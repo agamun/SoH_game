@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C050",
+  "name": "試験的調整",
+  "cost": 2,
+  "basePower": 11,
+  "hits": 1,
+  "draw": 0,
+  "energy": 0,
+  "type": "defense",
+  "target": "self",
+  "copyLimit": 1,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "操作"
+  ],
+  "exhaust": true,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "ready",
+    "effect": "shield",
+    "duration": 440
+  }
+}

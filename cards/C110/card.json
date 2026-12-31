@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C110",
+  "name": "沈むことの無かった月",
+  "cost": 1,
+  "basePower": 19,
+  "hits": 1,
+  "draw": 0,
+  "energy": 0,
+  "type": "defense",
+  "target": "self",
+  "copyLimit": 1,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "汎用"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "sword_guard",
+    "effect": "shield",
+    "duration": 440
+  }
+}

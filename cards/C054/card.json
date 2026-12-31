@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C054",
+  "name": "対怪異結界",
+  "cost": 2,
+  "basePower": 18,
+  "hits": 1,
+  "draw": 2,
+  "energy": 0,
+  "type": "defense",
+  "target": "self",
+  "copyLimit": 1,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "要塞"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "gauntlet_guard",
+    "effect": "shield",
+    "duration": 440
+  }
+}

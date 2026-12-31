@@ -1,0 +1,68 @@
+{
+  "id": "E006",
+  "name": "鐘ギミック試験体",
+  "kind": "object",
+  "hp": 20,
+  "stagger": 10,
+  "block": 0,
+  "immune": true,
+  "countsForVictory": false,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "被ダメージ+4、受けるダメージ+50%。HP0で全快。予告された反転可能カードの対象を反転し、楽器に鳴動。勝利条件外。",
+  "phases": [
+    {
+      "name": "待機",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "待機",
+          "kind": "skill",
+          "power": 0,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 600,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": []
+    }
+  ],
+  "passives": [
+    {
+      "trigger": "battleStart",
+      "effects": [
+        {
+          "op": "damageTaken",
+          "amount": 4,
+          "target": "self",
+          "duration": 999999
+        },
+        {
+          "op": "damageTakenPct",
+          "amount": 50,
+          "target": "self",
+          "duration": 999999
+        }
+      ]
+    },
+    {
+      "trigger": "onDefeat",
+      "effects": [
+        {
+          "op": "revive",
+          "amount": 20,
+          "target": "self"
+        },
+        {
+          "op": "burst",
+          "amount": 1,
+          "target": "allies"
+        }
+      ]
+    }
+  ]
+}

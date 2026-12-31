@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C028",
+  "name": "壊滅の勅令",
+  "cost": 2,
+  "basePower": 10,
+  "hits": 1,
+  "draw": 0,
+  "energy": 0,
+  "type": "defense",
+  "target": "self",
+  "copyLimit": 1,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "破裂"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "sword_guard",
+    "effect": "rupture",
+    "duration": 440
+  }
+}

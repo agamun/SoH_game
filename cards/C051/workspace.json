@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "onUse",
+      "actions": [
+        {
+          "op": "power",
+          "target": "self",
+          "amount": {
+            "math": "/",
+            "left": {
+              "stat": "block",
+              "target": "self"
+            },
+            "right": 2
+          }
+        }
+      ]
+    }
+  ]
+}

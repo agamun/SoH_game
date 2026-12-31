@@ -1,0 +1,13 @@
+[
+  {
+    "trigger": "onKill",
+    "actions": [
+      {
+        "op": "create",
+        "target": "self",
+        "amount": 1,
+        "cardId": "C113"
+      }
+    ]
+  }
+]

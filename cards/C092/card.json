@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C092",
+  "name": "エーテルドライバー",
+  "cost": 1,
+  "basePower": 15,
+  "hits": 1,
+  "draw": 0,
+  "energy": 0,
+  "type": "defense",
+  "target": "self",
+  "copyLimit": 1,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "コア・エーテル"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "ready",
+    "effect": "core",
+    "duration": 440
+  }
+}

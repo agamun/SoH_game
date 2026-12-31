@@ -1,0 +1,63 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "ether",
+        "target": "self",
+        "amount": 10
+      }
+    ]
+  },
+  {
+    "trigger": "onHit",
+    "actions": [
+      {
+        "op": "burn",
+        "target": "target",
+        "amount": 1
+      },
+      {
+        "op": "if",
+        "condition": {
+          "left": {
+            "stat": "hitIndex",
+            "target": "self"
+          },
+          "cmp": "==",
+          "right": {
+            "stat": "hitTotal",
+            "target": "self"
+          }
+        },
+        "then": [
+          {
+            "op": "if",
+            "condition": {
+              "left": {
+                "stat": "ether",
+                "target": "self"
+              },
+              "cmp": ">=",
+              "right": 5
+            },
+            "then": [
+              {
+                "op": "consumeEther",
+                "target": "self",
+                "amount": 5
+              },
+              {
+                "op": "burn",
+                "target": "target",
+                "amount": 2
+              }
+            ],
+            "else": []
+          }
+        ],
+        "else": []
+      }
+    ]
+  }
+]

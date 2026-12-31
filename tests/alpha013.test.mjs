@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {Battle} from '../src/battle.js';
+import {normalize,validate,descriptionStale} from '../src/rules.js';
+import {makeCardSearch,matchesCard} from '../src/card-search.js';
+const read=p=>JSON.parse(fs.readFileSync(new URL('../'+p,import.meta.url)));
+const cards=fs.readdirSync(new URL('../cards/',import.meta.url)).filter(n=>/^C\d+$/.test(n)).map(id=>normalize(read('cards/'+id+'/card.json'),read('cards/'+id+'/effects.json')));
+const enemies=fs.readdirSync(new URL('../enemies/',import.meta.url)).filter(n=>/^E\d+$/.test(n)).map(id=>read('enemies/'+id+'/enemy.json'));
+function battle(ids,equipment=[]){const b=new Battle(cards,ids,1,true,()=>0,{catalog:enemies,ids:['E003'],equipment});b.start();b.self.energy=30;return b}
+const get=(b,c)=>b.hand.find(i=>b.card(i).id===c);
+test('損切り is validated, editor-readable, searchable, non-exhausting defense card',()=>{const c=cards.find(c=>c.id==='C116');validate(c);assert.deepEqual(c.program,read('cards/C116/workspace.json').blocks);assert.equal(descriptionStale(c),false);assert.equal(c.copyLimit,3);assert.equal(c.cost,1);assert.equal(c.exhaust,false);assert(matchesCard(makeCardSearch(cards).get(c.id),{concept:'操作',effect:'block'}));assert(matchesCard(makeCardSearch(cards).get(c.id),{effect:'discard'}))});
+test('損切り scales with actual cards discarded, caps at +10',()=>{for(const n of [0,1,2,3,4,5,6,8]){const b=battle(['C116','C003','C004','C008','C009','C005','C006','C010','C001','C002']);const id=get(b,'C116');for(let i=0;i<n;i++){b.draw(2);const j=b.hand.find(x=>x!==id);assert(j);b.discard(j,b.enemies[0])}assert.equal(b.discarded,n);const before=b.self.block;assert(b.play(id,-1));assert.equal(b.self.block-before,8+Math.min(n*2,10));assert(b.instances.has(id))}});
+test('損切り yields 4 block when discarded, not used, and can cycle later',()=>{const b=battle(['C116','C003']);const id=get(b,'C116');b.discard(id,b.enemies[0]);assert.equal(b.self.block,4);assert.equal(b.self.energy,30);assert(b.instances.has(id));assert.equal(b.discarded,1);b.skipEndAttack=true;b.finishTurn();assert.equal(b.discarded,0);assert(b.hand.includes(id));const old=b.self.block;assert(b.play(id,-1));assert.equal(b.self.block-old,8)});
+test('ジャンク屋の理念 provides 4 per discard and +8 only on third, resets next turn',()=>{const b=battle(['C116','C003','C004','C005','C006'],['EC020']);const a=get(b,'C116');b.discard(a,b.enemies[0]);assert.equal(b.self.block,8);const before2=b.self.block;b.discard(b.hand[0],b.enemies[0]);assert.equal(b.self.block-before2,4);const before3=b.self.block;b.discard(b.hand[0],b.enemies[0]);assert.equal(b.self.block-before3,12);const before4=b.self.block;b.discard(b.hand[0],b.enemies[0]);assert.equal(b.self.block-before4,4);b.skipEndAttack=true;b.finishTurn();assert.equal(b.discarded,0);const before=b.self.block;const normal=b.hand.find(i=>b.card(i).id!=='C116');b.discard(normal,b.enemies[0]);assert.equal(b.self.block-before,4)});
+test('オールイン with 損切り and ジャンク屋の理念 gives block while attacking',()=>{const b=battle(['C042','C116','C003','C004','C005','C008'],['EC020']);b.draw(2);assert.equal(b.hand.length,6);assert(b.play(get(b,'C042'),0));assert.equal(b.discarded,5);assert.equal(b.self.block,32);assert.equal(b.enemies[0].hp,9946);assert.equal(b.hand.length,0)});

@@ -1,0 +1,46 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "burn",
+        "target": "self",
+        "amount": 3
+      },
+      {
+        "op": "burn",
+        "target": "target",
+        "amount": 3
+      },
+      {
+        "op": "nextDraw",
+        "target": "self",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "trigger": "onHit",
+    "actions": [
+      {
+        "op": "if",
+        "condition": {
+          "left": {
+            "stat": "burn",
+            "target": "target"
+          },
+          "cmp": ">=",
+          "right": 8
+        },
+        "then": [
+          {
+            "op": "energy",
+            "target": "self",
+            "amount": 1
+          }
+        ],
+        "else": []
+      }
+    ]
+  }
+]

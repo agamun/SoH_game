@@ -1,0 +1,26 @@
+[
+  {
+    "trigger": "afterBase",
+    "actions": [
+      {
+        "op": "if",
+        "condition": {
+          "left": {
+            "stat": "unique",
+            "target": "self"
+          },
+          "cmp": "==",
+          "right": 1
+        },
+        "then": [
+          {
+            "op": "block",
+            "target": "self",
+            "amount": 10
+          }
+        ],
+        "else": []
+      }
+    ]
+  }
+]

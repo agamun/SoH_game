@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C032",
+  "name": "四閃撃",
+  "cost": 2,
+  "basePower": 6,
+  "hits": 4,
+  "draw": 0,
+  "energy": 0,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 1,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "破裂"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "iai",
+    "effect": "rupture",
+    "duration": 740
+  }
+}

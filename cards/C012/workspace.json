@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "onUse",
+      "actions": [
+        {
+          "op": "if",
+          "condition": {
+            "left": {
+              "stat": "unique",
+              "target": "self"
+            },
+            "cmp": "==",
+            "right": 1
+          },
+          "then": [
+            {
+              "op": "power",
+              "target": "self",
+              "amount": 7
+            }
+          ],
+          "else": []
+        }
+      ]
+    }
+  ]
+}

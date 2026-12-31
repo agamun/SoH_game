@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "onUse",
+      "actions": [
+        {
+          "op": "if",
+          "condition": {
+            "left": {
+              "stat": "discarded",
+              "target": "self"
+            },
+            "cmp": ">=",
+            "right": 5
+          },
+          "then": [
+            {
+              "op": "power",
+              "target": "self",
+              "amount": 10
+            }
+          ],
+          "else": [
+            {
+              "op": "power",
+              "target": "self",
+              "amount": {
+                "math": "*",
+                "left": {
+                  "stat": "discarded",
+                  "target": "self"
+                },
+                "right": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trigger": "onDiscard",
+      "actions": [
+        {
+          "op": "block",
+          "target": "self",
+          "amount": 4
+        }
+      ]
+    }
+  ]
+}

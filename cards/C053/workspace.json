@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "onAttack",
+      "actions": [
+        {
+          "op": "if",
+          "condition": {
+            "left": {
+              "stat": "vibration",
+              "target": "target"
+            },
+            "cmp": ">=",
+            "right": 7
+          },
+          "then": [
+            {
+              "op": "power",
+              "target": "self",
+              "amount": 2
+            }
+          ],
+          "else": []
+        },
+        {
+          "op": "if",
+          "condition": {
+            "left": {
+              "stat": "block",
+              "target": "self"
+            },
+            "cmp": ">=",
+            "right": 15
+          },
+          "then": [
+            {
+              "op": "power",
+              "target": "self",
+              "amount": 2
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    {
+      "trigger": "onHit",
+      "actions": [
+        {
+          "op": "vibration",
+          "target": "target",
+          "amount": 3
+        },
+        {
+          "op": "block",
+          "target": "self",
+          "amount": 6
+        }
+      ]
+    }
+  ]
+}

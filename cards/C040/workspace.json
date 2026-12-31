@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "onUse",
+      "actions": [
+        {
+          "op": "if",
+          "condition": {
+            "left": {
+              "stat": "hp",
+              "target": "self"
+            },
+            "cmp": "<=",
+            "right": {
+              "math": "/",
+              "left": {
+                "stat": "maxHp",
+                "target": "self"
+              },
+              "right": 2
+            }
+          },
+          "then": [
+            {
+              "op": "power",
+              "target": "self",
+              "amount": 3
+            }
+          ],
+          "else": []
+        }
+      ]
+    }
+  ]
+}

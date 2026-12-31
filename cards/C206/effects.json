@@ -1,0 +1,31 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "if",
+        "condition": {
+          "left": {
+            "stat": "ether",
+            "target": "self"
+          },
+          "cmp": ">=",
+          "right": 2
+        },
+        "then": [
+          {
+            "op": "consumeEther",
+            "target": "self",
+            "amount": 2
+          },
+          {
+            "op": "power",
+            "target": "self",
+            "amount": 4
+          }
+        ],
+        "else": []
+      }
+    ]
+  }
+]

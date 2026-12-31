@@ -1,0 +1,65 @@
+{
+  "id": "E004",
+  "name": "検証用エリート",
+  "kind": "elite",
+  "hp": 90,
+  "stagger": 35,
+  "block": 0,
+  "immune": false,
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "ブロックが10未満なら防御を優先。条件選択AIの試験用。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "priority",
+      "actions": [
+        {
+          "name": "防御態勢",
+          "kind": "defense",
+          "power": 15,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": {
+            "left": {
+              "stat": "block",
+              "target": "self"
+            },
+            "cmp": "<",
+            "right": 10
+          },
+          "effects": []
+        },
+        {
+          "name": "連撃",
+          "kind": "attack",
+          "power": 6,
+          "powerMode": "flat",
+          "hits": 2,
+          "period": 15,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "終了時攻撃",
+          "kind": "attack",
+          "power": 7,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

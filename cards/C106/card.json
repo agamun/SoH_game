@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C106",
+  "name": "強まる嵐Ⅱ",
+  "cost": 0,
+  "basePower": 2,
+  "hits": 2,
+  "draw": 0,
+  "energy": 0,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 3,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "汎用"
+  ],
+  "exhaust": true,
+  "generatedOnly": true,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "slash",
+    "effect": "slash",
+    "duration": 540
+  }
+}

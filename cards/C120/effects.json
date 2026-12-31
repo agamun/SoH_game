@@ -1,0 +1,27 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "burn",
+        "amount": 10,
+        "target": "self"
+      },
+      {
+        "op": "energy",
+        "amount": 2,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "trigger": "onHit",
+    "actions": [
+      {
+        "op": "burn",
+        "amount": 2,
+        "target": "target"
+      }
+    ]
+  }
+]

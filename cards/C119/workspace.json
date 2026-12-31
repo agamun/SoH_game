@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "onUse",
+      "actions": [
+        {
+          "op": "if",
+          "condition": {
+            "left": {
+              "stat": "vibration",
+              "target": "self"
+            },
+            "cmp": ">=",
+            "right": 15
+          },
+          "then": [
+            {
+              "op": "energy",
+              "amount": 2,
+              "target": "self"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    {
+      "trigger": "onDamage",
+      "actions": [
+        {
+          "op": "vibration",
+          "amount": 2,
+          "target": "target"
+        }
+      ]
+    }
+  ]
+}

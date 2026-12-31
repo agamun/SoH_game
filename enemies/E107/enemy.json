@@ -1,0 +1,46 @@
+{
+  "id": "E107",
+  "name": "肉塊",
+  "hp": 30,
+  "stagger": 15,
+  "block": 0,
+  "immune": false,
+  "kind": "normal",
+  "countsForVictory": false,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "眷族。撃破でエネルギー1・1ドロー。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "random",
+      "actions": [
+        {
+          "name": "噛み付く",
+          "power": 3,
+          "hits": 2,
+          "kind": "attack",
+          "period": 20,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "身を守る",
+          "power": 5,
+          "hits": 1,
+          "kind": "defense",
+          "period": 20,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": []
+    }
+  ],
+  "passives": []
+}

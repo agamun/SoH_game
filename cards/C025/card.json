@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C025",
+  "name": "高周波振動ブレード",
+  "cost": 2,
+  "basePower": 20,
+  "hits": 1,
+  "draw": 0,
+  "energy": 0,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 3,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "振動"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "slash",
+    "effect": "vibration",
+    "duration": 440
+  }
+}

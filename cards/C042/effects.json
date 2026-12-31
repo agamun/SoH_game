@@ -1,0 +1,31 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "discard",
+        "target": "self",
+        "amount": 99
+      },
+      {
+        "op": "if",
+        "condition": {
+          "left": {
+            "stat": "discarded",
+            "target": "self"
+          },
+          "cmp": ">=",
+          "right": 4
+        },
+        "then": [
+          {
+            "op": "power",
+            "target": "self",
+            "amount": 8
+          }
+        ],
+        "else": []
+      }
+    ]
+  }
+]

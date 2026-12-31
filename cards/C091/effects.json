@@ -1,0 +1,36 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "coreSword",
+        "target": "self",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "trigger": "afterUse",
+    "actions": [
+      {
+        "op": "if",
+        "condition": {
+          "left": {
+            "stat": "unique",
+            "target": "self"
+          },
+          "cmp": "==",
+          "right": 1
+        },
+        "then": [
+          {
+            "op": "draw",
+            "target": "self",
+            "amount": 1
+          }
+        ],
+        "else": []
+      }
+    ]
+  }
+]

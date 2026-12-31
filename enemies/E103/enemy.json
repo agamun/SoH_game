@@ -1,0 +1,135 @@
+{
+  "id": "E103",
+  "name": "エレクトロソーン",
+  "hp": 300,
+  "stagger": 80,
+  "block": 0,
+  "immune": false,
+  "kind": "boss",
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "霊電力吸収：的中ごとエーテルと振動威力を各2吸収。攻撃を受けるごとにエーテル2を消費し4反撃。火傷10以上で火傷ダメージを受けると4、振動10以上で鳴動すると3、混乱で全て喪失。消費不足で自傷10、被ダメージ+20%（2T）。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "random",
+      "actions": [
+        {
+          "name": "霊電連撃",
+          "power": 3,
+          "hits": 2,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "霊的スパーク",
+          "power": 1,
+          "hits": 3,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "キネティックシールド",
+          "power": 20,
+          "hits": 1,
+          "kind": "defense",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "外部給電",
+          "power": 8,
+          "hits": 1,
+          "kind": "defense",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "アークディスチャージ",
+          "power": 6,
+          "hits": 3,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "回路再接続",
+          "power": 10,
+          "hits": 1,
+          "kind": "defense",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "強制通電",
+          "power": 5,
+          "hits": 2,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "位相貫通",
+          "power": 15,
+          "hits": 1,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "ディメンションハンド",
+          "power": 3,
+          "hits": 5,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "電導磁力フィールド",
+          "power": 0,
+          "hits": 1,
+          "kind": "defense",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "onUse",
+      "actions": [
+        {
+          "op": "if",
+          "condition": {
+            "left": {
+              "stat": "rupture",
+              "target": "target"
+            },
+            "cmp": ">=",
+            "right": 20
+          },
+          "then": [
+            {
+              "op": "energy",
+              "target": "self",
+              "amount": 1
+            },
+            {
+              "op": "draw",
+              "target": "self",
+              "amount": 1
+            }
+          ],
+          "else": []
+        }
+      ]
+    }
+  ]
+}

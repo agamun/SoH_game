@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C042",
+  "name": "オールイン",
+  "cost": 4,
+  "basePower": 10,
+  "hits": 3,
+  "draw": 0,
+  "energy": 0,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 1,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "操作"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "overhead",
+    "effect": "slash",
+    "duration": 640
+  }
+}

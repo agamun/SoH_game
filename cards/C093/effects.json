@@ -1,0 +1,12 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "coreTuning",
+        "target": "target",
+        "amount": 1
+      }
+    ]
+  }
+]

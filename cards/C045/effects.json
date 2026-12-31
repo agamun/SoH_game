@@ -1,0 +1,17 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "discard",
+        "target": "self",
+        "amount": 1
+      },
+      {
+        "op": "nextDraw",
+        "target": "self",
+        "amount": 2
+      }
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "onDiscard",
+      "actions": [
+        {
+          "op": "discardAttackPower",
+          "target": "self",
+          "amount": 4
+        }
+      ]
+    }
+  ]
+}

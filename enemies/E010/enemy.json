@@ -1,0 +1,46 @@
+{
+  "id": "E010",
+  "name": "眷族（特殊型・試験）",
+  "kind": "normal",
+  "hp": 15,
+  "stagger": 8,
+  "block": 0,
+  "immune": false,
+  "countsForVictory": false,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "破裂を付与する特殊型。プレイヤーに倒された時はエネルギー1とドロー1。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "裂傷の追撃",
+          "kind": "attack",
+          "power": 3,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "rupture",
+              "amount": 3,
+              "target": "player"
+            },
+            {
+              "op": "ruptureCount",
+              "amount": 1,
+              "target": "player"
+            }
+          ]
+        }
+      ],
+      "endActions": []
+    }
+  ],
+  "passives": []
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C105",
+  "name": "強まる嵐Ⅰ",
+  "cost": 0,
+  "basePower": 2,
+  "hits": 1,
+  "draw": 0,
+  "energy": 0,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 3,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "汎用"
+  ],
+  "exhaust": true,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "slash",
+    "effect": "slash",
+    "duration": 440
+  }
+}

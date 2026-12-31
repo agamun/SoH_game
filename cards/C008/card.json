@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C008",
+  "name": "受け流す",
+  "cost": 0,
+  "basePower": 7,
+  "hits": 1,
+  "draw": 1,
+  "energy": 0,
+  "type": "defense",
+  "target": "self",
+  "copyLimit": 3,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "汎用"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "怪異狩りとしての基礎技術",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "sword_guard",
+    "effect": "shield",
+    "duration": 440
+  }
+}

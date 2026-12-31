@@ -1,0 +1,36 @@
+[
+  {
+    "trigger": "onHit",
+    "actions": [
+      {
+        "op": "vibrationCount",
+        "amount": 3,
+        "target": "target"
+      },
+      {
+        "op": "vibration",
+        "amount": 5,
+        "target": "target"
+      },
+      {
+        "op": "if",
+        "condition": {
+          "left": {
+            "stat": "vibration",
+            "target": "target"
+          },
+          "cmp": ">=",
+          "right": 10
+        },
+        "then": [
+          {
+            "op": "draw",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "else": []
+      }
+    ]
+  }
+]

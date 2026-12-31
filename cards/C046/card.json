@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C046",
+  "name": "ロイヤルストレートフラッシュ",
+  "cost": 5,
+  "basePower": 25,
+  "hits": 1,
+  "draw": 2,
+  "energy": 0,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 1,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "操作"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "overhead",
+    "effect": "slash",
+    "duration": 440
+  }
+}

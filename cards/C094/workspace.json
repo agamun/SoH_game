@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "onUse",
+      "actions": [
+        {
+          "op": "coreLantern",
+          "target": "self",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "trigger": "onHit",
+      "actions": [
+        {
+          "op": "burn",
+          "target": "target",
+          "amount": 3
+        }
+      ]
+    }
+  ]
+}

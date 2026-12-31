@@ -1,0 +1,12 @@
+[
+  {
+    "trigger": "onHit",
+    "actions": [
+      {
+        "op": "rupture",
+        "amount": 8,
+        "target": "target"
+      }
+    ]
+  }
+]

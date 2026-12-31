@@ -1,0 +1,72 @@
+{
+  "id": "E009",
+  "name": "装甲試験体",
+  "kind": "elite",
+  "hp": 80,
+  "stagger": 32,
+  "block": 10,
+  "immune": false,
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "HPダメージ固定減少4。混乱で解除、回復時再獲得。状態異常には無効。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "通常攻撃",
+          "kind": "attack",
+          "power": 8,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 18,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "通常攻撃",
+          "kind": "attack",
+          "power": 8,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 18,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "trigger": "battleStart",
+      "effects": [
+        {
+          "op": "hpReduction",
+          "target": "self",
+          "amount": 4,
+          "duration": 999999,
+          "untilStagger": true
+        }
+      ]
+    },
+    {
+      "trigger": "onRecovery",
+      "effects": [
+        {
+          "op": "hpReduction",
+          "target": "self",
+          "amount": 4,
+          "duration": 999999,
+          "untilStagger": true
+        }
+      ]
+    }
+  ]
+}

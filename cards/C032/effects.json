@@ -1,0 +1,22 @@
+[
+  {
+    "trigger": "onHit",
+    "actions": [
+      {
+        "op": "rupture",
+        "target": "target",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "trigger": "afterUse",
+    "actions": [
+      {
+        "op": "discard",
+        "target": "self",
+        "amount": 2
+      }
+    ]
+  }
+]

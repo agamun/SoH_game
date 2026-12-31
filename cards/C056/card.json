@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C056",
+  "name": "複合防御装甲",
+  "cost": 2,
+  "basePower": 10,
+  "hits": 2,
+  "draw": 1,
+  "energy": 0,
+  "type": "defense",
+  "target": "self",
+  "copyLimit": 3,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "要塞"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "gauntlet_guard",
+    "effect": "shield",
+    "duration": 540
+  }
+}

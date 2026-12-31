@@ -1,0 +1,47 @@
+{
+  "id": "E002",
+  "name": "重装構成員",
+  "kind": "normal",
+  "hp": 45,
+  "stagger": 25,
+  "block": 10,
+  "immune": false,
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "通常攻撃",
+          "kind": "attack",
+          "power": 8,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 18,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "通常攻撃",
+          "kind": "attack",
+          "power": 8,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 18,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

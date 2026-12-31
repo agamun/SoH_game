@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "afterBase",
+      "actions": [
+        {
+          "op": "if",
+          "condition": {
+            "left": {
+              "stat": "ether",
+              "target": "self"
+            },
+            "cmp": ">=",
+            "right": 4
+          },
+          "then": [
+            {
+              "op": "consumeEther",
+              "target": "self",
+              "amount": 4
+            },
+            {
+              "op": "energy",
+              "target": "self",
+              "amount": 3
+            }
+          ],
+          "else": []
+        }
+      ]
+    }
+  ]
+}

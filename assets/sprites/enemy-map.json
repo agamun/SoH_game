@@ -1,0 +1,466 @@
+{
+  "version": 2,
+  "description": "旧17体のデザイン素材を保持し、現行6ボスの専用素材を追加。素材IDとゲームIDは別管理。",
+  "enemies": [
+    {
+      "assetId": "mob_shadow",
+      "name": "シャドウ",
+      "kind": "normal",
+      "gameEnemyId": "E001",
+      "plannedGameEnemyId": "E001",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "mob_heavy",
+      "name": "重装構成員",
+      "kind": "normal",
+      "gameEnemyId": "E002",
+      "plannedGameEnemyId": "E002",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "mob_org_member",
+      "name": "組織構成員",
+      "kind": "normal",
+      "gameEnemyId": null,
+      "plannedGameEnemyId": null,
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "mob_fanatic",
+      "name": "狂信者",
+      "kind": "normal",
+      "gameEnemyId": "E018",
+      "plannedGameEnemyId": null,
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "mob_ritualist",
+      "name": "呪術師",
+      "kind": "normal",
+      "gameEnemyId": null,
+      "plannedGameEnemyId": null,
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "mob_unstable",
+      "name": "不安定な怪異",
+      "kind": "normal",
+      "gameEnemyId": null,
+      "plannedGameEnemyId": null,
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "mob_stalker",
+      "name": "ストーカー",
+      "kind": "normal",
+      "gameEnemyId": null,
+      "plannedGameEnemyId": null,
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "mob_mimic",
+      "name": "擬態する怪異",
+      "kind": "normal",
+      "gameEnemyId": "E108",
+      "plannedGameEnemyId": null,
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "mob_burned",
+      "name": "焼け焦げた亡者",
+      "kind": "normal",
+      "gameEnemyId": "E020",
+      "plannedGameEnemyId": null,
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "mob_mechanized",
+      "name": "機械化構成員",
+      "kind": "normal",
+      "gameEnemyId": "E021",
+      "plannedGameEnemyId": null,
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "mob_stitched",
+      "name": "縫合された怪異",
+      "kind": "normal",
+      "gameEnemyId": "E107",
+      "plannedGameEnemyId": null,
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "mob_collector",
+      "name": "収集者",
+      "kind": "normal",
+      "gameEnemyId": "E022",
+      "plannedGameEnemyId": null,
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "mob_resonance",
+      "name": "共鳴体",
+      "kind": "normal",
+      "gameEnemyId": null,
+      "plannedGameEnemyId": null,
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "mob_observer",
+      "name": "観測者",
+      "kind": "normal",
+      "gameEnemyId": "E019",
+      "plannedGameEnemyId": null,
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "elite_refraction",
+      "name": "屈折射撃スナイパー",
+      "kind": "elite",
+      "gameEnemyId": "E023",
+      "plannedGameEnemyId": null,
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "elite_chain",
+      "name": "鎖の使者",
+      "kind": "elite",
+      "gameEnemyId": "E004",
+      "plannedGameEnemyId": null,
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "elite_proliferator",
+      "name": "増殖体",
+      "kind": "elite",
+      "gameEnemyId": null,
+      "plannedGameEnemyId": null,
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "boss_swordsman",
+      "name": "剣客",
+      "kind": "boss",
+      "gameEnemyId": "E101",
+      "plannedGameEnemyId": "E101",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "boss_markmaker",
+      "name": "刻印師",
+      "kind": "boss",
+      "gameEnemyId": "E102",
+      "plannedGameEnemyId": "E102",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "boss_electrothorn",
+      "name": "エレクトロソーン",
+      "kind": "boss",
+      "gameEnemyId": "E103",
+      "plannedGameEnemyId": "E103",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "boss_fiora",
+      "name": "フィオラ",
+      "kind": "boss",
+      "gameEnemyId": "E104",
+      "plannedGameEnemyId": "E104",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "boss_sinful_womb",
+      "name": "罪深き胎児",
+      "kind": "boss",
+      "gameEnemyId": "E105",
+      "plannedGameEnemyId": "E105",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "boss_wax_phoenix",
+      "name": "蠟の不死鳥",
+      "kind": "boss",
+      "gameEnemyId": "E106",
+      "plannedGameEnemyId": "E106",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    }
+  ]
+}

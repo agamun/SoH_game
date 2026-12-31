@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C019",
+  "name": "エネルギー変換",
+  "cost": 1,
+  "basePower": 8,
+  "hits": 1,
+  "draw": 0,
+  "energy": 0,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 3,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "エーテル"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "thrust",
+    "effect": "ether",
+    "duration": 440
+  }
+}

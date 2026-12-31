@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "onDiscard",
+      "actions": [
+        {
+          "op": "energy",
+          "target": "self",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

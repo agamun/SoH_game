@@ -1,0 +1,168 @@
+{
+  "id": "E104",
+  "name": "フィオラ",
+  "hp": 500,
+  "stagger": 200,
+  "block": 0,
+  "immune": false,
+  "kind": "boss",
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "デュエリスト・ダンス：攻撃カードで守勢、防御カードで攻勢を1蓄積（排他、上限3）。3で終了時行動変化。リポストは次の攻撃を完全無効化・100%反射。HP半分以下または混乱復帰時、3Tグランドチャレンジ：通常HPダメージを与える／受けるとHP5回復、ダメージ+2、被混乱ダメージ+50%。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "random",
+      "actions": [
+        {
+          "name": "エト・ヴ・プレ",
+          "power": 3,
+          "hits": 3,
+          "kind": "attack",
+          "period": 10,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "ランジ",
+          "power": 18,
+          "hits": 1,
+          "kind": "attack",
+          "period": 10,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "ドゥーブル",
+          "power": 10,
+          "hits": 2,
+          "kind": "attack",
+          "period": 10,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "バットマン",
+          "power": 12,
+          "hits": 1,
+          "kind": "attack",
+          "period": 10,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "パラード",
+          "power": 25,
+          "hits": 1,
+          "kind": "defense",
+          "period": 10,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "コントル・パラード",
+          "power": 15,
+          "hits": 1,
+          "kind": "defense",
+          "period": 10,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "ムリネ",
+          "power": 20,
+          "hits": 1,
+          "kind": "attack",
+          "period": 10,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "デガジュマン",
+          "power": 3,
+          "hits": 5,
+          "kind": "attack",
+          "period": 10,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "リポスト",
+          "power": 0,
+          "hits": 1,
+          "kind": "defense",
+          "period": 10,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "フレッシュ",
+          "power": 12,
+          "hits": 3,
+          "kind": "attack",
+          "period": 10,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "コントル・アタック",
+          "power": 20,
+          "hits": 1,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "レミーズ",
+          "power": 45,
+          "hits": 1,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "ラ・ボット・セクレート",
+          "power": 8,
+          "hits": 6,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

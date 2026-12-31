@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C020",
+  "name": "エーテル再循環",
+  "cost": 1,
+  "basePower": 9,
+  "hits": 1,
+  "draw": 0,
+  "energy": 0,
+  "type": "defense",
+  "target": "self",
+  "copyLimit": 3,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "エーテル"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "gauntlet_guard",
+    "effect": "ether",
+    "duration": 440
+  }
+}

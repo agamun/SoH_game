@@ -1,0 +1,54 @@
+.detail-card{background:#222a31;color:#e8dfd0;border:1px solid #8b8069;border-radius:8px;padding:12px;box-shadow:0 12px 30px #0006;line-height:1.6;overflow-wrap:anywhere;text-align:left}.detail-card.attack{border-color:#af7778}.detail-card.defense{border-color:#7eaaa9}.detail-card.skill{border-color:#aa8bbb}.detail-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#bbb6ae}.detail-cost{display:grid;place-content:center;width:28px;height:28px;border-radius:50%;background:#d5b77a;color:#14181d;font-weight:700}.detail-art{display:grid;place-content:center;background:linear-gradient(140deg,#101820,#46443c);color:#ddd1a9;font-size:35px;height:66px;border-radius:3px;margin:6px 0}.detail-card h3{margin:8px 0 3px;font-size:17px;color:#eee9dc}.detail-power{color:#eace9e;font-weight:bold;font-size:14px}.detail-flags{color:#c0b7a5;font-size:11px;margin:6px 0}.detail-description{white-space:pre-wrap;font-size:13px;margin:9px 0;line-height:1.6}.detail-flavor{color:#aeb5b9;font-style:italic;border-top:1px solid #ffffff24;padding-top:7px;white-space:pre-wrap;font-size:12px}.detail-glossary{display:grid;gap:6px;border-top:1px solid #ffffff24;margin-top:10px;padding-top:9px;font-size:11px;color:#aeb5b9;line-height:1.5}.detail-glossary strong{color:#dec48d}
+.concepts{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;vertical-align:middle}.conceptTag{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:20px;padding:0 5px;border:1px solid var(--concept);border-radius:4px;color:var(--concept);background:#151d23;font-size:12px;line-height:1.1;font-weight:600;white-space:nowrap}.uniqueState{display:inline-flex;align-items:center;white-space:nowrap;font-size:11px;font-weight:600;letter-spacing:.03em;border:1px solid #53606a;border-radius:4px;padding:4px 7px;background:#192027;color:#a6afb7}.uniqueOn{border-color:#b39a63;color:#ebd392;background:#2b2820}.uniqueOff{color:#9ba6ad}.detail-card .concepts{margin:3px 0 5px}
+
+/* Current combat power is distinct from the card's printed base power. */
+.power-current.power-up{color:#9de0a0;font-weight:700}
+.power-current.power-down{color:#f4a19e;font-weight:700}
+.power-current.power-neutral{color:#ecd099}
+.power-delta{font-size:.83em;white-space:nowrap;font-weight:500}
+.exhaustCount{color:#bdc0ca;font-size:12px;white-space:nowrap}
+
+@font-face{font-family:SoTSerif;src:url('/assets/cards/fonts/sot-serif-jp.woff') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:SoTSans;src:url('/assets/cards/fonts/sot-sans-jp.woff') format('woff');font-display:swap}
+.sot-face{position:relative;aspect-ratio:2/3;width:100%;isolation:isolate;container-type:inline-size;background:#211a15;overflow:hidden;color:#21150f;user-select:none;text-align:center}
+.sot-art{position:absolute;inset:14.4% 7% 29.3%;display:grid;place-items:center;color:#e3cda3;font-size:25cqw;background:#211a15}
+.sot-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.sot-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sot-cost,.sot-name,.sot-type,.sot-power,.sot-desc,.sot-gem{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;font-family:SoTSerif,"Yu Mincho",serif;font-weight:700}
+.sot-cost{left:5.5%;top:3.9%;width:16.8%;height:10%;font-size:11.6cqw}
+.sot-name{left:23%;top:8.8%;width:54%;height:6.4%;font-size:6cqw;line-height:1.1;overflow-wrap:anywhere}
+.sot-name.long{font-size:4.4cqw}
+.sot-type{left:18%;top:70.7%;width:64%;height:4.3%;font-size:4.3cqw;gap:2cqw;border-bottom:1px solid var(--accent)}
+.sot-type .concepts{min-height:0;gap:1cqw;margin:0}
+.sot-type .conceptTag{font-size:4cqw;min-width:0;height:auto;padding:0 1cqw;border-radius:1px}
+.sot-power{left:15%;top:75.1%;width:70%;height:5%;font-size:6cqw}
+.sot-power .power-up{color:#24662c}.sot-power .power-down{color:#9b2222}.sot-power .power-neutral{color:#352115}
+.sot-desc{left:18%;top:80.3%;width:64%;height:10%;font:400 4.2cqw/1.3 SoTSans,"Yu Gothic",sans-serif;white-space:pre-line;display:block;overflow:hidden}
+.sot-gem{left:81.4%;top:5%;width:12%;height:8%;transform:rotate(45deg);border:1px solid #e8cf91;border-radius:8%;background:conic-gradient(#fff9,var(--gem),#211b29,#fff5,var(--gem));box-shadow:0 0 5px var(--gem);color:#fff;font-size:6cqw}
+.sot-gem span{transform:rotate(-45deg)}
+.sot-holo{display:none;position:absolute;inset:15% 7% 30%;pointer-events:none;background:linear-gradient(118deg,transparent,#c6e2ff44,#fbb5f137,#fff3b928,transparent,#a0edff44);mix-blend-mode:screen;opacity:.38}
+.sot-enchanted .sot-holo{display:block}.sot-enchanted:hover .sot-holo{opacity:.75}
+.detail-card .sot-face{max-width:240px;margin:auto}.cardHover .sot-face{max-width:120px}
+
+.sot-art img[hidden]{display:none}
+
+/* Readable hand: ornaments are outside the text area. Fixed fonts, not cqw. */
+.sot-hand-face{aspect-ratio:auto;display:grid;grid-template-rows:31px 42px minmax(76px,1fr) 28px 102px;grid-template-columns:minmax(0,1fr);gap:2px;height:clamp(300px,34vh,335px);padding:5px;container-type:normal;background:#30241d;color:#f7edda;text-align:left}
+.sot-hand-face .sot-frame{z-index:-1;opacity:.75}
+.sot-hand-face .hand-card-header{position:relative;display:flex;align-items:center;gap:6px;min-width:0;padding:2px 5px;background:#231e1c;border:1px solid #6f5b43;border-radius:3px 3px 0 0}
+.sot-hand-face .sot-cost,.sot-hand-face .sot-type,.sot-hand-face .sot-name,.sot-hand-face .sot-power,.sot-hand-face .sot-desc,.sot-hand-face .sot-gem{position:static;inset:auto;width:auto;height:auto}
+.sot-hand-face .sot-cost{flex:0 0 26px;width:26px;height:26px;border:1px solid #e5c88c;border-radius:50%;background:#d9bc80;color:#221812;font:700 18px/1 SoTSans,"Yu Gothic",sans-serif}
+.sot-hand-face .sot-type{flex:1;justify-content:flex-end;min-width:0;gap:4px;border:none;color:#e8dac3;font:600 11px/1.2 SoTSans,"Yu Gothic",sans-serif;white-space:nowrap}
+.sot-hand-face .sot-type .concepts{gap:2px;flex-wrap:nowrap;min-height:0}
+.sot-hand-face .sot-type .conceptTag{font-size:11px;min-width:15px;height:17px;padding:0 2px}
+.sot-hand-face .sot-gem{flex:0 0 15px;height:15px;margin-right:2px;font-size:10px}
+.sot-hand-face .sot-name{background:#221f1e;border:1px solid #776347;color:#fff6e4;padding:3px 5px;font:700 15px/1.15 SoTSans,"Yu Gothic",sans-serif;white-space:normal;overflow-wrap:anywhere;word-break:normal;text-align:center;min-width:0;align-items:center;justify-content:center}
+.sot-hand-face .hand-card-picture{position:relative;overflow:hidden;border:1px solid #8a7551;min-height:0}
+.sot-hand-face .sot-art{inset:0;font-size:40px}
+.sot-hand-face .sot-holo{inset:0}
+.sot-hand-face .sot-power{background:#e8d7b5;border:1px solid #a98e5b;color:#302416;font:700 17px/1.15 SoTSans,"Yu Gothic",sans-serif;text-align:center;letter-spacing:0;white-space:normal;padding:1px 3px}
+.sot-hand-face .sot-desc{margin:0;padding:5px 6px 3px;background:#f3e8d0;border:1px solid #a48c62;color:#272019;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;white-space:pre-line;overflow-wrap:anywhere;text-align:left;font:400 13px/1.4 SoTSans,"Yu Gothic",sans-serif}
+.sot-hand-face.sot-core .sot-name{border-color:#e1c17c;color:#ffe0a1}
+.sot-hand-face .power-delta{font-size:.76em}
+.detail-card h3{font-size:20px;line-height:1.4}.detail-card .detail-power{font-size:16px}
+@media(max-height:520px){.sot-hand-face{height:232px;grid-template-rows:24px 34px minmax(34px,1fr) 23px 83px;padding:4px;gap:1px}.sot-hand-face .sot-cost{height:21px;width:21px;flex-basis:21px;font-size:15px}.sot-hand-face .sot-name{font-size:14px}.sot-hand-face .sot-power{font-size:15px}.sot-hand-face .sot-desc{font-size:12px;line-height:1.35;-webkit-line-clamp:4}.sot-hand-face .sot-type{font-size:10px}}

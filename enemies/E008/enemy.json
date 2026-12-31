@@ -1,0 +1,47 @@
+{
+  "id": "E008",
+  "name": "眷族（攻撃型・試験）",
+  "kind": "normal",
+  "hp": 18,
+  "stagger": 8,
+  "block": 0,
+  "immune": false,
+  "countsForVictory": false,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "試験用：親の勝利条件には含まれない。",
+  "phases": [
+    {
+      "name": "攻撃",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "攻撃",
+          "kind": "attack",
+          "power": 5,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "終了時攻撃",
+          "kind": "attack",
+          "power": 3,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

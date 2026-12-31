@@ -1,0 +1,114 @@
+{
+  "id": "E019",
+  "name": "賭博師",
+  "kind": "normal",
+  "hp": 55,
+  "stagger": 30,
+  "block": 0,
+  "immune": false,
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "予告行動をランダムに選択。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "random",
+      "actions": [
+        {
+          "name": "ベット",
+          "kind": "attack",
+          "power": 12,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "ダブルアップ",
+          "kind": "attack",
+          "power": 12,
+          "powerMode": "flat",
+          "hits": 2,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "フォールド",
+          "kind": "defense",
+          "power": 20,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "オールイン",
+          "kind": "attack",
+          "power": 30,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "ベット",
+          "kind": "attack",
+          "power": 12,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "ダブルアップ",
+          "kind": "attack",
+          "power": 12,
+          "powerMode": "flat",
+          "hits": 2,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "フォールド",
+          "kind": "defense",
+          "power": 20,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "オールイン",
+          "kind": "attack",
+          "power": 30,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": [],
+  "dropEnemyCard": "EC030"
+}

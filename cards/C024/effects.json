@@ -1,0 +1,17 @@
+[
+  {
+    "trigger": "afterBase",
+    "actions": [
+      {
+        "op": "vibration",
+        "target": "self",
+        "amount": 4
+      },
+      {
+        "op": "vibrationCount",
+        "target": "self",
+        "amount": 2
+      }
+    ]
+  }
+]

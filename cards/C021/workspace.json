@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "onUse",
+      "actions": [
+        {
+          "op": "power",
+          "target": "self",
+          "amount": {
+            "math": "*",
+            "left": {
+              "stat": "ether",
+              "target": "self"
+            },
+            "right": 3
+          }
+        },
+        {
+          "op": "consumeEther",
+          "target": "self",
+          "amount": {
+            "stat": "ether",
+            "target": "self"
+          }
+        }
+      ]
+    }
+  ]
+}

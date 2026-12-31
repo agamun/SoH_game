@@ -1,0 +1,68 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "if",
+        "condition": {
+          "left": {
+            "stat": "unique",
+            "target": "self"
+          },
+          "cmp": "==",
+          "right": 1
+        },
+        "then": [
+          {
+            "op": "power",
+            "target": "self",
+            "amount": 1
+          }
+        ],
+        "else": []
+      }
+    ]
+  },
+  {
+    "trigger": "onHit",
+    "actions": [
+      {
+        "op": "vibration",
+        "target": "target",
+        "amount": 3
+      },
+      {
+        "op": "burn",
+        "target": "target",
+        "amount": 3
+      },
+      {
+        "op": "if",
+        "condition": {
+          "left": {
+            "stat": "hitIndex",
+            "target": "self"
+          },
+          "cmp": "==",
+          "right": {
+            "stat": "hitTotal",
+            "target": "self"
+          }
+        },
+        "then": [
+          {
+            "op": "vibrationCount",
+            "target": "target",
+            "amount": 5
+          },
+          {
+            "op": "burst",
+            "target": "target",
+            "amount": 3
+          }
+        ],
+        "else": []
+      }
+    ]
+  }
+]

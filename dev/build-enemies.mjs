@@ -1,0 +1,14 @@
+import fs from 'node:fs';import {newEnemy,newAction,validateEnemy} from '../src/enemy-rules.js';import {legacyEnemies} from '../src/enemy-runtime.js';
+const A=(op,amount,target='self',x={})=>({op,amount,target,...x});
+const P=(name,threshold,mode,actions,endActions=[])=>({name,threshold,mode,actions,endActions});
+const ac=(name,power,period,extra={})=>({...newAction(),name,power,period,...extra});
+const defs=[...legacyEnemies,
+ {...newEnemy(),id:'E003',name:'検証用サンドバッグ',hp:10000,stagger:10000,kind:'object',passiveText:'開発専用のカード試験用。長時間待機し、終了時行動を行わない。',phases:[P('待機',100,'fixed',[ac('待機',0,600,{kind:'skill'})])]},
+ {...newEnemy(),id:'E004',name:'検証用エリート',kind:'elite',hp:90,stagger:35,passiveText:'ブロックが10未満なら防御を優先。条件選択AIの試験用。',phases:[P('通常',100,'priority',[ac('防御態勢',15,14,{kind:'defense',condition:{left:{stat:'block',target:'self'},cmp:'<',right:10}}),ac('連撃',6,15,{hits:2})],[ac('終了時攻撃',7,14)])]},
+ {...newEnemy(),id:'E005',name:'楽器ギミック試験体',kind:'boss',hp:200,stagger:35,immune:true,passiveText:'未調整のボス設計試験テンプレート。混乱耐性が0になるたびに3ターン被ダメージ+2。HP30%以下で割合攻撃。',passives:[{trigger:'onStagger',effects:[A('damageTaken',2,'self',{duration:3})]}],phases:[P('序章（試験）',100,'fixed',[ac('チューニング',6,14,{effects:[A('vibration',5),A('vibrationCount',2)]}),ac('アダージョ',7,14,{effects:[A('vibration',5,'player'),A('vibrationCount',2,'player')]}),ac('小休止',10,14,{kind:'defense'})],[ac('舞台調律',4,14,{effects:[A('vibrationCount',1)]})]),P('フィナーレ（試験）',30,'fixed',[ac('フィナーレ',20,18,{powerMode:'percent'}),ac('スモルツァンド',8,14,{effects:[A('damageDealtPct',-50,'self',{duration:1})]})],[ac('終了時攻撃',5,14)])]},
+ {...newEnemy(),id:'E006',name:'鐘ギミック試験体',kind:'object',hp:20,stagger:10,immune:true,countsForVictory:false,passiveText:'試験用：HP0で全回復し、自分以外の生存敵に1回鳴動を起こす。勝利条件には含まれない。',passives:[{trigger:'onDefeat',effects:[A('revive',20),A('burst',1,'allies')]}],phases:[P('待機',100,'fixed',[ac('待機',0,600,{kind:'skill'})])]},
+ {...newEnemy(),id:'E007',name:'眷族ギミック試験体',kind:'boss',hp:150,stagger:40,fireHealReduction:30,ruptureDamageIncrease:20,passiveText:'試験用：HPを消費して眷族を生み、固定回復量で吸収する。火傷中回復30%減、破裂ダメージ20%増。',phases:[P('晩餐（試験）',100,'fixed',[ac('召喚',0,15,{kind:'skill',effects:[A('hpLoss',10),A('summon',1,'self',{enemyId:'E008'})]}),ac('吸収',0,14,{kind:'skill',effects:[A('absorb',20,'allies')]}),ac('血晶剣',4,14,{hits:3,effects:[A('ruptureCount',2,'player'),A('heal',4)]})],[ac('終了時攻撃',7,14)])]},
+ {...newEnemy(),id:'E008',name:'眷族（攻撃型・試験）',kind:'normal',hp:18,stagger:8,countsForVictory:false,passiveText:'試験用：親の勝利条件には含まれない。',phases:[P('攻撃',100,'fixed',[ac('攻撃',5,14)],[ac('終了時攻撃',3,14)])]}
+];
+for(const e of defs){validateEnemy(e);const d=new URL('../enemies/'+e.id+'/',import.meta.url);fs.mkdirSync(d,{recursive:true});fs.writeFileSync(new URL('enemy.json',d),JSON.stringify(e,null,2)+'\n')}
+console.log(defs.length+' enemy definitions');

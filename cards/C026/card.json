@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C026",
+  "name": "四拾参式振動伝達ユニット",
+  "cost": 2,
+  "basePower": 18,
+  "hits": 1,
+  "draw": 2,
+  "energy": 0,
+  "type": "defense",
+  "target": "self",
+  "copyLimit": 1,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "振動"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "gauntlet_guard",
+    "effect": "vibration",
+    "duration": 440
+  }
+}

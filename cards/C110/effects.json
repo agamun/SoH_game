@@ -1,0 +1,17 @@
+[
+  {
+    "trigger": "afterBase",
+    "actions": [
+      {
+        "op": "energy",
+        "target": "self",
+        "amount": 2
+      },
+      {
+        "op": "discardLowest",
+        "target": "self",
+        "amount": 1
+      }
+    ]
+  }
+]

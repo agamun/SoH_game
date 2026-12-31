@@ -1,0 +1,146 @@
+{
+  "id": "E105",
+  "name": "罪深き胎児",
+  "hp": 500,
+  "stagger": 150,
+  "block": 0,
+  "immune": false,
+  "kind": "boss",
+  "countsForVictory": true,
+  "fireHealReduction": 30,
+  "ruptureDamageIncrease": 20,
+  "passiveText": "HP30を消費して眷族を召喚、最大3体。吸収時HP40回復、状態異常継承、吸収数に応じ連撃強化。眷族撃破でプレイヤーのエネルギー1回復・1ドロー。火傷時回復-30%、破裂ダメージ+20%。回復10ごと次ターンダメージ+2（1T最大2回）。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "random",
+      "actions": [
+        {
+          "name": "血晶剣",
+          "power": 4,
+          "hits": 3,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "胎動",
+          "power": 6,
+          "hits": 2,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "産声",
+          "power": 2,
+          "hits": 5,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "拒絶",
+          "power": 15,
+          "hits": 1,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "羊膜",
+          "power": 25,
+          "hits": 1,
+          "kind": "defense",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "分かち合う",
+          "power": 15,
+          "hits": 1,
+          "kind": "defense",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "歪愛",
+          "power": 5,
+          "hits": 2,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "生誕",
+          "power": 20,
+          "hits": 1,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "渇望",
+          "power": 5,
+          "hits": 4,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "還る",
+          "power": 15,
+          "hits": 1,
+          "kind": "defense",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "解き放たれた本能",
+          "power": 5,
+          "hits": 3,
+          "kind": "attack",
+          "period": 14,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

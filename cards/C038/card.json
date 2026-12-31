@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C038",
+  "name": "龍炎乱舞",
+  "cost": 5,
+  "basePower": 30,
+  "hits": 1,
+  "draw": 0,
+  "energy": 0,
+  "type": "attack",
+  "target": "all",
+  "copyLimit": 1,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "火傷"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "overhead",
+    "effect": "fire",
+    "duration": 440
+  }
+}

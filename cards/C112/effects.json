@@ -1,0 +1,27 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "vibration",
+        "target": "self",
+        "amount": 3
+      },
+      {
+        "op": "vibrationCount",
+        "target": "self",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "trigger": "onHit",
+    "actions": [
+      {
+        "op": "burn",
+        "target": "target",
+        "amount": 1
+      }
+    ]
+  }
+]

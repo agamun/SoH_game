@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "onUse",
+      "actions": [
+        {
+          "op": "discardLow",
+          "target": "self",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "trigger": "afterBase",
+      "actions": [
+        {
+          "op": "block",
+          "target": "self",
+          "amount": 10
+        }
+      ]
+    }
+  ]
+}

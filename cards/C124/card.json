@@ -1,0 +1,26 @@
+{
+  "id": "C124",
+  "name": "ライトニングサージ",
+  "cost": 4,
+  "basePower": 20,
+  "hits": 2,
+  "type": "attack",
+  "target": "target",
+  "draw": 0,
+  "energy": 0,
+  "copyLimit": 3,
+  "tags": [
+    "エーテル",
+    "破裂"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "description": "エーテル15を消費して全体攻撃。消費できなければ自身に火傷8。的中時、破裂8を付与。",
+  "descriptionMode": "manual",
+  "visual": {
+    "motion": "overhead",
+    "effect": "ether",
+    "duration": 480
+  },
+  "descriptionSignature": "v2-cbfc066"
+}

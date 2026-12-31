@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C013",
+  "name": "絶死",
+  "cost": 4,
+  "basePower": 24,
+  "hits": 1,
+  "draw": 0,
+  "energy": 0,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 1,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "汎用"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "overhead",
+    "effect": "slash",
+    "duration": 440
+  }
+}

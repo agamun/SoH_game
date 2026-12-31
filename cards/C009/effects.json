@@ -1,0 +1,12 @@
+[
+  {
+    "trigger": "onHit",
+    "actions": [
+      {
+        "op": "burn",
+        "target": "target",
+        "amount": 2
+      }
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C048",
+  "name": "エーテルエリクサー",
+  "cost": 3,
+  "basePower": 5,
+  "hits": 1,
+  "draw": 0,
+  "energy": 5,
+  "type": "defense",
+  "target": "self",
+  "copyLimit": 1,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "操作"
+  ],
+  "exhaust": true,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "ready",
+    "effect": "shield",
+    "duration": 440
+  }
+}

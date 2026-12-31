@@ -1,0 +1,22 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "drawSame",
+        "target": "self",
+        "amount": 99
+      }
+    ]
+  },
+  {
+    "trigger": "onHit",
+    "actions": [
+      {
+        "op": "rupture",
+        "target": "target",
+        "amount": 3
+      }
+    ]
+  }
+]

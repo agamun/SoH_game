@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "afterUse",
+      "actions": [
+        {
+          "op": "turnDamageBonus",
+          "target": "self",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

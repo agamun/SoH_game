@@ -1,0 +1,47 @@
+{
+  "id": "E020",
+  "name": "焼け焦げた亡者",
+  "kind": "normal",
+  "hp": 65,
+  "stagger": 40,
+  "block": 0,
+  "immune": false,
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "探索用ベータ調整個体。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "連続攻撃",
+          "kind": "attack",
+          "power": 6,
+          "powerMode": "flat",
+          "hits": 2,
+          "period": 18,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "連続攻撃",
+          "kind": "attack",
+          "power": 6,
+          "powerMode": "flat",
+          "hits": 2,
+          "period": 18,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

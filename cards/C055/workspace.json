@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "afterBase",
+      "actions": [
+        {
+          "op": "counter",
+          "target": "self",
+          "amount": 10
+        }
+      ]
+    }
+  ]
+}

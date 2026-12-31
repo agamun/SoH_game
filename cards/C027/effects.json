@@ -1,0 +1,38 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "power",
+        "target": "self",
+        "amount": {
+          "math": "*",
+          "left": {
+            "math": "/",
+            "left": {
+              "stat": "vibration",
+              "target": "self"
+            },
+            "right": 10
+          },
+          "right": 4
+        }
+      },
+      {
+        "op": "burst",
+        "target": "self",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "trigger": "onHit",
+    "actions": [
+      {
+        "op": "burst",
+        "target": "target",
+        "amount": 3
+      }
+    ]
+  }
+]

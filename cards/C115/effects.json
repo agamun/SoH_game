@@ -1,0 +1,12 @@
+[
+  {
+    "trigger": "afterUse",
+    "actions": [
+      {
+        "op": "copyHighest",
+        "target": "self",
+        "amount": 1
+      }
+    ]
+  }
+]

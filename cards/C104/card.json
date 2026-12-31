@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C104",
+  "name": "過充電",
+  "cost": 3,
+  "basePower": 11,
+  "hits": 3,
+  "draw": 0,
+  "energy": 0,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 3,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "火傷"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "thrust",
+    "effect": "fire",
+    "duration": 640
+  }
+}

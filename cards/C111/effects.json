@@ -1,0 +1,27 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "damageScale",
+        "target": "self",
+        "amount": 200
+      }
+    ]
+  },
+  {
+    "trigger": "onHit",
+    "actions": [
+      {
+        "op": "burn",
+        "target": "target",
+        "amount": 1
+      },
+      {
+        "op": "vibration",
+        "target": "target",
+        "amount": 1
+      }
+    ]
+  }
+]

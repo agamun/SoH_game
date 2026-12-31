@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "onKill",
+      "actions": [
+        {
+          "op": "create",
+          "target": "self",
+          "amount": 1,
+          "cardId": "C113"
+        }
+      ]
+    }
+  ]
+}

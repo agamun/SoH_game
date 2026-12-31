@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "afterBase",
+      "actions": [
+        {
+          "op": "coreTrick",
+          "target": "self",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

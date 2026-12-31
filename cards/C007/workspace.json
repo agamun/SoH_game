@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "onHit",
+      "actions": [
+        {
+          "op": "burst",
+          "target": "target",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

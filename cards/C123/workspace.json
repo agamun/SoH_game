@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "onUse",
+      "actions": [
+        {
+          "op": "if",
+          "condition": {
+            "left": {
+              "stat": "currentCost",
+              "target": "self"
+            },
+            "cmp": "!=",
+            "right": 1
+          },
+          "then": [
+            {
+              "op": "attackPower",
+              "amount": 4,
+              "target": "self"
+            }
+          ],
+          "else": []
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "target": "self"
+        }
+      ]
+    }
+  ]
+}

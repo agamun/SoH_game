@@ -1,0 +1,35 @@
+{
+  "id": "E003",
+  "name": "検証用サンドバッグ",
+  "kind": "object",
+  "hp": 10000,
+  "stagger": 10000,
+  "block": 0,
+  "immune": false,
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "開発専用のカード試験用。長時間待機し、終了時行動を行わない。",
+  "phases": [
+    {
+      "name": "待機",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "待機",
+          "kind": "skill",
+          "power": 0,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 600,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": []
+    }
+  ],
+  "passives": []
+}

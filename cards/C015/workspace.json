@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "afterUse",
+      "actions": [
+        {
+          "op": "if",
+          "condition": {
+            "left": {
+              "stat": "unique",
+              "target": "self"
+            },
+            "cmp": "==",
+            "right": 1
+          },
+          "then": [
+            {
+              "op": "energy",
+              "target": "self",
+              "amount": 1
+            }
+          ],
+          "else": []
+        }
+      ]
+    }
+  ]
+}

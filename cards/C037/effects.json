@@ -1,0 +1,23 @@
+[
+  {
+    "trigger": "onAttack",
+    "actions": [
+      {
+        "op": "power",
+        "target": "self",
+        "amount": {
+          "math": "*",
+          "left": {
+            "math": "/",
+            "left": {
+              "stat": "burn",
+              "target": "target"
+            },
+            "right": 4
+          },
+          "right": 2
+        }
+      }
+    ]
+  }
+]

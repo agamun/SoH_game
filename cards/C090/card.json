@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C090",
+  "name": "キツネノマジナイ",
+  "cost": 2,
+  "basePower": 10,
+  "hits": 1,
+  "draw": 0,
+  "energy": 0,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 1,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "コア・破裂"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "ready",
+    "effect": "core",
+    "duration": 440
+  }
+}

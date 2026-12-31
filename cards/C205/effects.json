@@ -1,0 +1,22 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "power",
+        "target": "self",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "trigger": "onDiscard",
+    "actions": [
+      {
+        "op": "discardAttackPower",
+        "target": "self",
+        "amount": 2
+      }
+    ]
+  }
+]

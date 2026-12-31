@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C095",
+  "name": "トリックスター",
+  "cost": 0,
+  "basePower": 10,
+  "hits": 1,
+  "draw": 0,
+  "energy": 0,
+  "type": "defense",
+  "target": "self",
+  "copyLimit": 1,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "コア・操作"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "ready",
+    "effect": "core",
+    "duration": 440
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "C122",
+  "name": "戦況把握",
+  "cost": 2,
+  "basePower": 22,
+  "hits": 1,
+  "type": "defense",
+  "target": "self",
+  "draw": 0,
+  "energy": 0,
+  "copyLimit": 3,
+  "tags": [
+    "汎用"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "description": "",
+  "descriptionMode": "auto",
+  "visual": {
+    "motion": "sword_guard",
+    "effect": "shield",
+    "duration": 480
+  }
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "trigger": "afterUse",
+    "actions": [
+      {
+        "op": "create",
+        "target": "self",
+        "amount": 1,
+        "cardId": "C030"
+      }
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C049",
+  "name": "竜殺",
+  "cost": 3,
+  "basePower": 8,
+  "hits": 5,
+  "draw": 0,
+  "energy": 0,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 1,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "操作"
+  ],
+  "exhaust": true,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "overhead",
+    "effect": "slash",
+    "duration": 840
+  }
+}

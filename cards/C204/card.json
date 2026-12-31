@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C204",
+  "name": "猫のしっぽ",
+  "cost": 1,
+  "basePower": 12,
+  "hits": 1,
+  "draw": 1,
+  "energy": 0,
+  "type": "defense",
+  "target": "self",
+  "copyLimit": 3,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "ねこばば"
+  ],
+  "exhaust": true,
+  "generatedOnly": true,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "gauntlet_guard",
+    "effect": "shield",
+    "duration": 440
+  }
+}

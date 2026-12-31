@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C101",
+  "name": "へし切り",
+  "cost": 2,
+  "basePower": 9,
+  "hits": 2,
+  "draw": 0,
+  "energy": 0,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 3,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "汎用"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "overhead",
+    "effect": "slash",
+    "duration": 540
+  }
+}

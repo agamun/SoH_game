@@ -1,0 +1,17 @@
+[
+  {
+    "trigger": "onDiscard",
+    "actions": [
+      {
+        "op": "ownCost",
+        "target": "self",
+        "amount": -1
+      },
+      {
+        "op": "discardAttackPower",
+        "target": "self",
+        "amount": 2
+      }
+    ]
+  }
+]

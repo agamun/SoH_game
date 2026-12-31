@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "afterUse",
+      "actions": [
+        {
+          "op": "costAll",
+          "target": "self",
+          "amount": -1
+        }
+      ]
+    }
+  ]
+}

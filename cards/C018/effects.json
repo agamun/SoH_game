@@ -1,0 +1,12 @@
+[
+  {
+    "trigger": "afterBase",
+    "actions": [
+      {
+        "op": "ether",
+        "target": "self",
+        "amount": 3
+      }
+    ]
+  }
+]

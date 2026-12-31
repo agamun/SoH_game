@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C091",
+  "name": "信念に研がれた剣",
+  "cost": 3,
+  "basePower": 1,
+  "hits": 7,
+  "draw": 0,
+  "energy": 0,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 1,
+  "uniqueCostDelta": -1,
+  "tags": [
+    "コア・唯一"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "iai",
+    "effect": "core",
+    "duration": 1000
+  }
+}

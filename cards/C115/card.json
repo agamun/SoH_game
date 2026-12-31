@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C115",
+  "name": "複製（仮名）",
+  "cost": 2,
+  "basePower": 3,
+  "hits": 1,
+  "draw": 0,
+  "energy": 0,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 3,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "操作"
+  ],
+  "exhaust": true,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "ready",
+    "effect": "slash",
+    "duration": 440
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C107",
+  "name": "強まる嵐Ⅲ",
+  "cost": 0,
+  "basePower": 3,
+  "hits": 2,
+  "draw": 1,
+  "energy": 1,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 3,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "汎用"
+  ],
+  "exhaust": false,
+  "generatedOnly": true,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "overhead",
+    "effect": "slash",
+    "duration": 540
+  }
+}

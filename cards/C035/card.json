@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C035",
+  "name": "焼き付ける",
+  "cost": 1,
+  "basePower": 11,
+  "hits": 1,
+  "draw": 1,
+  "energy": 0,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 3,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "火傷"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "slash",
+    "effect": "fire",
+    "duration": 440
+  }
+}

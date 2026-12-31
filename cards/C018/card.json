@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C018",
+  "name": "出力増加",
+  "cost": 0,
+  "basePower": 4,
+  "hits": 1,
+  "draw": 1,
+  "energy": 0,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 3,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "エーテル"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "punch",
+    "effect": "ether",
+    "duration": 440
+  }
+}

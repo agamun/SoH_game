@@ -1,0 +1,14 @@
+{
+  "name": "shade-of-twilight",
+  "version": "0.2.1-beta",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node build.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

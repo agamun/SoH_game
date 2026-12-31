@@ -1,0 +1,35 @@
+{
+  "id": "E108",
+  "name": "異形の眷族",
+  "hp": 30,
+  "stagger": 15,
+  "block": 0,
+  "immune": false,
+  "kind": "normal",
+  "countsForVictory": false,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "眷族。撃破でエネルギー1・1ドロー。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "random",
+      "actions": [
+        {
+          "name": "苦痛の息",
+          "power": 4,
+          "hits": 1,
+          "kind": "attack",
+          "period": 20,
+          "powerMode": "flat",
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": []
+    }
+  ],
+  "passives": []
+}

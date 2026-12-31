@@ -1,0 +1,17 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "block",
+        "amount": 6,
+        "target": "self"
+      },
+      {
+        "op": "draw",
+        "amount": 1,
+        "target": "self"
+      }
+    ]
+  }
+]

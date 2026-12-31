@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "onUse",
+      "actions": [
+        {
+          "op": "if",
+          "condition": {
+            "left": {
+              "stat": "vibration",
+              "target": "self"
+            },
+            "cmp": ">=",
+            "right": 10
+          },
+          "then": [
+            {
+              "op": "consumeVibration",
+              "target": "self",
+              "amount": 10
+            },
+            {
+              "op": "flag1",
+              "target": "self",
+              "amount": 1
+            }
+          ],
+          "else": []
+        },
+        {
+          "op": "if",
+          "condition": {
+            "left": {
+              "stat": "vibration",
+              "target": "self"
+            },
+            "cmp": ">=",
+            "right": 8
+          },
+          "then": [
+            {
+              "op": "consumeVibration",
+              "target": "self",
+              "amount": 8
+            },
+            {
+              "op": "flag2",
+              "target": "self",
+              "amount": 1
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    {
+      "trigger": "onAttack",
+      "actions": [
+        {
+          "op": "if",
+          "condition": {
+            "left": {
+              "stat": "flag1",
+              "target": "self"
+            },
+            "cmp": "==",
+            "right": 1
+          },
+          "then": [
+            {
+              "op": "shieldDamage",
+              "target": "target",
+              "amount": 10
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    {
+      "trigger": "onHit",
+      "actions": [
+        {
+          "op": "vibration",
+          "target": "target",
+          "amount": 2
+        },
+        {
+          "op": "vibrationCount",
+          "target": "target",
+          "amount": 2
+        },
+        {
+          "op": "if",
+          "condition": {
+            "left": {
+              "stat": "hitIndex",
+              "target": "self"
+            },
+            "cmp": "==",
+            "right": {
+              "stat": "hitTotal",
+              "target": "self"
+            }
+          },
+          "then": [
+            {
+              "op": "if",
+              "condition": {
+                "left": {
+                  "stat": "flag2",
+                  "target": "self"
+                },
+                "cmp": "==",
+                "right": 1
+              },
+              "then": [
+                {
+                  "op": "modulate",
+                  "target": "target",
+                  "amount": 0,
+                  "mode": "break"
+                },
+                {
+                  "op": "burst",
+                  "target": "target",
+                  "amount": 1
+                }
+              ],
+              "else": []
+            }
+          ],
+          "else": []
+        }
+      ]
+    }
+  ]
+}

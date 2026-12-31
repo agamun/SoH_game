@@ -1,0 +1,47 @@
+{
+  "id": "E021",
+  "name": "機械化構成員",
+  "kind": "normal",
+  "hp": 75,
+  "stagger": 45,
+  "block": 0,
+  "immune": false,
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "探索用ベータ調整個体。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "連続攻撃",
+          "kind": "attack",
+          "power": 10,
+          "powerMode": "flat",
+          "hits": 2,
+          "period": 18,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "連続攻撃",
+          "kind": "attack",
+          "power": 10,
+          "powerMode": "flat",
+          "hits": 2,
+          "period": 18,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

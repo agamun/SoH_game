@@ -1,0 +1,12 @@
+[
+  {
+    "trigger": "onDiscard",
+    "actions": [
+      {
+        "op": "draw",
+        "target": "self",
+        "amount": 1
+      }
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "onUse",
+      "actions": [
+        {
+          "op": "transferVibration",
+          "target": "target",
+          "amount": 0
+        }
+      ]
+    }
+  ]
+}

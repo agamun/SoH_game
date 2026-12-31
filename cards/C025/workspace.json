@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "trigger": "onUse",
+      "actions": [
+        {
+          "op": "vibration",
+          "target": "self",
+          "amount": 8
+        },
+        {
+          "op": "vibrationCount",
+          "target": "self",
+          "amount": 2
+        },
+        {
+          "op": "if",
+          "condition": {
+            "left": {
+              "stat": "vibration",
+              "target": "self"
+            },
+            "cmp": ">=",
+            "right": 10
+          },
+          "then": [
+            {
+              "op": "power",
+              "target": "self",
+              "amount": 5
+            }
+          ],
+          "else": []
+        }
+      ]
+    }
+  ]
+}

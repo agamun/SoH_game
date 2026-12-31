@@ -1,0 +1,47 @@
+{
+  "id": "E022",
+  "name": "収集者",
+  "kind": "normal",
+  "hp": 60,
+  "stagger": 35,
+  "block": 0,
+  "immune": false,
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "探索用ベータ調整個体。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "打撃",
+          "kind": "attack",
+          "power": 12,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 18,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "打撃",
+          "kind": "attack",
+          "power": 12,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 18,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

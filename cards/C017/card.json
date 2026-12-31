@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "C017",
+  "name": "エーテル回収",
+  "cost": 2,
+  "basePower": 15,
+  "hits": 1,
+  "draw": 0,
+  "energy": 0,
+  "type": "defense",
+  "target": "self",
+  "copyLimit": 3,
+  "uniqueCostDelta": 0,
+  "tags": [
+    "エーテル"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "flavor": "",
+  "description": "",
+  "descriptionMode": "auto",
+  "descriptionSignature": "",
+  "visual": {
+    "motion": "gauntlet_guard",
+    "effect": "ether",
+    "duration": 440
+  }
+}

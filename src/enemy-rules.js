@@ -1,0 +1,28 @@
+import {mods,compares} from './rules.js';
+import {effects as visualEffects} from './sprites.js';
+export const enemyKinds={normal:'通常',elite:'エリート',boss:'ボス',object:'ギミック'};
+export const enemyTargets={self:'自分',player:'プレイヤー',allies:'生存眷族・味方全体（自分以外）',randomAlly:'ランダムな味方',attacker:'攻撃者'};
+export const enemyStats={hp:'HP',maxHp:'最大HP',hpPct:'HP割合 (%)',st:'混乱耐性',block:'ブロック',burn:'火傷',rupture:'破裂威力',ruptureCount:'破裂回数',vibration:'振動威力',vibrationCount:'振動回数',turn:'ターン',allyCount:'生存味方数',phase:'フェーズ番号',absorbed:'吸収数',hitIndex:'ヒット番号',damage:'直前のHPダメージ',energy:'エネルギー',ether:'エーテル'};
+export const enemyOps={damage:'HPダメージ（ブロック可）',block:'ブロック増減',heal:'HP回復',hpLoss:'HP減少（ブロック無視）',burn:'火傷',rupture:'破裂威力',ruptureCount:'破裂回数',vibration:'振動威力',vibrationCount:'振動回数',burst:'鳴動',modulate:'振動変調',energy:'エネルギー増減',draw:'ドロー',discardRandom:'ランダムに手札を捨てる',hpReduction:'HPダメージ固定減少',damageBonus:'攻撃威力補正',damageTaken:'被ダメージ固定補正',damageTakenPct:'被ダメージ割合補正 (%)',damageDealtPct:'与ダメージ割合補正 (%)',summon:'敵を召喚',absorb:'眷族を吸収',phase:'フェーズを指定',revive:'HPを回復して復活',if:'条件分岐'};
+export const passiveEvents={battleStart:'戦闘開始',turnStart:'ターン開始',turnEnd:'ターン終了',beforeAction:'行動前',afterAction:'行動後',onHit:'命中時',onDamaged:'HPダメージを受けた時',onStagger:'混乱耐性が0になった時',onRecovery:'混乱解除時',onDefeat:'HPが0になった時'};
+export const newAction=()=>({name:'通常攻撃',kind:'attack',power:10,powerMode:'flat',hits:1,period:14,guaranteed:false,condition:null,effects:[]});
+export const newPhase=()=>({name:'第一段階',threshold:100,mode:'fixed',actions:[newAction()],endActions:[newAction()]});
+export const newEnemy=()=>({id:'E003',name:'新しい敵',kind:'normal',hp:50,stagger:25,block:0,immune:false,countsForVictory:true,fireHealReduction:0,ruptureDamageIncrease:0,passiveText:'',phases:[newPhase()],passives:[]});
+const integer=(n,min,max,label)=>{if(!Number.isInteger(n)||n<min||n>max)throw Error(label+'：'+min+'〜'+max+'の整数')};
+const key=(o,k,label)=>{if(!Object.hasOwn(o,k))throw Error(label+'が不正')};
+const txt=(v,max,label)=>{if(typeof v!=='string'||!v.trim()||v.length>max)throw Error(label+'が不正')};
+export function validateEnemy(e){
+ if(!/^E\d{3,6}$/.test(e.id))throw Error('敵IDは E + 3〜6桁の数字');
+ txt(e.name,80,'敵の名前');key(enemyKinds,e.kind,'敵の種類');integer(e.hp,1,999999,'最大HP');integer(e.stagger,1,999999,'混乱耐性');integer(e.block,0,999999,'初期ブロック');
+ if(typeof e.immune!=='boolean'||typeof e.countsForVictory!=='boolean')throw Error('混乱／勝利条件フラグ');integer(e.fireHealReduction??0,0,100,'火傷による回復減少率');integer(e.ruptureDamageIncrease??0,0,999,'破裂による被ダメージ増加率');
+ if(typeof e.passiveText!=='string'||e.passiveText.length>3000)throw Error('パッシブ説明');
+ let count=0;
+ function expr(x,d=0){if(d>6)throw Error('式が深すぎる');if(typeof x==='number'){integer(x,-999999,999999,'数値');return}if(!x||typeof x!=='object')throw Error('数式');if(x.stat){key(enemyStats,x.stat,'参照値');if(!['self','player','target'].includes(x.target))throw Error('参照対象');return}if(!['+','-','*','/','floor'].includes(x.math))throw Error('演算');expr(x.left,d+1);if(x.math!=='floor')expr(x.right,d+1)}
+ function condition(c,d=0){if(!c||d>5)throw Error('条件');if(c.logic){if(!['and','or'].includes(c.logic)||!Array.isArray(c.items)||c.items.length<2||c.items.length>8)throw Error('AND/OR');c.items.forEach(v=>condition(v,d+1))}else{key(compares,c.cmp,'比較');expr(c.left);expr(c.right)}}
+ function effects(list,d=0){if(!Array.isArray(list)||d>6)throw Error('効果ブロック');for(const b of list){if(++count>500)throw Error('効果数上限');key(enemyOps,b.op,'効果');if(b.when&&!['beforeAction','onHit','afterAction'].includes(b.when))throw Error('行動効果タイミング');if(b.op==='if'){condition(b.condition);effects(b.then,d+1);effects(b.else,d+1);continue}key(enemyTargets,b.target,'効果対象');if(b.op==='modulate'){key(mods,b.mode,'変調');continue}if(b.op==='summon'&&!/^E\d{3,6}$/.test(b.enemyId))throw Error('召喚先ID');if(['hpReduction','damageBonus','damageTaken','damageTakenPct','damageDealtPct'].includes(b.op))integer(b.duration,1,999999,'持続ターン');if(b.op==='phase'){integer(b.amount,1,e.phases.length,'フェーズ番号');continue}expr(b.amount??0)}}
+ function action(a){if(a.visual!==undefined&&(!a.visual||!Object.hasOwn(visualEffects,a.visual.effect)||!Number.isInteger(a.visual.duration)||a.visual.duration<100||a.visual.duration>1000))throw Error('演出設定が不正');txt(a.name,80,'行動名');if(!['attack','defense','skill'].includes(a.kind)||!['flat','percent'].includes(a.powerMode)||typeof a.guaranteed!=='boolean')throw Error('行動種別');expr(a.power);integer(a.hits,1,30,'ヒット数');if(!Number.isFinite(a.period)||a.period<1||a.period>600)throw Error('行動周期1〜600秒');if(a.condition)condition(a.condition);effects(a.effects)}
+ if(!Array.isArray(e.phases)||e.phases.length<1||e.phases.length>12)throw Error('フェーズは1〜12');for(const [i,p] of e.phases.entries()){txt(p.name,80,'フェーズ名');integer(p.threshold,0,100,'移行HP%');if(i===0&&p.threshold!==100||i>0&&p.threshold>e.phases[i-1].threshold)throw Error('HP閾値は100から降順');if(!['fixed','priority','random'].includes(p.mode))throw Error('行動方式');if(!Array.isArray(p.actions)||!p.actions.length||p.actions.length>60)throw Error('通常行動は1〜60件');if(!Array.isArray(p.endActions)||p.endActions.length>30)throw Error('終了時行動は0〜30件');for(const a of [...p.actions,...p.endActions])action(a)}
+ if(!Array.isArray(e.passives)||e.passives.length>30)throw Error('パッシブ数上限');for(const p of e.passives){key(passiveEvents,p.trigger,'発動条件');effects(p.effects)}return true
+}
+export function attackLabel(a){if(!a)return '行動なし';const p=typeof a.power==='number'?a.power:'変動';return a.kind==='attack'?(a.powerMode==='percent'?p+'%':p)+' × '+a.hits:a.kind==='defense'?'盾 '+p:'特殊'}
+export function enemySummary(e){return e.phases.map(p=>p.name+'：'+p.actions.map(a=>a.name+' '+attackLabel(a)+' / '+a.period+'秒').join(' → ')).join('\n')}

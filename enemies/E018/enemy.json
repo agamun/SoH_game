@@ -1,0 +1,126 @@
+{
+  "id": "E018",
+  "name": "道化師",
+  "kind": "normal",
+  "hp": 45,
+  "stagger": 25,
+  "block": 0,
+  "immune": false,
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "予告行動をランダムに選択。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "random",
+      "actions": [
+        {
+          "name": "奇襲",
+          "kind": "attack",
+          "power": 18,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "乱舞",
+          "kind": "attack",
+          "power": 6,
+          "powerMode": "flat",
+          "hits": 3,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "身をかわす",
+          "kind": "defense",
+          "power": 15,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "手札崩し",
+          "kind": "skill",
+          "power": 0,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "discardRandom",
+              "target": "player",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "endActions": [
+        {
+          "name": "奇襲",
+          "kind": "attack",
+          "power": 18,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "乱舞",
+          "kind": "attack",
+          "power": 6,
+          "powerMode": "flat",
+          "hits": 3,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "身をかわす",
+          "kind": "defense",
+          "power": 15,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "手札崩し",
+          "kind": "skill",
+          "power": 0,
+          "powerMode": "flat",
+          "hits": 1,
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "discardRandom",
+              "target": "player",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [],
+  "dropEnemyCard": "EC029"
+}

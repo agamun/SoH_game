@@ -1,0 +1,24 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "discardHighest",
+        "target": "self",
+        "amount": 1
+      },
+      {
+        "op": "hpDamagePct",
+        "target": "self",
+        "amount": {
+          "math": "*",
+          "left": {
+            "stat": "discardCost",
+            "target": "self"
+          },
+          "right": 10
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "id": "C121",
+  "name": "攻防一体",
+  "cost": 2,
+  "basePower": 12,
+  "hits": 2,
+  "type": "attack",
+  "target": "target",
+  "draw": 0,
+  "energy": 0,
+  "copyLimit": 3,
+  "tags": [
+    "汎用"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "description": "",
+  "descriptionMode": "auto",
+  "visual": {
+    "motion": "slash",
+    "effect": "slash",
+    "duration": 480
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "C117",
+  "name": "筋電圧縮強化",
+  "cost": 3,
+  "basePower": 11,
+  "hits": 1,
+  "type": "attack",
+  "target": "target",
+  "draw": 0,
+  "energy": 0,
+  "copyLimit": 3,
+  "tags": [
+    "汎用"
+  ],
+  "exhaust": false,
+  "generatedOnly": false,
+  "description": "",
+  "descriptionMode": "auto",
+  "visual": {
+    "motion": "punch",
+    "effect": "impact",
+    "duration": 480
+  }
+}

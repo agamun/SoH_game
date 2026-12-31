@@ -1,0 +1,12 @@
+[
+  {
+    "trigger": "onDiscard",
+    "actions": [
+      {
+        "op": "energy",
+        "target": "self",
+        "amount": 1
+      }
+    ]
+  }
+]
