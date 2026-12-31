@@ -83,7 +83,7 @@ export class Battle{
    enemyEffects(this,e,a.effects.filter(x=>x.when==='onHit'),{attacker:this.self,hitIndex:h+1,damage:r.hp});enemyPassive(this,e,'onHit',{attacker:this.self,hitIndex:h+1,damage:r.hp});beta.bossOnHit(this,e,a,r,meta);
    if(this.self.block>0&&this.fireCoat&&e.hp)this.applyBurn(e,this.fireCoat);if(this.self.block>0&&this.counterPower&&e.hp)this.damage(e,this.counterPower,false,"反撃",this.self,0,{reflection:true});
  }
- if(a.kind==='defense'&&e.hp){const n=Math.floor(Math.max(0,power+(beta.hasHard(this,e,2)?2:0))*beta.blockFactor(e));e.block+=n;if(n)emitFeedback(this,'gainBlock',e,n)}
+ if(a.kind==='defense'&&e.hp){const n=Math.floor(Math.max(0,power+(beta.hasHard(this,e,2)?2:0))*beta.blockFactor(e));const before=e.block;e.block+=n;const gain=e.block-before;if(gain)emitFeedback(this,'gainBlock',e,gain)}
  enemyEffects(this,e,a.effects.filter(x=>!x.when||x.when==='afterAction'),{attacker:this.self,damage:hpDamage});
  beta.bossAfter(this,e,a,hpDamage,absorbed);
  if(hpDamage>0)pulse(this.self,'hit');else if(absorbed>0)pulse(this.self,'defense');enemyPassive(this,e,'afterAction',{attacker:this.self,damage:hpDamage});

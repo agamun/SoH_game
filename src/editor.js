@@ -14,7 +14,7 @@ function changed(){dirty=true;notice='';refreshPreview()}
 function modify(fn){fn();dirty=true;notice='';render()}
 const names=()=>Object.fromEntries([...all,card].map(c=>[c.id,c.name]));
 function refreshPreview(){
- const p=document.querySelector('#preview');if(p)p.innerHTML=detailMarkup(cardView(card,{names:names()}));
+ const p=document.querySelector('#preview');if(p)p.innerHTML=detailMarkup(cardView(card,{names:names()}),{terms:false});
  const a=document.querySelector('#autoText');if(a)a.textContent=automaticDescription(card,names())||'追加効果なし';
  const w=document.querySelector('#descriptionWarning');if(w){w.hidden=!descriptionStale(card);w.textContent='効果が変更されています。手動説明文を確認してください。'}
  const review=document.querySelector('#reviewDescription');if(review)review.disabled=!descriptionStale(card);

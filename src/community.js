@@ -1,3 +1,4 @@
+import {screenButton,initScreenMode} from './screen-mode.js';
 import {esc} from './presentation.js';
 import {GameAudio,audioMarkup} from './audio.js';
 
@@ -25,9 +26,9 @@ export function communityMarkup(config={}){
  }).join('');
 }
 export async function initCommunity(){
- const app=document.getElementById('app'),audio=new GameAudio();
+ const app=document.getElementById('app'),audio=new GameAudio();initScreenMode();
  let config={};try{const r=await fetch('/src/community-config.json',{cache:'no-store'});if(r.ok)config=await r.json()}catch{}
- app.innerHTML='<header><strong>SHADE OF TWILIGHT</strong><a href="/">タイトルへ</a>'+audioMarkup(audio.settings)+'</header><div class="community-content"><h1>ご意見・カード案</h1><nav class="community-tabs"><a href="#feedback">ご意見番</a><a href="#cards">カード案投稿</a></nav>'+communityMarkup(config)+'<p class="community-note">投稿はGoogleフォームで受け付けます。個人情報・他者の著作物・パスワードなどは投稿しないでください。カード案は採用を保証するものではなく、実装時に変更する場合があります。</p></div>';
+ app.innerHTML='<header><strong>SHADE OF TWILIGHT</strong><a href="/">タイトルへ</a>'+audioMarkup(audio.settings)+screenButton()+'</header><div class="community-content"><h1>ご意見・カード案</h1><nav class="community-tabs"><a href="#feedback">ご意見番</a><a href="#cards">カード案投稿</a></nav>'+communityMarkup(config)+'<p class="community-note">投稿はGoogleフォームで受け付けます。個人情報・他者の著作物・パスワードなどは投稿しないでください。カード案は採用を保証するものではなく、実装時に変更する場合があります。</p></div>';
  const sync=()=>audio.sync('title',document.hidden);
  document.addEventListener('pointerdown',()=>{audio.unlock();sync()});
  document.addEventListener('keydown',()=>{audio.unlock();sync()});

@@ -14,7 +14,7 @@ test('readable hand preserves all card names, artwork, effects and power',()=>{
   if(c.exhaust)assert.ok(h.includes('使い切り'),id);
   const detail=detailMarkup(v,{art:false});
   assert.ok(detail.includes(esc(v.name)));
-  if(v.desc)assert.ok(detail.includes(esc(v.desc)));
+  if(v.desc)assert.ok(detail.replace(/<button[^>]*class="term-link"[^>]*>|<\/button>/g,'').includes(esc(v.desc)));
   assert.ok(!detail.includes('sot-face'));
  }
 });

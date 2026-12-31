@@ -2,14 +2,14 @@
   "id": "E101",
   "name": "剣客",
   "hp": 300,
-  "stagger": 100,
+  "stagger": 70,
   "block": 0,
   "immune": false,
   "kind": "boss",
   "countsForVictory": true,
   "fireHealReduction": 0,
   "ruptureDamageIncrease": 0,
-  "passiveText": "残心：ターン開始時、練気×5のブロック（1回の獲得上限40）。刀、そして息一つ：練気30以上で一閃。混乱で練気半減。",
+  "passiveText": "残心：ターン開始時、練気×2のブロック（1回の獲得上限30）。刀、そして息一つ：練気30以上で一閃。混乱で練気半減。 ブロックの保有上限は50。",
   "phases": [
     {
       "name": "通常",
@@ -73,7 +73,7 @@
         },
         {
           "name": "皐月一閃",
-          "power": 20,
+          "power": 15,
           "hits": 1,
           "kind": "attack",
           "period": 14,
@@ -84,7 +84,7 @@
         },
         {
           "name": "殺気一閃",
-          "power": 25,
+          "power": 20,
           "hits": 1,
           "kind": "attack",
           "period": 14,

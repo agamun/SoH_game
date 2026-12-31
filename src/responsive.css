@@ -1,0 +1,201 @@
+/* 0.2.6: viewport-aware screen controls and independent deck scroll panes.
+ * Loaded after the card styles so the compact rules cannot be overridden. */
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.screen-toggle{white-space:nowrap;flex:none;font-size:13px;line-height:1.2}
+.screen-exit,html[data-fullscreen=on] .screen-enter{display:none}
+html[data-fullscreen=on] .screen-exit{display:inline}
+.menuhead .screen-toggle{display:block;margin:12px auto 0}
+#screenHint{position:fixed;z-index:20000;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:90vw;width:max-content;padding:10px 14px;border:1px solid #b99c68;border-radius:5px;background:#232b30;color:#fff0d0;font-size:13px;box-shadow:0 3px 16px #0009}
+#screenHint[hidden]{display:none}
+#app:has(.deck-mode){max-width:none}
+.beta-run.deck-mode{height:calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom));height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:0;max-width:none;width:100%;margin:0;padding:clamp(4px,1vw,12px);border:0;border-radius:0;display:flex;flex-direction:column;overflow:hidden;gap:5px}
+.deck-mode>header{flex:none;gap:6px;padding:5px 8px;flex-wrap:wrap}
+.deck-mode>header strong{margin-right:auto;font-size:12px;letter-spacing:.06em}
+.deck-mode>header button{padding:5px 8px;font-size:12px}
+.deck-mode>.beta-head{flex:none;padding:0 6px;font-size:12px;gap:4px 12px;justify-content:flex-start}
+.deck-mode>.beta-head h1{font-size:16px;margin:0}
+.deck-mode>.beta-notice{flex:none;margin:0;padding:4px 8px;font-size:12px;max-height:3em;overflow:auto}
+.deck-mode>:not(header,.beta-head,.beta-notice,.visual-deck){display:none}
+.deck-mode .visual-deck{flex:1 1 auto;min-height:0;margin:0;padding:clamp(5px,1vw,12px);display:flex;flex-direction:column;overflow:hidden;gap:4px}
+.visual-deck>.beta-head{flex:none;gap:5px;justify-content:flex-start}
+.visual-deck>.beta-head h2{font-size:18px;margin:0 auto 0 0}
+.visual-deck>.beta-head button{padding:4px 12px}
+.visual-deck .deck-instruction{flex:none;margin:0 0 3px;line-height:1.3;font-size:12px}
+.deck-workspace{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;min-height:0;align-items:stretch;overflow:hidden}
+.deck-workspace:not(:has(.pool-side)){grid-template-columns:minmax(0,1fr)}
+.deck-workspace .deck-side,.deck-workspace .pool-side{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;gap:5px}
+.deck-workspace .pool-side{position:static;inset:auto;place-content:normal;height:auto;min-height:0;z-index:auto;background:none;text-align:left;border-left:1px solid #605443;padding-left:10px}
+.pool-side .beta-head{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px}
+.pool-side .beta-head h3{font-size:15px;margin:0}
+.pool-side .beta-head label{grid-column:1/-1;min-width:0;display:block}
+.pool-side .beta-head input,.pool-side .beta-head select,.pool-side .beta-head button{font-size:12px;min-height:30px;padding:4px 7px}
+.pool-side .beta-head input{width:100%}
+.deck-workspace .visual-deck-grid,.deck-workspace .pool-side .visual-pool{flex:1 1 auto;min-height:0;max-height:none;margin:0;padding:4px;overflow:auto;align-content:start;grid-auto-rows:max-content;overscroll-behavior:contain;scrollbar-gutter:stable;touch-action:pan-y;gap:6px}
+.deck-workspace .visual-deck-grid{grid-template-columns:repeat(5,minmax(0,142px))}
+.deck-workspace:not(:has(.pool-side)) .visual-deck-grid{grid-template-columns:repeat(auto-fill,minmax(105px,142px))}
+.deck-workspace .pool-side .visual-pool{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+.deck-workspace .visual-card{max-width:148px;min-width:0;align-self:start;overflow:hidden}
+.deck-workspace .visual-card.chosen{outline:2px solid #e7c783;outline-offset:-2px}
+.deck-workspace .visual-card .card{touch-action:pan-y}
+.deck-workspace .visual-card .sot-hand-face{height:clamp(126px,26vh,194px);min-height:0;aspect-ratio:auto;grid-template-rows:20px minmax(22px,auto) minmax(24px,1fr) 19px 30px;padding:2px;gap:1px}
+.deck-workspace .sot-hand-face .hand-card-header{padding:1px 2px;gap:2px}
+.deck-workspace .sot-hand-face .sot-name{font-size:11px;line-height:1.1;padding:1px;min-height:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center}
+.deck-workspace .sot-hand-face .sot-name.long{font-size:10px}
+.deck-workspace .sot-hand-face .sot-type{font-size:9px;gap:2px}
+.deck-workspace .sot-hand-face .sot-cost{width:17px;height:17px;flex-basis:17px;font-size:12px}
+.deck-workspace .sot-hand-face .sot-power{font-size:11px;padding:0 1px}
+.deck-workspace .sot-hand-face .sot-desc{font-size:10px;line-height:1.2;padding:2px;max-height:none;-webkit-line-clamp:2}
+.deck-workspace .visual-card-tools{padding:2px 1px 0;gap:2px;min-height:26px}
+.deck-workspace .visual-card-tools button{padding:4px 6px;font-size:11px;min-height:24px}
+.deck-workspace .visual-card-tools small{font-size:10px;display:block}
+.deck-analysis-fold{flex:none;background:#171e22;border:1px solid #5b5141;border-radius:4px;max-height:45%;overflow:auto}
+.deck-analysis-fold summary{cursor:pointer;color:#e3c48b;font-size:12px;font-weight:600;padding:5px 8px}
+.deck-analysis-fold .deck-analysis{margin:0;border:0;padding:5px}
+.deck-analysis-fold .deck-metrics strong{font-size:17px}
+.pool-empty{grid-column:1/-1;padding:8px;font-size:12px;color:#c4b59b}
+.beta-modal{padding:8px}
+.beta-modal>article,.beta-modal .battle-deck-modal,.inspectionPanel{max-height:calc(100dvh - 16px);overscroll-behavior:contain}
+.beta-modal .battle-deck-modal .visual-deck-grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:6px}
+.beta-modal .battle-deck-modal .visual-card{max-width:160px}
+.beta-modal .battle-deck-modal .sot-hand-face,.codex-grid .sot-hand-face{height:190px;grid-template-rows:23px 28px minmax(30px,1fr) 21px 42px;padding:3px;gap:1px}
+.beta-modal .battle-deck-modal .sot-name,.codex-grid .sot-name{font-size:12px}
+.beta-modal .battle-deck-modal .sot-desc,.codex-grid .sot-desc{font-size:10.5px;-webkit-line-clamp:3}
+.codex-grid{grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:7px;align-items:start}
+.codex-grid .card{width:100%;max-width:165px;height:auto;min-height:0;padding:0;display:block}
+@media(max-width:1050px){
+ .deck-workspace{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:7px}
+ .deck-workspace .visual-deck-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .deck-workspace .pool-side .visual-pool{grid-template-columns:repeat(auto-fill,minmax(91px,1fr))}
+ .deck-workspace .sot-hand-face .sot-type .concepts{display:none}
+}
+@media(max-height:580px) and (orientation:landscape){
+ .deck-mode>header{padding:3px 6px}
+ .deck-mode>header strong{font-size:11px}
+ .deck-mode>.beta-head{font-size:11px;line-height:1.2}
+ .deck-mode>.beta-head h1{font-size:13px}
+ .visual-deck>.beta-head h2{font-size:15px}
+ .visual-deck .deck-instruction{font-size:11px}
+ .pool-side .beta-head h3{font-size:12px}
+ .pool-side .beta-head{grid-template-columns:minmax(0,1fr) minmax(65px,.6fr) auto auto;gap:3px}
+ .pool-side .beta-head h3{grid-column:1/-1}
+ .pool-side .beta-head label{grid-column:auto}
+ .pool-side .beta-head input,.pool-side .beta-head select,.pool-side .beta-head button{min-height:27px;font-size:11px;padding:3px 4px}
+ .deck-workspace .visual-card .sot-hand-face{height:clamp(106px,34dvh,152px);grid-template-rows:17px minmax(19px,auto) minmax(22px,1fr) 17px 21px}
+ .deck-workspace .sot-hand-face .sot-cost{width:15px;height:15px;flex-basis:15px;font-size:11px}
+ .deck-workspace .sot-hand-face .sot-desc{font-size:9px;-webkit-line-clamp:2}
+ .deck-workspace .visual-card-tools{min-height:23px}
+ .deck-workspace .visual-card-tools button{min-height:22px;padding:2px 5px}
+ /* Keep combat forecasts, target and the hand within a short viewport. */
+ #app:has(#battleMain)>header{padding:3px 7px;gap:5px;font-size:11px;flex-wrap:wrap}
+ #app:has(#battleMain)>header button,#app:has(#battleMain)>header .audioSettings>summary{font-size:11px;padding:3px 7px}
+ #battleMain .arena{min-height:0;height:auto;padding:3px 5px;gap:5px}
+ #battleMain .arena .combatant{min-width:90px;max-width:220px;font-size:10px;line-height:1.15}
+ #battleMain .combatant .figure{height:clamp(33px,13dvh,72px);min-height:0}
+ #battleMain .combatant .forecast{min-height:0;padding:2px 4px;gap:2px}
+ #battleMain .forecast-name,#battleMain .forecast-clock{font-size:10px}
+ #battleMain .forecast-clock strong{font-size:13px}
+ #battleMain .forecast-track{height:4px}
+ #battleMain .status{font-size:9px;gap:2px;margin-top:1px}
+ #battleMain .status span{padding:1px 3px}
+ #battleMain .hud{padding:3px 6px;gap:3px 6px;font-size:11px}
+ #battleMain .energy strong,#battleMain .ether strong{font-size:16px}
+ #battleMain .end-forecast{padding:2px 4px;font-size:10px;line-height:1.15}
+ #battleMain .end-forecast b{display:inline;font-size:10px}
+ #battleMain .hud button{padding:5px 8px;font-size:12px}
+ #battleMain .hand{padding:3px 6px;gap:5px;min-height:0;overflow-x:auto;overflow-y:hidden}
+ #battleMain .cardSlot{flex:0 0 clamp(95px,17vw,143px);gap:2px}
+ #battleMain .sot-hand-face{height:clamp(92px,30dvh,158px);grid-template-rows:17px 22px minmax(19px,1fr) 17px 22px;padding:2px;gap:1px}
+ #battleMain .sot-hand-face .sot-cost{height:15px;width:15px;flex-basis:15px;font-size:11px}
+ #battleMain .sot-hand-face .sot-name{font-size:11px;padding:1px}
+ #battleMain .sot-hand-face .sot-power{font-size:11px}
+ #battleMain .sot-hand-face .sot-desc{font-size:9px;padding:1px 3px;-webkit-line-clamp:2}
+ #battleMain .sot-hand-face .sot-type{font-size:9px}
+ #battleMain .sot-hand-face .concepts{display:none}
+ #battleMain .sot-hand-face .hand-card-header{padding:0 2px}
+ #battleMain .inspectCard{padding:2px 4px;min-height:22px}
+ #battleMain .enemyEquipment:not(:has([data-equipment])){display:none}
+ #battleMain .enemyEquipment{padding:2px 6px!important}
+ #battleMain .enemyEquipment .leather-pockets{padding:2px;gap:3px}
+ #battleMain .enemyEquipment .leather-pocket{min-height:0;padding:1px 2px 5px}
+ #battleMain .enemyEquipment .pocket-card{min-height:0;padding:2px;gap:1px}
+ #battleMain .enemyEquipment .pocket-card b{font-size:10px}
+ #battleMain .enemyEquipment .pocket-card small{font-size:9px}
+ #battleMain .enemyEquipment .pocket-seam{height:5px}
+ #battleMain footer{padding:3px 6px;gap:3px;flex-wrap:wrap;font-size:10px}
+ #battleMain footer .commands{gap:3px;flex-wrap:wrap}
+ #battleMain footer button{font-size:11px;padding:3px 5px}
+ #battleMain #tutorial{position:relative;padding:3px 6px}
+ #battleMain .guide-text{font-size:11px;line-height:1.25;margin-top:1px}
+ #battleMain .guide-head{font-size:11px}
+ #battleMain .guide-head button{padding:2px 5px;font-size:10px}
+ #battleMain .readyOverlay{padding:3px 6px;gap:4px}
+ #battleMain .readyOverlay h2{font-size:13px}
+ #battleMain .readyOverlay p{font-size:11px}
+ #battleMain .readyOverlay button{padding:4px 7px}
+}
+@media(max-width:640px) and (orientation:portrait){
+ header,footer{flex-wrap:wrap;padding:6px;gap:6px}
+ .menuhead .primary{margin:4px}
+ .deck-mode>header strong{font-size:10px;flex:1 0 100%}
+ .deck-mode .deck-workspace:has(.pool-side){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+ .deck-workspace .visual-deck-grid,.deck-workspace .pool-side .visual-pool{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .deck-workspace .pool-side{border-left:0;border-top:1px solid #605443;padding:5px 0 0}
+ .deck-workspace .visual-card{max-width:none}
+ .deck-workspace .visual-card .sot-hand-face{height:132px}
+ .pool-side .beta-head{grid-template-columns:minmax(0,1fr) minmax(60px,.7fr) auto auto;gap:3px}
+ .pool-side .beta-head label{grid-column:auto}
+ .pool-side .beta-head input,.pool-side .beta-head button,.pool-side .beta-head select{font-size:11px;padding:4px 3px}
+ .deck-workspace .visual-card-tools small{display:block}
+ .codex-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .codex-grid .sot-hand-face{height:158px;grid-template-rows:20px 26px minmax(20px,1fr) 18px 35px}
+ .codex-grid .sot-power{font-size:12px}
+ #battleMain .hand .cardSlot{flex-basis:132px}
+ #battleMain .hand .sot-hand-face{height:212px;grid-template-rows:24px 34px minmax(25px,1fr) 22px 63px}
+ #battleMain .arena{justify-content:flex-start;overflow-x:auto}
+}
+@media(orientation:portrait) and (max-width:650px){.menu::before{content:"横向きでのプレイを推奨します。全画面ボタンから切り替えられます。"}}
+/* Touch: swipe along the hand to browse, or drag vertically onto an enemy.
+ * Deck touch cards similarly allow vertical scrolling and horizontal drag. */
+@media(pointer:coarse){
+ #battleMain .cardSlot .card{touch-action:pan-x}
+ .deck-workspace .visual-card-tools button{min-height:28px}
+}
+
+/* 0.2.6 guide & glossary: native modal keeps the underlying battle inert. */
+.guide-open{white-space:nowrap}
+.menuhead .guide-open{margin:12px 4px 0}
+.term-link{display:inline;padding:0;margin:0;min-height:0;border:0;border-radius:0;background:none;color:#e5c78b;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:normal}
+.term-link:hover,.term-link:focus-visible{color:#fff0c4;outline:1px solid #d5b77a;outline-offset:1px}
+.guide-dialog{box-sizing:border-box;width:min(1000px,calc(100vw - 22px));height:min(740px,calc(100dvh - 22px));max-width:none;max-height:none;padding:0;border:1px solid #9a825e;border-radius:8px;color:#e8dfd0;background:#20282d;overflow:hidden;margin:auto}
+.guide-dialog[open]{display:flex;flex-direction:column}
+.guide-dialog::backdrop{background:#0a0e12c9}
+.guide-toolbar{display:flex;align-items:center;flex-wrap:wrap;padding:8px 12px;gap:6px;background:#191f23;border-bottom:1px solid #665843;flex:none}
+.guide-toolbar strong{margin-right:auto;color:#e0c28a;letter-spacing:.05em}
+.guide-toolbar button[aria-pressed=true],.guide-nav button[aria-current=page]{border-color:#d5b77a;background:#473b2b;color:#ffe3ab}
+.guide-layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(135px,230px) minmax(0,1fr);overflow:hidden}
+.guide-nav,.guide-reading{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;padding:10px}
+.guide-nav{background:#161d21;border-right:1px solid #665843;display:flex;flex-direction:column;gap:5px}
+.guide-nav button{flex:none;text-align:left;white-space:normal;line-height:1.35;font-size:13px}
+.guide-reading{padding:16px 20px;line-height:1.8;color:#e8dfd0}
+.guide-reading h2{margin:0 0 8px;font-size:24px;color:#e5c58e;line-height:1.25}
+.guide-reading h3{font-size:14px;margin:14px 0 6px;color:#d5bd8c}
+.guide-reading p{margin:0 0 12px;overflow-wrap:anywhere;white-space:pre-wrap}
+.guide-search{flex:none;display:flex;gap:6px;padding:8px 12px;background:#151b20;border-bottom:1px solid #554c3d}
+.guide-search input{flex:1;min-width:0;font:inherit;padding:7px;border:1px solid #8c7654;background:#10161b;color:#e8dfd0;border-radius:4px}
+.guide-related-list{display:flex;flex-wrap:wrap;gap:6px}
+.guide-related,.guide-back{padding:4px 9px;font-size:12px}
+.guide-back{margin-bottom:9px}
+.guide-category{display:inline-block;color:#b3bfbd;font-size:12px;margin-bottom:9px}
+@media(max-height:580px),(max-width:640px){
+ .guide-dialog{width:calc(100vw - 12px);height:calc(100dvh - 12px)}
+ .guide-toolbar{padding:4px 6px;gap:4px}
+ .guide-toolbar button{padding:4px 7px;font-size:12px}
+ .guide-toolbar strong{font-size:12px}
+ .guide-layout{grid-template-columns:minmax(100px,28%) minmax(0,1fr)}
+ .guide-nav,.guide-reading{padding:6px}
+ .guide-nav button{padding:5px;font-size:11px}
+ .guide-reading{font-size:13px;line-height:1.65}
+ .guide-reading h2{font-size:18px}
+ .guide-search{padding:5px 6px}
+ .guide-search input,.guide-search select{padding:5px;font-size:12px}
+}
