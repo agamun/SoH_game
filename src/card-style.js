@@ -1,17 +1,18 @@
 // Presentation preference only; no run state, combat data, or card rules depend on it.
 export const CARD_STYLE_KEY='sot-card-style';
-let fallback='pictogram';
+export const DEFAULT_CARD_STYLE='art';
+let fallback=DEFAULT_CARD_STYLE;
 export function cardStyle(storage){
- try{const value=(storage??globalThis.localStorage)?.getItem(CARD_STYLE_KEY);return value===null||value===undefined?(storage?'pictogram':fallback):value==='art'?'art':'pictogram'}catch{return fallback}
+ try{const value=(storage??globalThis.localStorage)?.getItem(CARD_STYLE_KEY);return value===null||value===undefined?(storage?DEFAULT_CARD_STYLE:fallback):value==='pictogram'?'pictogram':DEFAULT_CARD_STYLE}catch{return fallback}
 }
 export function setCardStyle(value,storage){
- value=value==='art'?'art':'pictogram';
+ value=value==='pictogram'?'pictogram':DEFAULT_CARD_STYLE;
  fallback=value;try{(storage??globalThis.localStorage)?.setItem(CARD_STYLE_KEY,value)}catch{}
  return value;
 }
 export function cardStyleControl(){
  const value=cardStyle();
- return '<label class="card-style-control"><span>カード表示</span><select data-card-style aria-label="カードの表示形式"><option value="pictogram" '+(value==='pictogram'?'selected':'')+'>ピクトグラム</option><option value="art" '+(value==='art'?'selected':'')+'>イラスト</option></select></label>';
+ return '<label class="card-style-control"><span>カード表示</span><select data-card-style aria-label="カードの表示形式"><option value="art" '+(value==='art'?'selected':'')+'>イラスト</option><option value="pictogram" '+(value==='pictogram'?'selected':'')+'>ピクトグラム</option></select></label>';
 }
 export function initCardStyle(doc=globalThis.document,win=globalThis.window){
  if(!doc?.documentElement?.dataset)return;

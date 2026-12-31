@@ -65,24 +65,64 @@
 @keyframes foil-shift{from{background-position:0% 0%}to{background-position:100% 80%}}
 @media(prefers-reduced-motion:reduce){.sot-enchanted .sot-holo{animation:none;background-position:45% 45%}}
 
-/* 0.2.7: neutral, high-contrast vector cards. No raster card artwork or frames. */
-.sot-pictogram-face{background:#34373b;border:1px solid var(--accent);border-radius:5px}
-.sot-pictogram-face .hand-card-header,.sot-pictogram-face .sot-name{background:#292d31;border-color:#777b80;color:#fcfcfc}
-.sot-pictogram-face .sot-cost{background:#e5e7e9;border-color:#fff;color:#22262a}
-.sot-pictogram-face .sot-type{color:#f0f1f2}
-.sot-pictogram-face .hand-card-picture{border-color:#969a9d;background:#55595e}
-.sot-pictogram-face .sot-art{background:#55595e;color:#f1f2f3}
+/* 0.3.1: understated antique metal frame, parchment information, independent artwork mode.
+ * Borders and ornament are inset; the compact card grid and typography stay unchanged. */
+.sot-antique-face {
+ --metal:#9b855f;--metal-light:#c9b58a;--type-color:#766f67;
+ border:1px solid var(--metal);border-radius:5px;
+ background:linear-gradient(145deg,#17191b,#363330 45%,#1e2021 80%);
+ box-shadow:inset 0 0 0 1px #151414,inset 0 0 0 2px #75644a;
+}
+.sot-antique-face[data-card-kind="attack"]{--type-color:#993e43;--metal:#ab786a;--metal-light:#d6b0a0}
+.sot-antique-face[data-card-kind="defense"]{--type-color:#426e85;--metal:#809ba8;--metal-light:#b2cad1}
+.sot-antique-face[data-card-kind="skill"]{--type-color:#79568d;--metal:#ab92bd;--metal-light:#d7c5df}
+.sot-antique-face .hand-card-header{
+ background:linear-gradient(110deg,var(--type-color),#252220 43%);
+ border-color:var(--metal);
+ color:#f8eddc;
+}
+.sot-antique-face .sot-cost{
+ background:linear-gradient(140deg,#f3e2b4,#c2a56c);
+ border-color:#f0ddb1;color:#252018;
+ box-shadow:inset 0 0 0 1px #6d5736;
+}
+.sot-antique-face .sot-type{color:#fff4e1}
+.sot-antique-face .sot-name{
+ background:linear-gradient(180deg,#2d2823,#211e1b);
+ border-color:var(--metal);color:#fff6e9;
+}
+.sot-antique-face .hand-card-picture{
+ border-color:var(--metal-light);
+ background:#4c5054;
+}
+.sot-antique-face .sot-art{background:#4c5054;color:#f8f7f3}
 .card-pictogram{width:96%;height:96%;max-width:100%;max-height:100%;display:block;pointer-events:none}
 .card-pictogram .pictogram-secondary,.card-pictogram .pictogram-core{color:var(--accent)}
-.sot-pictogram-face .sot-power{background:#d1d4d6;border-color:#969a9d;color:#202428}
-.sot-pictogram-face .sot-desc{background:#e5e7e9;border-color:#969a9d;color:#202428}
-.sot-pictogram-face.sot-core{border:2px double #e1c17c}
-.sot-pictogram-face.sot-core .sot-name{color:#ffe0a1}
-.sot-pictogram-face.sot-enchanted .hand-card-picture{border-color:var(--gem)}
-
-/* 0.3: the art URL is used only when illustration mode is active. */
-html[data-card-style="art"] .has-illustration::after{content:"";position:absolute;inset:0;background-image:var(--card-art);background-size:cover;background-position:center;pointer-events:none;}
-html[data-card-style="art"] .has-illustration{isolation:isolate}
-html[data-card-style="art"] .has-illustration .card-pictogram{opacity:.5}
+.sot-antique-face .sot-power{
+ background:linear-gradient(180deg,#e9d8b1,#d6bc88);
+ border-color:var(--metal);color:#2a2116;
+}
+.sot-antique-face .sot-desc{
+ background:linear-gradient(150deg,#f8edda,#eee1c5 75%,#e5d5b5);
+ border-color:var(--metal);color:#282017;
+}
+.sot-antique-face.sot-core{
+ --metal:#c4a15c;--metal-light:#ffe0a0;border-color:#ead19a;
+ box-shadow:inset 0 0 0 1px #33291a,inset 0 0 0 2px #ac8548;
+ background:linear-gradient(140deg,#59452a,#211f1b 35%,#3c3021 80%,#68512d);
+}
+.sot-antique-face.sot-core .sot-name{color:#ffe6b6;border-color:#d7b875}
+.sot-antique-face.sot-core .hand-card-header{border-color:#d7b875}
+.sot-antique-face.sot-enchanted{
+ box-shadow:inset 0 0 0 2px var(--gem);
+}
+.sot-antique-face.sot-enchanted .hand-card-picture{border-color:var(--gem)}
+/* Art is the default. The vector icon is visible if no legacy illustration exists.
+ * The CSS toggle is presentation-only and does not change the card or its rules. */
+html:not([data-card-style="pictogram"]) .has-illustration::after{
+ content:"";position:absolute;inset:0;background-image:var(--card-art);
+ background-size:cover;background-position:center;pointer-events:none;
+}
+html:not([data-card-style="pictogram"]) .has-illustration{isolation:isolate}
 .card-style-control{display:inline-flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap;color:#d9dadc}
 .card-style-control select{max-width:14em;padding:5px 7px;background:#303337;border-color:#777b80;color:#f3f3f3;font:inherit}

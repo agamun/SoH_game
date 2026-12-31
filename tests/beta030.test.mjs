@@ -39,8 +39,8 @@ test('swordsman ordinary defense actually uses reduced gain',()=>{
 });
 test('art switch is persisted, validated and does not alter card rules',()=>{
  function memory(){const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)}}
- const s=memory();assert.equal(cardStyle(s),'pictogram');assert.equal(setCardStyle('art',s),'art');assert.equal(s.getItem(CARD_STYLE_KEY),'art');assert.equal(cardStyle(s),'art');assert.equal(cardStyle(memory()),'pictogram');assert.equal(setCardStyle('bogus',s),'pictogram');
- assert.match(cardStyleControl(),/ピクトグラム.*イラスト/);
+ const s=memory();assert.equal(cardStyle(s),'art');assert.equal(setCardStyle('pictogram',s),'pictogram');assert.equal(s.getItem(CARD_STYLE_KEY),'pictogram');assert.equal(cardStyle(s),'pictogram');assert.equal(cardStyle(memory()),'art');assert.equal(setCardStyle('bogus',s),'art');assert.equal(cardStyle(s),'art');
+ assert.match(cardStyleControl(),/イラスト.*ピクトグラム/);
  const h=artworkMarkup(cardView(card('C001')));assert.match(h,/has-illustration/);assert.match(h,/--card-art:url\(\/assets\/cards\/C001.webp\)/);assert.match(h,/card-pictogram/);
  const missing=artworkMarkup(cardView(card('C125')));assert.doesNotMatch(missing,/has-illustration|--card-art/);assert.match(missing,/card-pictogram/);
 });

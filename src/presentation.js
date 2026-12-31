@@ -35,7 +35,7 @@ export function artworkMarkup(v){
  return '<div class="sot-art'+(id?' has-illustration':'')+'"'+(id?' style="--card-art:url(/assets/cards/'+id+'.webp)"':'')+'>'+pictogramMarkup(v)+'</div>';
 }
 export function cardFace(v){return handCardFace(v)}
-// One readable pictogram card layout for battle, deck editor, codex and details.
+// One antique card layout for battle, deck editor, codex and details, independent of the selected artwork.
 export function handCardFace(v){
  const frame=conceptTags(v.concepts).includes('コア')?'core':v.type==='skill'?'special':v.type;
  const ench=Object.hasOwn(enchantColors,v.enchantment),color=ench?enchantColors[v.enchantment]:'#b69a63';
@@ -43,7 +43,7 @@ export function handCardFace(v){
  const flags=v.flags.split(' · ').filter(f=>f&&f!=='唯一成立');
  // Keep every actual effect in the DOM. CSS only limits the inline preview.
  const text=[flags.join(' · '),v.desc].filter(Boolean).join('\n')||'追加効果なし';
- return '<div class="sot-face sot-hand-face sot-pictogram-face'+(ench?' sot-enchanted':'')+(frame==='core'?' sot-core':'')+'" style="--gem:'+color+';--accent:'+accent+'"><div class="hand-card-header"><span class="sot-cost">'+esc(v.cost)+'</span><span class="sot-type">'+esc(v.typeName)+conceptMarkup(v.concepts)+'</span>'+(ench?'<span class="sot-gem" title="'+esc(enchantments[v.enchantment])+'"><span>✦</span></span>':'')+'</div><span class="sot-name">'+esc(v.name)+'</span><div class="hand-card-picture">'+artworkMarkup(v)+'<span class="sot-holo"></span></div><span class="sot-power">'+powerMarkup(v)+'</span><span class="sot-desc">'+esc(text)+'</span></div>';
+ return '<div class="sot-face sot-hand-face sot-antique-face'+(ench?' sot-enchanted':'')+(frame==='core'?' sot-core':'')+'" data-card-kind="'+esc(v.type)+'" style="--gem:'+color+';--accent:'+accent+'"><div class="hand-card-header"><span class="sot-cost">'+esc(v.cost)+'</span><span class="sot-type">'+esc(v.typeName)+conceptMarkup(v.concepts)+'</span>'+(ench?'<span class="sot-gem" title="'+esc(enchantments[v.enchantment])+'"><span>✦</span></span>':'')+'</div><span class="sot-name">'+esc(v.name)+'</span><div class="hand-card-picture">'+artworkMarkup(v)+'<span class="sot-holo"></span></div><span class="sot-power">'+powerMarkup(v)+'</span><span class="sot-desc">'+esc(text)+'</span></div>';
 }
 export function detailMarkup(v,{terms=true,art=true}={}){
  return '<div class="detail-card '+esc(v.type)+'"><div class="detail-top"><span class="detail-cost">'+esc(v.cost)+'</span><span>'+esc(v.typeName)+'</span></div>'+(art?cardFace(v):'')+'<h3>'+esc(v.name)+'</h3>'+conceptMarkup(v.concepts,true)+'<div class="detail-power">'+powerMarkup(v)+'</div>'+(v.flags?'<div class="detail-flags">'+(terms?linkTerms(v.flags):esc(v.flags))+'</div>':'')+(v.desc?'<div class="detail-description">'+(terms?linkTerms(v.desc):esc(v.desc))+'</div>':'')+(v.flavor?'<div class="detail-flavor">'+esc(v.flavor)+'</div>':'')+(terms&&v.desc&&linkTerms(v.desc).includes('data-term=')?'<div class="detail-glossary">下線の用語を選ぶと解説が開きます。</div>':'')+'</div>'
