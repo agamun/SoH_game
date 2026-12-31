@@ -89,3 +89,53 @@
 .beta-modal{position:fixed;inset:0;background:#000c;z-index:100;display:grid;place-items:center;padding:16px}.beta-modal>article{background:#20282d;padding:20px;max-width:720px;max-height:90vh;overflow:auto;border:1px solid #bca16a}
 @media(max-width:700px){.beta-deck{grid-template-columns:repeat(2,1fr)}.beta-shop{grid-template-columns:1fr}.beta-run{padding:8px}}
 .codex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}.codex-grid .card{width:100%;height:242px;min-width:0}.codex-grid .sot-desc{font-size:12px}
+
+/* 0.2.2 — attack telegraphs, guided tutorial and visual deck management. */
+.combatant .forecast{display:grid;gap:4px;width:100%;text-align:left;padding:7px 9px;min-height:58px;white-space:normal}
+.forecast-name{overflow-wrap:anywhere;font-size:12px}.forecast-clock{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.forecast-clock strong{font-size:17px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.forecast-track{height:7px;border-radius:3px;overflow:hidden;background:#110f13;display:block;border:1px solid #5d4545}
+.forecast-track i{display:block;height:100%;background:#efad75;transition:width .12s linear}
+.combatant .forecast.forecast-action{background:#253b43;border-color:#6594a3;color:#d4eff4}.forecast-action .forecast-track i{background:#81c8d1}
+.combatant .forecast.forecast-urgent{border-color:#ff997e;background:#6b292e;color:#fff0e4;box-shadow:0 0 0 2px #ff61456b,0 0 14px #f45b493d}.forecast-urgent .forecast-track i{background:#ff6656}
+.end-forecast{padding:5px 8px;border-left:3px solid #e1aa72;background:#342b26;color:#f6d2b1;line-height:1.4;font-size:12px}.end-forecast b{display:block;font-size:11px;color:#e8b77d}
+#tutorial{position:relative;z-index:5;border-bottom:1px solid #a79465;background:#1d2c2b;display:block;padding:10px 18px}
+#tutorial:empty{display:none}.guide-head{display:flex;align-items:center;gap:8px;font-size:13px}.guide-head button{margin-left:auto;padding:4px 8px;font-size:12px}.guide-text{font-size:15px;line-height:1.5;margin-top:4px}.guide-head .verne{font-weight:bold}.guide-head b{color:#b6d6cc}
+#battleMain[data-guide]:not([data-guide="off"]) .cardSlot,#battleMain[data-guide]:not([data-guide="off"]) .hud>*,
+#battleMain[data-guide]:not([data-guide="off"]) .combatant .figure,#battleMain[data-guide]:not([data-guide="off"]) .forecast,
+#battleMain[data-guide]:not([data-guide="off"]) .enemyEquipment,#battleMain[data-guide]:not([data-guide="off"]) footer{filter:brightness(.27) saturate(.55)}
+#battleMain[data-guide="0"] .forecast,#battleMain[data-guide="1"] .cardSlot[data-type="attack"],#battleMain[data-guide="target"] .cardSlot:has(.selected),#battleMain[data-guide="target"] .target:not(:disabled),#battleMain[data-guide="2"] .cardSlot[data-type="defense"],#battleMain[data-guide="3"] .hud button[data-action="end"],#battleMain[data-guide="3"] .end-forecast{filter:none;outline:2px solid #e7c783;outline-offset:2px;box-shadow:0 0 16px #e0b84b50;border-radius:5px}
+#battleMain[data-guide="0"] .readyOverlay .primary,#battleMain[data-guide="detail"] aside button{outline:2px solid #f7e7b1;outline-offset:3px}
+#battleMain[data-guide="target"] .target{cursor:crosshair}
+#battleMain[data-guide]:not([data-guide="off"]) .cardSlot .inspectCard{opacity:.35}
+#battleMain[data-guide]:not([data-guide="off"]) footer button[data-action="menu"],#battleMain[data-guide]:not([data-guide="off"]) footer button[data-action="reset"]{color:white}
+.visual-deck-grid,.visual-pool{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0}
+.visual-pool{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));max-height:62vh;overflow:auto;padding:5px}
+.visual-card{min-width:0;border:1px solid #776347;background:#181c20;border-radius:5px;padding:3px}
+.visual-card .card{display:block;width:100%;padding:0;border:0;min-height:0;background:#211a15;overflow:hidden;touch-action:manipulation}
+.visual-card .sot-hand-face{height:280px;grid-template-rows:28px 37px minmax(50px,1fr) 25px 79px}
+.visual-card .sot-name{font-size:14px}.visual-card .sot-desc{font-size:12px;-webkit-line-clamp:4}.visual-card .sot-power{font-size:15px}
+.visual-card.chosen{outline:3px solid #e7c783;box-shadow:0 0 10px #e7c78370}.visual-card-tools{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:4px}
+.visual-card-tools button{padding:4px 8px;font-size:12px}.visual-card-tools small{font-size:11px;color:#d3c5a6}
+.deck-position:has(.card:hover){border-color:#ebcd86}
+.deck-analysis{background:#111b21;border:1px solid #5b625f;border-radius:6px;padding:12px;margin:15px 0}.deck-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.deck-metrics>div{display:grid;gap:3px;background:#202a30;padding:10px;border-radius:4px}.deck-metrics strong{font-size:25px;font-variant-numeric:tabular-nums;color:#e0c58b}.deck-metrics small,.analysis-note{font-size:12px;color:#bcc7c8;line-height:1.5}
+.cost-histogram{display:flex;gap:7px;margin:10px 0}.cost-histogram>div{flex:1;display:grid;gap:2px;text-align:center;font-size:12px;background:#18232a;padding:4px}.cost-histogram i{display:block;height:7px;background:linear-gradient(90deg,#d5b77a var(--bar),#364146 var(--bar));border-radius:2px}
+.leather-pockets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:10px;background:linear-gradient(145deg,#523a2b,#302219 48%,#483226);border:2px solid #826145;border-radius:9px;box-shadow:inset 0 0 0 3px #2d2018,inset 0 0 20px #150e0b}
+.leather-pocket{position:relative;min-height:100px;display:flex;align-items:flex-start;justify-content:center;padding:5px 5px 23px;background:#1a130e;border-radius:4px;border:1px solid #946d4b;overflow:hidden}
+.pocket-card{display:grid;gap:4px;text-align:center;align-content:start;width:100%;min-height:78px;background:linear-gradient(155deg,#50483b,#242c30);border:1px solid #bb9b65;color:#f4dbab;border-radius:4px;padding:7px 5px;box-shadow:0 2px 6px #0009;line-height:1.3}
+.pocket-card b{font-size:13px;overflow-wrap:anywhere}.pocket-card small{font-size:10px;color:#d2c2a0}.pocket-card button{font-size:11px;padding:3px 7px;justify-self:center}.pocket-card:disabled{opacity:1;color:#d2c2a0}
+.pocket-empty{color:#927962;font-size:12px;align-self:center}.pocket-seam{position:absolute;inset:auto 0 0;height:19px;background:linear-gradient(#62422f,#3f2b20);border-top:1px solid #be9265;box-shadow:0 -4px 8px #0008;pointer-events:none}.pocket-seam:after{content:"";position:absolute;inset:5px 4px 3px;border:1px dashed #ad815e;border-radius:3px}
+.enemyEquipment{display:block;padding:4px 12px!important}.enemyEquipment .leather-pockets{max-width:720px;margin:auto;padding:5px;gap:5px}.enemyEquipment .leather-pocket{min-height:49px;padding:3px 3px 12px}.enemyEquipment .pocket-card{min-height:35px;padding:4px}.enemyEquipment .pocket-seam{height:11px}.enemyEquipment .pocket-seam:after{inset:3px 3px 2px}.enemyEquipment .pocket-card b{font-size:12px}
+.beta-modal[hidden]{display:none}.beta-modal .battle-deck-modal{max-width:min(1100px,95vw);width:100%;max-height:90vh}
+@media(max-width:1000px){.visual-deck-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:720px){.visual-deck-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-pool{grid-template-columns:repeat(2,minmax(0,1fr))}.deck-metrics{gap:4px}.deck-metrics>div{padding:6px}.deck-metrics strong{font-size:21px}.deck-metrics small{font-size:10px}.combatant .forecast{padding:4px;min-height:54px}.forecast-name{font-size:10px}.forecast-clock{font-size:10px}.forecast-clock strong{font-size:13px}.guide-text{font-size:13px}.leather-pockets{gap:4px;padding:5px}}
+@media(prefers-reduced-motion:reduce){.forecast-track i{transition:none}}
+/* Preparation is a real panel, rather than an overlay over the enemy forecasts. */
+#overlay:empty{display:none}
+#overlay .readyOverlay{position:relative;inset:auto;height:auto;min-height:0;z-index:2}
+#overlay aside:not(.readyOverlay){position:fixed;inset:15vh 8vw auto;max-height:72vh;height:auto;min-height:160px;overflow:auto;padding:20px;z-index:10;box-shadow:0 0 0 100vmax #0009;border:1px solid #a18a5d;border-radius:7px}
+#tutorial{position:sticky;top:0}
+/* Make room for the forecast above tall enemy sprites, avoiding clipped timers. */
+.arena{height:auto;min-height:clamp(265px,38vh,390px);max-height:none}
+@media(max-height:520px){.arena{min-height:165px}}
