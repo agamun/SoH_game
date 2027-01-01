@@ -1,0 +1,95 @@
+{
+  "id": "E030",
+  "name": "戦術指揮官",
+  "hp": 130,
+  "stagger": 60,
+  "block": 0,
+  "immune": false,
+  "kind": "elite",
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "戦術連携：護衛行動完了ごと連携1（最大4）。4で一斉攻撃を予告。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "防御指示",
+          "power": 10,
+          "hits": 1,
+          "kind": "defense",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "block",
+              "amount": 5,
+              "target": "allies",
+              "when": "afterAction"
+            }
+          ]
+        },
+        {
+          "name": "攻撃指示",
+          "power": 0,
+          "hits": 1,
+          "kind": "skill",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "damageBonus",
+              "amount": 3,
+              "target": "allies",
+              "when": "afterAction",
+              "duration": 1
+            }
+          ]
+        },
+        {
+          "name": "戦術妨害",
+          "power": 8,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "一斉攻撃",
+          "power": 16,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "指揮刀",
+          "power": 12,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

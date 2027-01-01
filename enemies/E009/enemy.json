@@ -1,15 +1,15 @@
 {
   "id": "E009",
-  "name": "装甲試験体",
-  "kind": "elite",
-  "hp": 80,
-  "stagger": 32,
+  "name": "重装鎮圧兵",
+  "hp": 100,
+  "stagger": 40,
   "block": 10,
   "immune": false,
+  "kind": "elite",
   "countsForVictory": true,
   "fireHealReduction": 0,
   "ruptureDamageIncrease": 0,
-  "passiveText": "HPダメージ固定減少4。混乱で解除、回復時再獲得。状態異常には無効。",
+  "passiveText": "装甲：通常HPダメージ固定4軽減。混乱で解除、回復時に再獲得。",
   "phases": [
     {
       "name": "通常",
@@ -17,25 +17,80 @@
       "mode": "fixed",
       "actions": [
         {
-          "name": "通常攻撃",
-          "kind": "attack",
-          "power": 8,
-          "powerMode": "flat",
+          "name": "装甲展開",
+          "power": 15,
           "hits": 1,
-          "period": 18,
+          "kind": "defense",
+          "powerMode": "flat",
+          "period": 14,
           "guaranteed": false,
           "condition": null,
-          "effects": []
+          "effects": [
+            {
+              "op": "vibration",
+              "amount": 5,
+              "target": "self",
+              "when": "afterAction"
+            },
+            {
+              "op": "vibrationCount",
+              "amount": 2,
+              "target": "self",
+              "when": "afterAction"
+            }
+          ]
+        },
+        {
+          "name": "盾撃",
+          "power": 10,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "vibration",
+              "amount": 3,
+              "target": "player",
+              "when": "onHit"
+            },
+            {
+              "op": "vibrationCount",
+              "amount": 1,
+              "target": "player",
+              "when": "onHit"
+            }
+          ]
+        },
+        {
+          "name": "強制排除",
+          "power": 14,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "burst",
+              "amount": 1,
+              "target": "player",
+              "when": "onHit"
+            }
+          ]
         }
       ],
       "endActions": [
         {
-          "name": "通常攻撃",
-          "kind": "attack",
-          "power": 8,
-          "powerMode": "flat",
+          "name": "衝撃吸収",
+          "power": 18,
           "hits": 1,
-          "period": 18,
+          "kind": "defense",
+          "powerMode": "flat",
+          "period": 14,
           "guaranteed": false,
           "condition": null,
           "effects": []
@@ -49,10 +104,9 @@
       "effects": [
         {
           "op": "hpReduction",
-          "target": "self",
           "amount": 4,
-          "duration": 999999,
-          "untilStagger": true
+          "target": "self",
+          "duration": 999999
         }
       ]
     },
@@ -61,10 +115,9 @@
       "effects": [
         {
           "op": "hpReduction",
-          "target": "self",
           "amount": 4,
-          "duration": 999999,
-          "untilStagger": true
+          "target": "self",
+          "duration": 999999
         }
       ]
     }

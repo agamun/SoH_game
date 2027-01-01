@@ -1,0 +1,83 @@
+{
+  "id": "E112",
+  "name": "未完成の彫像",
+  "hp": 60,
+  "stagger": 25,
+  "block": 0,
+  "immune": false,
+  "kind": "object",
+  "countsForVictory": false,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "混乱していなければターン終了時に完成度+1。倒されてから3T後に復活する。ボス撃破で消滅。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "静止",
+          "power": 0,
+          "hits": 1,
+          "kind": "skill",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "静止の盾",
+          "power": 10,
+          "hits": 1,
+          "kind": "defense",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "赤い顔料の滴下",
+          "power": 5,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "redPigment",
+              "amount": 2,
+              "target": "player",
+              "when": "onHit"
+            }
+          ]
+        },
+        {
+          "name": "青い顔料の滴下",
+          "power": 5,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "bluePigment",
+              "amount": 2,
+              "target": "player",
+              "when": "onHit"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

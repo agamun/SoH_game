@@ -1,0 +1,25 @@
+{
+  "id": "C132",
+  "name": "手荒い挨拶",
+  "cost": 1,
+  "basePower": 7,
+  "hits": 1,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 3,
+  "tags": [
+    "弾丸"
+  ],
+  "draw": 0,
+  "energy": 0,
+  "exhaust": false,
+  "generatedOnly": false,
+  "descriptionMode": "manual",
+  "description": "HPダメージ時、ランダムな弾丸を1枚生成し、エネルギー2を回復。",
+  "visual": {
+    "motion": "thrust",
+    "effect": "impact",
+    "duration": 500
+  },
+  "descriptionSignature": "v2-36c3cc0f"
+}

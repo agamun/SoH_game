@@ -15,7 +15,7 @@ test('random concept reward is deterministic, grants 3 once, no user input',()=>
  const r=freshRun('test',123456,cards);r.pending=encounter(r,'normal');conclude(r,{phase:'win',self:{hp:90},usage:{}});const copy=structuredClone(r),before=r.owned.length;
  assert(rewardConcepts.includes(rewardConcept(r.rewards.seed)));assert.equal(rewardConcept(r.rewards.seed),rewardConcept(copy.rewards.seed));
  const result=claimRewardPack(r,cards);assert.equal(result.items.length,3);assert.equal(r.owned.length,before+3);assert.deepEqual(result,claimRewardPack(copy,cards));assert.equal(claimRewardPack(r,cards),null);
- assert.equal(new Set(Array.from({length:100},(_,i)=>rewardConcept(i))).size,8);
+ assert.equal(new Set(Array.from({length:100},(_,i)=>rewardConcept(i))).size,9);
 });
 test('resource analysis separates conditional gains, base gains and enchantment costs',()=>{
  const c1=C('暗剣術'),c2=C('エネルギー変換');const a=analyzeDeck([{id:c1.id,enchantment:'charge'},{id:c2.id,enchantment:'fairdeal'}],cards);

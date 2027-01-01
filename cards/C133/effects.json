@@ -1,0 +1,41 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "ammoConsume",
+        "amount": 1,
+        "target": "self"
+      },
+      {
+        "op": "if",
+        "condition": {
+          "left": {
+            "stat": "ammoSpent",
+            "target": "self"
+          },
+          "cmp": ">",
+          "right": 0
+        },
+        "then": [
+          {
+            "op": "attackPower",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "else": []
+      }
+    ]
+  },
+  {
+    "trigger": "afterBase",
+    "actions": [
+      {
+        "op": "ammoGenerate",
+        "amount": 2,
+        "target": "self"
+      }
+    ]
+  }
+]

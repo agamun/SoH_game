@@ -1,0 +1,41 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "ammoConsume",
+        "amount": 1,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "trigger": "afterBase",
+    "actions": [
+      {
+        "op": "if",
+        "condition": {
+          "left": {
+            "stat": "ammoSpent",
+            "target": "self"
+          },
+          "cmp": ">",
+          "right": 0
+        },
+        "then": [
+          {
+            "op": "burst",
+            "amount": 1,
+            "target": "target"
+          },
+          {
+            "op": "staggerDamage",
+            "amount": 20,
+            "target": "target"
+          }
+        ],
+        "else": []
+      }
+    ]
+  }
+]

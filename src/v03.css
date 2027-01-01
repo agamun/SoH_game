@@ -107,3 +107,24 @@ a{color:#c4d4dc}
 .reward-tile .sot-face{grid-column:1/-1;width:100%;min-width:0}
 .reward-tile>button{padding:4px 3px;font-size:12px}
 @media(max-height:520px){.reward-card-grid{grid-template-columns:repeat(auto-fill,minmax(85px,119px));gap:5px}.reward-tile{padding:2px;gap:2px}}
+
+/* 0.4: actor elements retained during tick; existing raster assets restored. */
+#battleMain .actor-info,#battleMain .actor-forecast{display:contents}
+#battleMain .combatant .rasterSprite{width:100%;height:100%;object-fit:contain;transform:scale(1);filter:brightness(1.08);image-rendering:auto}
+#battleMain .combatant .performingAttack .rasterSprite{transform:translateX(calc(-1 * var(--lunge,7%)))}
+#battleMain .combatant.player .performingAttack .rasterSprite{transform:translateX(var(--lunge,7%))}
+#battleMain .combatant .spriteFallback{width:100%;height:100%}
+#battleMain .combatant .enchantedSprite .rasterSprite{filter:drop-shadow(0 0 6px var(--sprite-accent))}
+#battleMain .combatant .damagePopup.feedback-pigment{color:#db8aa0}
+#battleMain .combatant .damagePopup.feedback-sombre{color:#bd94d3}
+#battleMain .combatant .damagePopup.feedback-blaze{color:#f3a372}
+@media(max-width:1050px) and (orientation:landscape){
+ #battleMain .arena .combatant{min-width:82px;flex:1 0 82px}
+ #battleMain .arena .combatant:first-child{min-width:82px}
+}
+@media(prefers-reduced-motion:reduce){#battleMain .combatant .performingAttack .rasterSprite,#battleMain .combatant.player .performingAttack .rasterSprite{transform:none}}
+.route-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.elite-preview{display:flex;flex-direction:column;gap:4px;min-width:0;border:1px solid #806a50;padding:5px;border-radius:4px}
+.elite-preview small{font-size:11px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:650px) and (orientation:portrait){.route-grid{grid-template-columns:1fr}}
+@media(max-height:520px){.route-grid{gap:6px}.route-grid .beta-offer{padding:7px}.elite-preview small{font-size:10px}}

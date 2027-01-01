@@ -1,0 +1,25 @@
+{
+  "id": "C131",
+  "name": "応戦",
+  "cost": 2,
+  "basePower": 20,
+  "hits": 1,
+  "type": "defense",
+  "target": "self",
+  "copyLimit": 3,
+  "tags": [
+    "弾丸"
+  ],
+  "draw": 0,
+  "energy": 0,
+  "exhaust": false,
+  "generatedOnly": false,
+  "descriptionMode": "manual",
+  "description": "ランダムな弾丸を1枚生成し、カードを1枚引く。",
+  "visual": {
+    "motion": "gauntlet_guard",
+    "effect": "shield",
+    "duration": 500
+  },
+  "descriptionSignature": "v2-3b7aa3b6"
+}

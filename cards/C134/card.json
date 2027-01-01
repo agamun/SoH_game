@@ -1,0 +1,25 @@
+{
+  "id": "C134",
+  "name": "致死の魔弾",
+  "cost": 5,
+  "basePower": 4,
+  "hits": 1,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 1,
+  "tags": [
+    "弾丸"
+  ],
+  "draw": 0,
+  "energy": 0,
+  "exhaust": false,
+  "generatedOnly": false,
+  "descriptionMode": "manual",
+  "description": "使用時、手札の弾丸をすべて消費。消費した弾丸1枚につき基礎威力+5。HPダメージ量+100%。弾丸0枚なら不発。",
+  "visual": {
+    "motion": "thrust",
+    "effect": "impact",
+    "duration": 500
+  },
+  "descriptionSignature": "v2-ac3aba98"
+}

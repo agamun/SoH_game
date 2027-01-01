@@ -1,0 +1,71 @@
+{
+  "id": "E039",
+  "name": "索引の異形",
+  "hp": 100,
+  "stagger": 45,
+  "block": 0,
+  "immune": false,
+  "kind": "normal",
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "破裂と振動を付与し、記憶を侵食する。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "索引",
+          "power": 7,
+          "hits": 2,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "rupture",
+              "amount": 2,
+              "target": "player",
+              "when": "onHit"
+            },
+            {
+              "op": "ruptureCount",
+              "amount": 1,
+              "target": "player",
+              "when": "onHit"
+            }
+          ]
+        },
+        {
+          "name": "照合",
+          "power": 15,
+          "hits": 1,
+          "kind": "defense",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "思考の阻害",
+          "power": 10,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

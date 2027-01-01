@@ -1,0 +1,69 @@
+{
+  "id": "E024",
+  "name": "路地裏の盗人",
+  "hp": 85,
+  "stagger": 45,
+  "block": 0,
+  "immune": false,
+  "kind": "elite",
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "危険感知：最初の3ターン、ブロックがない時の通常HPダメージ半減。HP命中で手札を捨てさせる（1T1枚）。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "不意打ち",
+          "power": 12,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "掠め取る",
+          "power": 5,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "身を隠す",
+          "power": 10,
+          "hits": 1,
+          "kind": "defense",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "逃げ際の一撃",
+          "power": 7,
+          "hits": 2,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

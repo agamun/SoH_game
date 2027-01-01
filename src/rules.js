@@ -2,7 +2,9 @@ export const triggers={onUse:'使用時（基本処理前）',beforeBase:'基本
 export const targets={self:'自分',target:'攻撃対象',all:'生存している敵全体',random:'ランダムな敵1体'};
 export const stats={hp:'現在HP',maxHp:'最大HP',block:'ブロック',st:'混乱耐性',energy:'エネルギー',ether:'エーテル',burn:'火傷',rupture:'破裂威力',ruptureCount:'破裂回数',vibration:'振動威力',vibrationCount:'振動回数',hand:'手札枚数',deck:'山札枚数',baseCost:'基礎コスト',basePower:'基礎威力',currentCost:'現在コスト',damage:'直前のHPダメージ',killed:'撃破数',turn:'ターン',unique:'唯一（成立=1）',handBefore:'使用直前の手札枚数',discardCost:'直前に捨てた基礎コスト合計',hitIndex:'現在のヒット番号',hitTotal:'総ヒット数',flag1:'このカードの条件フラグ1',flag2:'このカードの条件フラグ2',discarded:'このターンに捨てた枚数',aliveEnemies:'生存敵数'};
 export const ops={nextDraw:'次ターンの追加ドロー',costAll:'全カードの使用までコスト補正',ownCost:'自身の戦闘中コスト補正',multiplyBlock:'現在のブロック倍率 (%)',turnBlockBonus:'ターン中ブロック値補正',counter:'ターン中ブロックが残る時反撃',copyHighest:'最高基礎コストの手札を複製',damageScale:'固定ダメージ増減の倍率 (%)',coreSword:'信念：使用済みデッキカード参照',coreEther:'エーテルドライバー',coreTuning:'太古の音叉',coreLantern:'ランタン',coreTrick:'トリックスター',coreGuard:'ジャストガード',hpReduction:'HPダメージ固定減少',damage:'HPダメージ（ブロック可）',normalAttack:'追加攻撃（通常攻撃）',attackPower:'攻撃威力増減',block:'ブロック獲得',heal:'HP回復',draw:'ドロー',energy:'エネルギー増減',ether:'エーテル増減',consumeEther:'エーテル消費（不足時この分岐を中断）',burn:'火傷付与',rupture:'破裂威力付与',ruptureCount:'破裂回数付与',vibration:'振動威力付与',vibrationCount:'振動回数付与',burst:'鳴動',modulate:'振動変調',transferVibration:'自分の振動を対象へ移す',discard:'手札を捨てる（左から）',discardLow:'最低基礎コストから捨て、合計コストを威力に加算',discardLowest:'最低基礎コストから捨てる',discardAttackPower:'捨てたカードの攻撃威力増減',discardHighest:'最高基礎コストから捨てる',turnDamageBonus:'このターンのダメージ量増減',hpDamagePct:'このカードのHPダメージ割合増減 (%)',drawSame:'山札の同名カードを引く',foxCurse:'裂傷・幻惑・破断を付与',create:'カードを手札に生成',power:'このカードの威力増減',cost:'手札の現在コスト増減',nextTurnCard:'次のターン開始時に山札へ生成',consumeVibration:'振動威力消費（不足で中断）',shieldDamage:'ブロックのみへのダメージ',burnTrigger:'火傷を即時発動',flag1:'条件フラグ1を設定',flag2:'条件フラグ2を設定',ruptureLock:'このターン破裂回数を消耗しない',hitVibration:'このターン命中時に振動威力を追加',fireCoat:'このターンブロック残存中に攻撃者へ火傷',distributeBurn:'敵全体に火傷を均等分配',if:'もし条件が成立したら'};
-export const mods={none:'通常',break:'破砕',crystal:'結晶',dissonance:'不協和',winding:'ねじ巻き'};
+Object.assign(ops,{ammoGenerate:'弾丸をランダム生成',ammoConsume:'弾丸を優先消費',ammoRequire:'必要な弾丸を消費（不足時不発）',ammoAll:'全弾丸を消費（0枚なら不発）',ammoPerHit:'各攻撃で弾丸を消費',ammoIntrinsic:'弾丸の固有効果',basePowerBonus:'このカードの基礎威力増加',shieldPct:'ブロックダメージ補正 (%)',staggerDamage:'追加混乱ダメージ'});
+Object.assign(stats,{ammoSpent:'このカードが消費した弾丸数',debuffTypes:'状態異常の種類数'});
+export const mods={blaze:'烈火',none:'通常',break:'破砕',crystal:'結晶',dissonance:'不協和',winding:'ねじ巻き'};
 export const compares={'==':'＝','!=':'≠','>=':'≧','<=':'≦','>':'＞','<':'＜'};
 export const types={attack:'攻撃',defense:'防御',skill:'特殊'};
 export const icons={attack:'⚔',defense:'◇',skill:'✦'};
@@ -67,6 +69,15 @@ function effectSentence(b,names){
  const a=naturalExpr(b.amount),p=whom[b.target]??'対象',self=b.target==='self';
  const s=self?'':p+'の';
  switch(b.op){
+ case 'ammoGenerate':return 'ランダムな弾丸を'+a+'枚生成する。';
+ case 'ammoConsume':return '弾丸を最大'+a+'枚消費する。';
+ case 'ammoRequire':return '弾丸'+a+'枚を消費する。不足時は不発。';
+ case 'ammoAll':return '手札の弾丸をすべて消費する。0枚なら不発。';
+ case 'ammoPerHit':return '攻撃ごとに弾丸'+a+'枚を消費。不足した攻撃は不発。';
+ case 'ammoIntrinsic':return 'この弾丸の固有効果を適用する。';
+ case 'basePowerBonus':return 'このカードの基礎威力+'+a+'。';
+ case 'shieldPct':return 'ブロックへのダメージ+'+a+'%。';
+ case 'staggerDamage':return p+'に追加混乱ダメージ'+a+'。';
  case 'nextDraw':return '次のターンに'+a+'枚追加ドローする。';
  case 'costAll':return '全カードのコストを使用するまで'+a+'変化させる。';
  case 'ownCost':return '戦闘中、このカードのコストを'+a+'変化させる。';

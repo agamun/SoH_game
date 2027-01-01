@@ -1,0 +1,65 @@
+{
+  "id": "E036",
+  "name": "装填兵",
+  "hp": 110,
+  "stagger": 45,
+  "block": 0,
+  "immune": false,
+  "kind": "normal",
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "弾丸を装填し、消費して攻撃。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "再装填",
+          "power": 12,
+          "hits": 1,
+          "kind": "defense",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "ammoGenerate",
+              "amount": 3,
+              "target": "self",
+              "when": "afterAction"
+            }
+          ]
+        },
+        {
+          "name": "制圧射撃",
+          "power": 5,
+          "hits": 3,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "銃剣突撃",
+          "power": 6,
+          "hits": 2,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

@@ -1,0 +1,25 @@
+{
+  "id": "C208",
+  "name": "震撃弾",
+  "cost": 0,
+  "basePower": 4,
+  "hits": 1,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 3,
+  "tags": [
+    "弾丸"
+  ],
+  "draw": 0,
+  "energy": 0,
+  "exhaust": true,
+  "generatedOnly": true,
+  "descriptionMode": "manual",
+  "description": "的中時、振動威力4・回数1付与。消費された攻撃にも固有効果を引き継ぐ。 使用・破棄で消滅。",
+  "visual": {
+    "motion": "thrust",
+    "effect": "impact",
+    "duration": 500
+  },
+  "descriptionSignature": "v2-95857de9"
+}

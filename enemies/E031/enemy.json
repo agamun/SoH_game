@@ -1,0 +1,114 @@
+{
+  "id": "E031",
+  "name": "晶殻の異形",
+  "hp": 260,
+  "stagger": 100,
+  "block": 0,
+  "immune": false,
+  "kind": "elite",
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "結晶変調：振動20以上で結晶化。結晶時に振動10を消費し晶殻破砕。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "結晶成長",
+          "power": 15,
+          "hits": 1,
+          "kind": "defense",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "vibration",
+              "amount": 8,
+              "target": "self",
+              "when": "afterAction"
+            },
+            {
+              "op": "vibrationCount",
+              "amount": 2,
+              "target": "self",
+              "when": "afterAction"
+            }
+          ]
+        },
+        {
+          "name": "晶刃",
+          "power": 12,
+          "hits": 2,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "vibration",
+              "amount": 3,
+              "target": "player",
+              "when": "onHit"
+            },
+            {
+              "op": "vibrationCount",
+              "amount": 1,
+              "target": "player",
+              "when": "onHit"
+            }
+          ]
+        },
+        {
+          "name": "結晶化",
+          "power": 0,
+          "hits": 1,
+          "kind": "skill",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "modulate",
+              "amount": 0,
+              "target": "self",
+              "when": "afterAction",
+              "mode": "crystal"
+            }
+          ]
+        }
+      ],
+      "endActions": [
+        {
+          "name": "晶殻破砕",
+          "power": 30,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "晶刃",
+          "power": 12,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

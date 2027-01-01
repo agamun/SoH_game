@@ -1,0 +1,58 @@
+{
+  "id": "E113",
+  "name": "攻撃の記録",
+  "hp": 80,
+  "stagger": 30,
+  "block": 0,
+  "immune": false,
+  "kind": "object",
+  "countsForVictory": false,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "生存中ボスの攻撃+2。撃破すると殺戮の知識を解禁。 ボス撃破で消滅。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "記録中",
+          "power": 0,
+          "hits": 1,
+          "kind": "skill",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "記録の波動",
+          "power": 5,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "保護",
+          "power": 10,
+          "hits": 1,
+          "kind": "defense",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

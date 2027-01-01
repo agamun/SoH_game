@@ -2,7 +2,7 @@
 export const feedbackKinds=Object.freeze({
  hit:{label:'',icon:'',sound:'hit'},block:{label:'防御',icon:'▣',sound:'block'},
  burn:{label:'火傷',icon:'♨'},rupture:{label:'破裂',icon:'✕'},
- vibrationDamage:{label:'破砕',icon:'≋'},vibration:{label:'鳴動',icon:'≋',sound:'vibration'},
+ vibrationDamage:{label:'破砕',icon:'≋'},pigment:{label:'顔料',icon:'♦'},sombre:{label:'暗色の衝動',icon:'◆'},blaze:{label:'烈火',icon:'♨'},vibration:{label:'鳴動',icon:'≋',sound:'vibration'},
  heal:{label:'回復',icon:'+',sound:'heal'},stagger:{label:'混乱',icon:'!',sound:'stagger'},
  guard:{label:'JUST GUARD',icon:'◇',sound:'guard'},gainBlock:{label:'ブロック',icon:'▣',sound:'block'},
  use:{sound:'use'},draw:{sound:'draw'},discard:{sound:'discard'},exhaust:{sound:'exhaust'}
@@ -15,7 +15,7 @@ export function emitFeedback(battle,kind,actor=null,amount=0){
  if(list.length>120)list.splice(0,list.length-120);
 }
 export function damageFeedback(battle,a,hp,absorbed,source=''){
- const kind=source==='火傷'||source==='滾る火花'?'burn':source==='破裂'||source==='裂傷'?'rupture':source==='破砕'?'vibrationDamage':'hit';
+ const kind=source==='火傷'||source==='滾る火花'?'burn':source==='破裂'||source==='裂傷'?'rupture':source==='破砕'?'vibrationDamage':source==='烈火'?'blaze':source==='赤の顔料'?'pigment':source==='アンピュルシオン・ソンブル'?'sombre':'hit';
  if(absorbed)emitFeedback(battle,'block',a,absorbed);
  if(hp)emitFeedback(battle,kind,a,hp);
 }

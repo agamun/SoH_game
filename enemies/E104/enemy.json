@@ -1,8 +1,8 @@
 {
   "id": "E104",
   "name": "フィオラ",
-  "hp": 500,
-  "stagger": 200,
+  "hp": 450,
+  "stagger": 130,
   "block": 0,
   "immune": false,
   "kind": "boss",
@@ -130,7 +130,7 @@
       "endActions": [
         {
           "name": "コントル・アタック",
-          "power": 20,
+          "power": 15,
           "hits": 1,
           "kind": "attack",
           "period": 14,

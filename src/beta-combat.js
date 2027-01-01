@@ -73,4 +73,4 @@ export function bossOnHit(b,e,a,r,meta){const t=b.self,n=a.name;if(bossId(e)==='
  }
  hardHit(b,e,t)
 }
-export function bossAfter(b,e,a,hpDamage,absorbed){if(a.name==='コントル・アタック')e.block+=30;if(a.name==='フレッシュ'&&!hpDamage&&absorbed)b.stagger(e,20);if(a.name==='メルトダウン'){e.burn=Math.floor(e.burn/2);b.stagger(e,30);addModifier(e,'damageTakenPct',20,1,b.turn+1);e.meltWeak=b.turn+1}if(a.kind==='attack'&&hasHard(b,e,11))e.hardLoss=Math.min(5,(e.hardLoss||0)+1)}
+export function bossAfter(b,e,a,hpDamage,absorbed){if(a.name==='コントル・アタック')e.block+=15;if(a.name==='フレッシュ'&&!hpDamage&&absorbed)b.stagger(e,20);if(a.name==='メルトダウン'){e.burn=Math.floor(e.burn/2);b.stagger(e,30);addModifier(e,'damageTakenPct',20,1,b.turn+1);e.meltWeak=b.turn+1}if(a.kind==='attack'&&hasHard(b,e,11))e.hardLoss=Math.min(5,(e.hardLoss||0)+1)}

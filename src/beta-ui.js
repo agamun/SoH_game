@@ -12,6 +12,7 @@ export function swordWarning(e){
  return (e.ki??0)>=30?'charged':'';
 }
 export function enemyActionLabel(e,a){
+ if(['終戦宣告','集中砲火'].includes(a?.name))return '威力 '+a.power+' × '+Math.min(a.name==='集中砲火'?6:12,e?.ammo?.length??0)+'（現在の弾丸）';
  if(a?.kind==='defense'&&typeof a.power==='number'&&(e?.def?.blockGainPct??100)!==100)return '盾 '+Math.floor(a.power*e.def.blockGainPct/100)+'（獲得補正込み）';
  return attackLabel(a);
 }

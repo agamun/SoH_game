@@ -1,0 +1,25 @@
+{
+  "id": "C129",
+  "name": "装弾",
+  "cost": 1,
+  "basePower": 13,
+  "hits": 1,
+  "type": "defense",
+  "target": "self",
+  "copyLimit": 3,
+  "tags": [
+    "弾丸"
+  ],
+  "draw": 0,
+  "energy": 0,
+  "exhaust": false,
+  "generatedOnly": false,
+  "descriptionMode": "manual",
+  "description": "使用時、ランダムな弾丸を2枚生成。",
+  "visual": {
+    "motion": "gauntlet_guard",
+    "effect": "shield",
+    "duration": 500
+  },
+  "descriptionSignature": "v2-39ba0ab4"
+}

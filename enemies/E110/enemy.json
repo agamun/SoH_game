@@ -1,0 +1,194 @@
+{
+  "id": "E110",
+  "name": "終戦を知らぬ者",
+  "hp": 800,
+  "stagger": 180,
+  "block": 0,
+  "immune": false,
+  "kind": "boss",
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "ターン開始時ブロック35・弾丸3。終了時にブロックが残っていると装填+1、3で「終戦宣告」に置換し0。混乱で装填は失われない。弾丸は最大12枚（敵側のみ）。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "制圧射撃",
+          "power": 5,
+          "hits": 4,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "焼夷砲撃",
+          "power": 15,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "burn",
+              "amount": 6,
+              "target": "player",
+              "when": "onHit"
+            }
+          ]
+        },
+        {
+          "name": "震撃砲撃",
+          "power": 12,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "vibration",
+              "amount": 8,
+              "target": "player",
+              "when": "onHit"
+            },
+            {
+              "op": "vibrationCount",
+              "amount": 2,
+              "target": "player",
+              "when": "onHit"
+            }
+          ]
+        },
+        {
+          "name": "再装填",
+          "power": 15,
+          "hits": 1,
+          "kind": "defense",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "ammoGenerate",
+              "amount": 4,
+              "target": "self",
+              "when": "afterAction"
+            }
+          ]
+        },
+        {
+          "name": "装甲展開",
+          "power": 20,
+          "hits": 1,
+          "kind": "defense",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "装甲展開",
+          "power": 20,
+          "hits": 1,
+          "kind": "defense",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "銃剣突撃",
+          "power": 8,
+          "hits": 3,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "ammoGenerate",
+              "amount": 2,
+              "target": "self",
+              "when": "afterAction"
+            }
+          ]
+        },
+        {
+          "name": "烈火の砲弾",
+          "power": 15,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "modulate",
+              "amount": 0,
+              "target": "player",
+              "when": "onHit",
+              "mode": "blaze"
+            },
+            {
+              "op": "burst",
+              "amount": 1,
+              "target": "player",
+              "when": "onHit"
+            }
+          ]
+        },
+        {
+          "name": "集中砲火",
+          "power": 6,
+          "hits": 6,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "貫徹射撃",
+          "power": 25,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "終戦宣告",
+          "power": 10,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

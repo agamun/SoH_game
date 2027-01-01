@@ -1,0 +1,101 @@
+{
+  "id": "E034",
+  "name": "組織構成員－芸術家",
+  "hp": 100,
+  "stagger": 45,
+  "block": 0,
+  "immune": false,
+  "kind": "normal",
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "青・赤の顔料を付与。HPダメージ時に顔料が反応し、両色があれば暗色の衝動で変換。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "青の筆致",
+          "power": 6,
+          "hits": 2,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "bluePigment",
+              "amount": 3,
+              "target": "player",
+              "when": "onHit"
+            }
+          ]
+        },
+        {
+          "name": "赤の筆致",
+          "power": 10,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "redPigment",
+              "amount": 3,
+              "target": "player",
+              "when": "onHit"
+            }
+          ]
+        },
+        {
+          "name": "パレット・クロマティック",
+          "power": 10,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "暗色の衝動",
+          "power": 10,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "彩色",
+          "power": 12,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "redPigment",
+              "amount": 2,
+              "target": "player",
+              "when": "onHit"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

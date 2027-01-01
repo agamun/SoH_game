@@ -1,0 +1,17 @@
+[
+  {
+    "trigger": "afterBase",
+    "actions": [
+      {
+        "op": "ammoGenerate",
+        "amount": 1,
+        "target": "self"
+      },
+      {
+        "op": "draw",
+        "amount": 1,
+        "target": "self"
+      }
+    ]
+  }
+]

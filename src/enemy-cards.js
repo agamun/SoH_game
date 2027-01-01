@@ -1,3 +1,5 @@
+import {generateAmmo} from './expansion.js';
+import {ki} from './beta-combat.js';
 import {addModifier} from './enemy-runtime.js';
 const def=(n,name,kind,description)=>({id:'EC'+String(n).padStart(3,'0'),name,kind,description,uses:kind==='active'?1:0,effects:[]});
 export const enemyCards=[
@@ -30,7 +32,10 @@ def(26,'霊電力吸収','passive','命中時、対象のエーテル2・振動�
 def(27,'ダ・カーポ','active','HP30回復。戦闘中被ダメージ+2。ターン強制終了（終了時敵攻撃をスキップ）。'),
 def(28,'終わりなき餓え','passive','各ターン実回復量10ごとに次ターンダメージ+2（最大2回）。'),
 def(29,'パルヴァライズ','active','戦闘1回。全ブロックを失い、捨て札全てを手札に回収（上限無視）。'),
-def(30,'大富豪','passive','カードを捨てたターンの次のターン初期エネルギー+1（重複しない）。')
+def(30,'大富豪','passive','カードを捨てたターンの次のターン初期エネルギー+1（重複しない）。'),
+def(31,'練気','passive','毎ターン開始時、練気1を得る（最大40、混乱で半減）。練気1につき通常被ダメージ2%軽減、最大40%。'),
+def(32,'自動装填機構','passive','毎ターン開始時、ランダムな弾丸を1枚生成する。'),
+def(33,'銃身加熱','passive','弾丸を消費したターンの次のターン、ダメージ量+1（重複なし）。')
 ];
 export function equippedCards(ids=[]){if(ids.length>3||new Set(ids).size!==ids.length)throw Error('エネミーカードは重複なしで最大3枚');return ids.map(id=>{const data=enemyCards.find(c=>c.id===id);if(!data)throw Error('エネミーカード未登録 '+id);return {data,remaining:data.uses}})}
 export const has=(b,n)=>b.enemyEquipment.some(e=>e.data.id==='EC'+String(n).padStart(3,'0'));
@@ -39,5 +44,5 @@ switch(id){case'EC029':b.self.block=0;for(const x of b.trash.splice(0)){if(b.ins
 export function firstCardBonus(b,ctx){if(has(b,1))ctx.power+=1;if(has(b,25)&&ctx.c.type==='attack'&&!b.firstAttack){b.firstAttack=true;ctx.neko=true;ctx.attackBonus+=4}}
 export function afterFirstCard(b,ctx){if(ctx.neko&&ctx.didHpDamage)for(let i=0,n=1+Math.floor(b.rng()*2);i<n&&b.instances.size<100;i++){const id='C20'+(1+Math.floor(b.rng()*5));if(b.cards.has(id)&&b.canGenerate(id))b.hand.push(b.instance(id,true))}if(has(b,18)){b.namesUsed.add(ctx.c.name);if(b.namesUsed.size>=4){b.namesUsed.clear();b.draw(1)}}}
 export function onEnemyCardDiscard(b){if(has(b,20))b.self.block+=4+(b.discarded===3?8:0)}
-export function equipmentStart(b,initial=false){if(initial){if(has(b,10))b.self.energy+=2;if(has(b,13)){b.self.maxSt+=20;b.self.st+=20}}if(has(b,5)){b.gainEther(4);b.self.block+=5}if(has(b,15))b.self.st=Math.min(b.self.maxSt,b.self.st+8);if(has(b,17)&&b.cards.has('C206')&&b.canGenerate('C206'))b.hand.push(b.instance('C206',true));}
+export function equipmentStart(b,initial=false){if(has(b,31))ki(b.self,1);if(has(b,32))generateAmmo(b,1);if(initial){if(has(b,10))b.self.energy+=2;if(has(b,13)){b.self.maxSt+=20;b.self.st+=20}}if(has(b,5)){b.gainEther(4);b.self.block+=5}if(has(b,15))b.self.st=Math.min(b.self.maxSt,b.self.st+8);if(has(b,17)&&b.cards.has('C206')&&b.canGenerate('C206'))b.hand.push(b.instance('C206',true));}
 export function equipmentAfterDraw(b){if(has(b,4)){const a=b.hand.filter(id=>b.unique(id));if(a.length)b.changeCost(a[Math.floor(b.rng()*a.length)],-1)}}

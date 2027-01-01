@@ -1,0 +1,19 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "attackPower",
+        "target": "self",
+        "amount": {
+          "math": "*",
+          "left": {
+            "stat": "debuffTypes",
+            "target": "target"
+          },
+          "right": 5
+        }
+      }
+    ]
+  }
+]

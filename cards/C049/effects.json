@@ -56,6 +56,12 @@
             "amount": 5
           },
           {
+            "op": "modulate",
+            "amount": 0,
+            "target": "target",
+            "mode": "blaze"
+          },
+          {
             "op": "burst",
             "target": "target",
             "amount": 3

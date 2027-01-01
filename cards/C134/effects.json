@@ -1,0 +1,29 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "ammoAll",
+        "amount": 0,
+        "target": "self"
+      },
+      {
+        "op": "basePowerBonus",
+        "amount": {
+          "math": "*",
+          "left": {
+            "stat": "ammoSpent",
+            "target": "self"
+          },
+          "right": 5
+        },
+        "target": "self"
+      },
+      {
+        "op": "hpDamagePct",
+        "amount": 100,
+        "target": "self"
+      }
+    ]
+  }
+]

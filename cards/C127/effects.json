@@ -1,0 +1,41 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "ammoGenerate",
+        "amount": 4,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "trigger": "onDamage",
+    "actions": [
+      {
+        "op": "if",
+        "condition": {
+          "left": {
+            "stat": "flag1",
+            "target": "self"
+          },
+          "cmp": "==",
+          "right": 0
+        },
+        "then": [
+          {
+            "op": "draw",
+            "amount": 1,
+            "target": "self"
+          },
+          {
+            "op": "flag1",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "else": []
+      }
+    ]
+  }
+]

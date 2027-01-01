@@ -4,6 +4,7 @@ export const enemyKinds={normal:'通常',elite:'エリート',boss:'ボス',obje
 export const enemyTargets={self:'自分',player:'プレイヤー',allies:'生存眷族・味方全体（自分以外）',randomAlly:'ランダムな味方',attacker:'攻撃者'};
 export const enemyStats={hp:'HP',maxHp:'最大HP',hpPct:'HP割合 (%)',st:'混乱耐性',block:'ブロック',burn:'火傷',rupture:'破裂威力',ruptureCount:'破裂回数',vibration:'振動威力',vibrationCount:'振動回数',turn:'ターン',allyCount:'生存味方数',phase:'フェーズ番号',absorbed:'吸収数',hitIndex:'ヒット番号',damage:'直前のHPダメージ',energy:'エネルギー',ether:'エーテル'};
 export const enemyOps={damage:'HPダメージ（ブロック可）',block:'ブロック増減',heal:'HP回復',hpLoss:'HP減少（ブロック無視）',burn:'火傷',rupture:'破裂威力',ruptureCount:'破裂回数',vibration:'振動威力',vibrationCount:'振動回数',burst:'鳴動',modulate:'振動変調',energy:'エネルギー増減',draw:'ドロー',discardRandom:'ランダムに手札を捨てる',hpReduction:'HPダメージ固定減少',damageBonus:'攻撃威力補正',damageTaken:'被ダメージ固定補正',damageTakenPct:'被ダメージ割合補正 (%)',damageDealtPct:'与ダメージ割合補正 (%)',summon:'敵を召喚',absorb:'眷族を吸収',phase:'フェーズを指定',revive:'HPを回復して復活',if:'条件分岐'};
+Object.assign(enemyOps,{bluePigment:'青の顔料',redPigment:'赤の顔料',randomDebuff:'ランダム状態異常',ammoGenerate:'弾丸生成'});
 export const passiveEvents={battleStart:'戦闘開始',turnStart:'ターン開始',turnEnd:'ターン終了',beforeAction:'行動前',afterAction:'行動後',onHit:'命中時',onDamaged:'HPダメージを受けた時',onStagger:'混乱耐性が0になった時',onRecovery:'混乱解除時',onDefeat:'HPが0になった時'};
 export const newAction=()=>({name:'通常攻撃',kind:'attack',power:10,powerMode:'flat',hits:1,period:14,guaranteed:false,condition:null,effects:[]});
 export const newPhase=()=>({name:'第一段階',threshold:100,mode:'fixed',actions:[newAction()],endActions:[newAction()]});

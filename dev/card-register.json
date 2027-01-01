@@ -121,6 +121,16 @@
       "note": "設計値"
     },
     {
+      "id": "C013",
+      "name": "絶死",
+      "type": "attack",
+      "cost": 4,
+      "basePower": 24,
+      "hits": 1,
+      "limit": 1,
+      "note": "設計値"
+    },
+    {
       "id": "C014",
       "name": "剣戟の舞",
       "type": "attack",
@@ -401,6 +411,156 @@
       "note": "設計値"
     },
     {
+      "id": "C042",
+      "name": "オールイン",
+      "type": "attack",
+      "cost": 4,
+      "basePower": 10,
+      "hits": 3,
+      "limit": 1,
+      "note": "設計値"
+    },
+    {
+      "id": "C043",
+      "name": "レイズ",
+      "type": "attack",
+      "cost": 1,
+      "basePower": 12,
+      "hits": 1,
+      "limit": 3,
+      "note": "設計値"
+    },
+    {
+      "id": "C044",
+      "name": "リレイズ",
+      "type": "defense",
+      "cost": 2,
+      "basePower": 18,
+      "hits": 1,
+      "limit": 3,
+      "note": "設計値"
+    },
+    {
+      "id": "C045",
+      "name": "次の布石",
+      "type": "attack",
+      "cost": 0,
+      "basePower": 2,
+      "hits": 3,
+      "limit": 3,
+      "note": "設計値"
+    },
+    {
+      "id": "C046",
+      "name": "ロイヤルストレートフラッシュ",
+      "type": "attack",
+      "cost": 5,
+      "basePower": 25,
+      "hits": 1,
+      "limit": 1,
+      "note": "設計値"
+    },
+    {
+      "id": "C047",
+      "name": "ヒット",
+      "type": "defense",
+      "cost": 0,
+      "basePower": 7,
+      "hits": 1,
+      "limit": 3,
+      "note": "設計値"
+    },
+    {
+      "id": "C048",
+      "name": "エーテルエリクサー",
+      "type": "defense",
+      "cost": 3,
+      "basePower": 5,
+      "hits": 1,
+      "limit": 1,
+      "note": "設計値"
+    },
+    {
+      "id": "C049",
+      "name": "竜殺",
+      "type": "attack",
+      "cost": 3,
+      "basePower": 5,
+      "hits": 5,
+      "limit": 1,
+      "note": "設計値"
+    },
+    {
+      "id": "C050",
+      "name": "試験的調整",
+      "type": "defense",
+      "cost": 2,
+      "basePower": 11,
+      "hits": 1,
+      "limit": 1,
+      "note": "0.1.2：使い切りに変更（ユーザー確定）"
+    },
+    {
+      "id": "C051",
+      "name": "シールドバッシュ",
+      "type": "attack",
+      "cost": 2,
+      "basePower": 0,
+      "hits": 1,
+      "limit": 3,
+      "note": "設計値"
+    },
+    {
+      "id": "C052",
+      "name": "装甲強化",
+      "type": "defense",
+      "cost": 3,
+      "basePower": 10,
+      "hits": 1,
+      "limit": 1,
+      "note": "設計値"
+    },
+    {
+      "id": "C053",
+      "name": "トリプル・レゾナンス・スタンピード",
+      "type": "attack",
+      "cost": 2,
+      "basePower": 5,
+      "hits": 3,
+      "limit": 3,
+      "note": "振動は敵側、ブロック獲得は各ヒットとして試験。"
+    },
+    {
+      "id": "C054",
+      "name": "対怪異結界",
+      "type": "defense",
+      "cost": 2,
+      "basePower": 18,
+      "hits": 1,
+      "limit": 1,
+      "note": "設計値"
+    },
+    {
+      "id": "C055",
+      "name": "永久保存",
+      "type": "defense",
+      "cost": 3,
+      "basePower": 30,
+      "hits": 1,
+      "limit": 3,
+      "note": "反撃はこのターン中、ブロック残存時の被攻撃ごとと暫定解釈。"
+    },
+    {
+      "id": "C056",
+      "name": "複合防御装甲",
+      "type": "defense",
+      "cost": 2,
+      "basePower": 10,
+      "hits": 2,
+      "limit": 3,
+      "note": "設計値"
+    },
+    {
       "id": "C090",
       "name": "キツネノマジナイ",
       "type": "attack",
@@ -409,6 +569,66 @@
       "hits": 1,
       "limit": 1,
       "note": "裂傷3／幻惑5／破断3。幻惑の減少タイミングは破裂発動ごと、混乱ダメージは実HPダメージを仮採用。"
+    },
+    {
+      "id": "C091",
+      "name": "信念に研がれた剣",
+      "type": "attack",
+      "cost": 3,
+      "basePower": 1,
+      "hits": 7,
+      "limit": 1,
+      "note": "設計値"
+    },
+    {
+      "id": "C092",
+      "name": "エーテルドライバー",
+      "type": "defense",
+      "cost": 1,
+      "basePower": 15,
+      "hits": 1,
+      "limit": 1,
+      "note": "設計値"
+    },
+    {
+      "id": "C093",
+      "name": "太古の音叉",
+      "type": "attack",
+      "cost": 2,
+      "basePower": 10,
+      "hits": 1,
+      "limit": 1,
+      "note": "設計値"
+    },
+    {
+      "id": "C094",
+      "name": "ヴェルネのランタン",
+      "type": "attack",
+      "cost": 3,
+      "basePower": 4,
+      "hits": 1,
+      "limit": 1,
+      "note": "設計値"
+    },
+    {
+      "id": "C095",
+      "name": "トリックスター",
+      "type": "defense",
+      "cost": 0,
+      "basePower": 10,
+      "hits": 1,
+      "limit": 1,
+      "note": "設計値"
+    },
+    {
+      "id": "C096",
+      "name": "ジャストガード",
+      "type": "defense",
+      "cost": 1,
+      "basePower": 5,
+      "hits": 1,
+      "limit": 1,
+      "note": "設計値"
     },
     {
       "id": "C101",
@@ -511,226 +731,6 @@
       "note": "12/21追記。フレーバー未定。"
     },
     {
-      "id": "C201",
-      "name": "猫の小判",
-      "type": "defense",
-      "cost": 0,
-      "basePower": 0,
-      "hits": 1,
-      "limit": 3,
-      "note": "12/19の生成カード案。"
-    },
-    {
-      "id": "C202",
-      "name": "猫の手",
-      "type": "attack",
-      "cost": 0,
-      "basePower": 4,
-      "hits": 1,
-      "limit": 3,
-      "note": "12/19の生成カード案。"
-    },
-    {
-      "id": "C203",
-      "name": "猫の盾",
-      "type": "defense",
-      "cost": 0,
-      "basePower": 4,
-      "hits": 1,
-      "limit": 3,
-      "note": "12/19の生成カード案。"
-    },
-    {
-      "id": "C204",
-      "name": "猫のしっぽ",
-      "type": "defense",
-      "cost": 1,
-      "basePower": 12,
-      "hits": 1,
-      "limit": 3,
-      "note": "12/19の生成カード案。"
-    },
-    {
-      "id": "C205",
-      "name": "猫ぱんち",
-      "type": "attack",
-      "cost": 2,
-      "basePower": 13,
-      "hits": 1,
-      "limit": 3,
-      "note": "12/19の生成カード案。使用時は自身、捨てられた時はそのカードを捨てた攻撃に威力+2（暫定）。"
-    },
-    {
-      "id": "C013",
-      "name": "絶死",
-      "type": "attack",
-      "cost": 4,
-      "basePower": 24,
-      "hits": 1,
-      "limit": 1,
-      "note": "設計値"
-    },
-    {
-      "id": "C113",
-      "name": "絶死",
-      "type": "attack",
-      "cost": 0,
-      "basePower": 24,
-      "hits": 1,
-      "limit": 1,
-      "note": "設計値"
-    },
-    {
-      "id": "C042",
-      "name": "オールイン",
-      "type": "attack",
-      "cost": 4,
-      "basePower": 10,
-      "hits": 3,
-      "limit": 1,
-      "note": "設計値"
-    },
-    {
-      "id": "C043",
-      "name": "レイズ",
-      "type": "attack",
-      "cost": 1,
-      "basePower": 12,
-      "hits": 1,
-      "limit": 3,
-      "note": "設計値"
-    },
-    {
-      "id": "C044",
-      "name": "リレイズ",
-      "type": "defense",
-      "cost": 2,
-      "basePower": 18,
-      "hits": 1,
-      "limit": 3,
-      "note": "設計値"
-    },
-    {
-      "id": "C045",
-      "name": "次の布石",
-      "type": "attack",
-      "cost": 0,
-      "basePower": 2,
-      "hits": 3,
-      "limit": 3,
-      "note": "設計値"
-    },
-    {
-      "id": "C046",
-      "name": "ロイヤルストレートフラッシュ",
-      "type": "attack",
-      "cost": 5,
-      "basePower": 25,
-      "hits": 1,
-      "limit": 1,
-      "note": "設計値"
-    },
-    {
-      "id": "C047",
-      "name": "ヒット",
-      "type": "defense",
-      "cost": 0,
-      "basePower": 7,
-      "hits": 1,
-      "limit": 3,
-      "note": "設計値"
-    },
-    {
-      "id": "C048",
-      "name": "エーテルエリクサー",
-      "type": "defense",
-      "cost": 3,
-      "basePower": 5,
-      "hits": 1,
-      "limit": 1,
-      "note": "設計値"
-    },
-    {
-      "id": "C049",
-      "name": "竜殺",
-      "type": "attack",
-      "cost": 3,
-      "basePower": 8,
-      "hits": 5,
-      "limit": 1,
-      "note": "設計値"
-    },
-    {
-      "id": "C050",
-      "name": "試験的調整",
-      "type": "defense",
-      "cost": 2,
-      "basePower": 11,
-      "hits": 1,
-      "limit": 1,
-      "note": "0.1.2：使い切りに変更（ユーザー確定）"
-    },
-    {
-      "id": "C051",
-      "name": "シールドバッシュ",
-      "type": "attack",
-      "cost": 2,
-      "basePower": 0,
-      "hits": 1,
-      "limit": 3,
-      "note": "設計値"
-    },
-    {
-      "id": "C052",
-      "name": "装甲強化",
-      "type": "defense",
-      "cost": 3,
-      "basePower": 10,
-      "hits": 1,
-      "limit": 1,
-      "note": "設計値"
-    },
-    {
-      "id": "C053",
-      "name": "トリプル・レゾナンス・スタンピード",
-      "type": "attack",
-      "cost": 2,
-      "basePower": 5,
-      "hits": 3,
-      "limit": 3,
-      "note": "振動は敵側、ブロック獲得は各ヒットとして試験。"
-    },
-    {
-      "id": "C054",
-      "name": "対怪異結界",
-      "type": "defense",
-      "cost": 2,
-      "basePower": 18,
-      "hits": 1,
-      "limit": 1,
-      "note": "設計値"
-    },
-    {
-      "id": "C055",
-      "name": "永久保存",
-      "type": "defense",
-      "cost": 3,
-      "basePower": 30,
-      "hits": 1,
-      "limit": 3,
-      "note": "反撃はこのターン中、ブロック残存時の被攻撃ごとと暫定解釈。"
-    },
-    {
-      "id": "C056",
-      "name": "複合防御装甲",
-      "type": "defense",
-      "cost": 2,
-      "basePower": 10,
-      "hits": 2,
-      "limit": 3,
-      "note": "設計値"
-    },
-    {
       "id": "C111",
       "name": "アンプリファイア",
       "type": "attack",
@@ -748,6 +748,16 @@
       "basePower": 3,
       "hits": 2,
       "limit": 3,
+      "note": "設計値"
+    },
+    {
+      "id": "C113",
+      "name": "絶死",
+      "type": "attack",
+      "cost": 0,
+      "basePower": 24,
+      "hits": 1,
+      "limit": 1,
       "note": "設計値"
     },
     {
@@ -769,76 +779,6 @@
       "hits": 1,
       "limit": 3,
       "note": "コスト2・威力3・名称は提案値。複製はエンチャントを継承し個別補正を引き継がない。"
-    },
-    {
-      "id": "C091",
-      "name": "信念に研がれた剣",
-      "type": "attack",
-      "cost": 3,
-      "basePower": 1,
-      "hits": 7,
-      "limit": 1,
-      "note": "設計値"
-    },
-    {
-      "id": "C092",
-      "name": "エーテルドライバー",
-      "type": "defense",
-      "cost": 1,
-      "basePower": 15,
-      "hits": 1,
-      "limit": 1,
-      "note": "設計値"
-    },
-    {
-      "id": "C093",
-      "name": "太古の音叉",
-      "type": "attack",
-      "cost": 2,
-      "basePower": 10,
-      "hits": 1,
-      "limit": 1,
-      "note": "設計値"
-    },
-    {
-      "id": "C094",
-      "name": "ヴェルネのランタン",
-      "type": "attack",
-      "cost": 3,
-      "basePower": 4,
-      "hits": 1,
-      "limit": 1,
-      "note": "設計値"
-    },
-    {
-      "id": "C095",
-      "name": "トリックスター",
-      "type": "defense",
-      "cost": 0,
-      "basePower": 10,
-      "hits": 1,
-      "limit": 1,
-      "note": "設計値"
-    },
-    {
-      "id": "C096",
-      "name": "ジャストガード",
-      "type": "defense",
-      "cost": 1,
-      "basePower": 5,
-      "hits": 1,
-      "limit": 1,
-      "note": "設計値"
-    },
-    {
-      "id": "C206",
-      "name": "アークブレード",
-      "type": "attack",
-      "cost": 1,
-      "basePower": 3,
-      "hits": 2,
-      "limit": 3,
-      "note": "設計値"
     },
     {
       "id": "C116",
@@ -939,6 +879,206 @@
       "hits": 1,
       "limit": 3,
       "note": "0.2.7：破裂の回復・防御支援。敵を選択して使用。"
+    },
+    {
+      "id": "C126",
+      "name": "対象無力化",
+      "type": "attack",
+      "cost": 3,
+      "basePower": 6,
+      "hits": 6,
+      "limit": 3,
+      "note": "0.4 Beta追加"
+    },
+    {
+      "id": "C127",
+      "name": "クアッドリロード",
+      "type": "attack",
+      "cost": 2,
+      "basePower": 8,
+      "hits": 2,
+      "limit": 3,
+      "note": "0.4 Beta追加"
+    },
+    {
+      "id": "C128",
+      "name": "バックショット",
+      "type": "attack",
+      "cost": 2,
+      "basePower": 22,
+      "hits": 1,
+      "limit": 3,
+      "note": "0.4 Beta追加"
+    },
+    {
+      "id": "C129",
+      "name": "装弾",
+      "type": "defense",
+      "cost": 1,
+      "basePower": 13,
+      "hits": 1,
+      "limit": 3,
+      "note": "0.4 Beta追加"
+    },
+    {
+      "id": "C130",
+      "name": "連射",
+      "type": "attack",
+      "cost": 1,
+      "basePower": 6,
+      "hits": 3,
+      "limit": 3,
+      "note": "0.4 Beta追加"
+    },
+    {
+      "id": "C131",
+      "name": "応戦",
+      "type": "defense",
+      "cost": 2,
+      "basePower": 20,
+      "hits": 1,
+      "limit": 3,
+      "note": "0.4 Beta追加"
+    },
+    {
+      "id": "C132",
+      "name": "手荒い挨拶",
+      "type": "attack",
+      "cost": 1,
+      "basePower": 7,
+      "hits": 1,
+      "limit": 3,
+      "note": "0.4 Beta追加"
+    },
+    {
+      "id": "C133",
+      "name": "銃剣術",
+      "type": "attack",
+      "cost": 2,
+      "basePower": 6,
+      "hits": 3,
+      "limit": 3,
+      "note": "0.4 Beta追加"
+    },
+    {
+      "id": "C134",
+      "name": "致死の魔弾",
+      "type": "attack",
+      "cost": 5,
+      "basePower": 4,
+      "hits": 1,
+      "limit": 1,
+      "note": "0.4 Beta追加"
+    },
+    {
+      "id": "C135",
+      "name": "空砲射撃",
+      "type": "attack",
+      "cost": 2,
+      "basePower": 10,
+      "hits": 1,
+      "limit": 3,
+      "note": "0.4 Beta追加"
+    },
+    {
+      "id": "C136",
+      "name": "色彩の奔流",
+      "type": "attack",
+      "cost": 2,
+      "basePower": 18,
+      "hits": 1,
+      "limit": 3,
+      "note": "0.4 Beta追加"
+    },
+    {
+      "id": "C201",
+      "name": "猫の小判",
+      "type": "defense",
+      "cost": 0,
+      "basePower": 0,
+      "hits": 1,
+      "limit": 3,
+      "note": "12/19の生成カード案。"
+    },
+    {
+      "id": "C202",
+      "name": "猫の手",
+      "type": "attack",
+      "cost": 0,
+      "basePower": 4,
+      "hits": 1,
+      "limit": 3,
+      "note": "12/19の生成カード案。"
+    },
+    {
+      "id": "C203",
+      "name": "猫の盾",
+      "type": "defense",
+      "cost": 0,
+      "basePower": 4,
+      "hits": 1,
+      "limit": 3,
+      "note": "12/19の生成カード案。"
+    },
+    {
+      "id": "C204",
+      "name": "猫のしっぽ",
+      "type": "defense",
+      "cost": 1,
+      "basePower": 12,
+      "hits": 1,
+      "limit": 3,
+      "note": "12/19の生成カード案。"
+    },
+    {
+      "id": "C205",
+      "name": "猫ぱんち",
+      "type": "attack",
+      "cost": 2,
+      "basePower": 13,
+      "hits": 1,
+      "limit": 3,
+      "note": "12/19の生成カード案。使用時は自身、捨てられた時はそのカードを捨てた攻撃に威力+2（暫定）。"
+    },
+    {
+      "id": "C206",
+      "name": "アークブレード",
+      "type": "attack",
+      "cost": 1,
+      "basePower": 3,
+      "hits": 2,
+      "limit": 3,
+      "note": "設計値"
+    },
+    {
+      "id": "C207",
+      "name": "焼夷弾",
+      "type": "attack",
+      "cost": 0,
+      "basePower": 4,
+      "hits": 1,
+      "limit": 3,
+      "note": "0.4 Beta追加"
+    },
+    {
+      "id": "C208",
+      "name": "震撃弾",
+      "type": "attack",
+      "cost": 0,
+      "basePower": 4,
+      "hits": 1,
+      "limit": 3,
+      "note": "0.4 Beta追加"
+    },
+    {
+      "id": "C209",
+      "name": "貫通弾",
+      "type": "attack",
+      "cost": 0,
+      "basePower": 4,
+      "hits": 1,
+      "limit": 3,
+      "note": "0.4 Beta追加"
     }
   ],
   "pending": [

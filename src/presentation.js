@@ -9,7 +9,7 @@ export const conceptIcons={
  'エーテル':{symbol:'ϟ',color:'#72d3e4'},'振動':{symbol:'≋',color:'#d9bb63'},
  '破裂':{symbol:'✕',color:'#99d38f'},'火傷':{symbol:'♨',color:'#ff9b67'},
  '操作':{symbol:'♠',color:'#c6a0ed'},'要塞':{symbol:'▣',color:'#81acd8'},
- 'コア':{symbol:'★',color:'#edcca0'},'ねこばば':{symbol:'♣',color:'#e8bd9c'}
+ '弾丸':{symbol:'⬥',color:'#d4c4a4'},'コア':{symbol:'★',color:'#edcca0'},'ねこばば':{symbol:'♣',color:'#e8bd9c'}
 };
 export function conceptTags(tags=[]){return [...new Set(tags.flatMap(t=>String(t).split('・').filter(Boolean)))]}
 export function conceptPrefix(tags=[]){return conceptTags(tags).map(t=>conceptIcons[t]?.symbol??'•').join('')}

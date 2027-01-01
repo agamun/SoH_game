@@ -3,7 +3,7 @@
   "id": "C049",
   "name": "竜殺",
   "cost": 3,
-  "basePower": 8,
+  "basePower": 5,
   "hits": 5,
   "draw": 0,
   "energy": 0,
@@ -19,7 +19,7 @@
   "flavor": "",
   "description": "",
   "descriptionMode": "auto",
-  "descriptionSignature": "",
+  "descriptionSignature": "v2-6d76c6fd",
   "visual": {
     "motion": "overhead",
     "effect": "slash",

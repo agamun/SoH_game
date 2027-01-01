@@ -1,0 +1,17 @@
+[
+  {
+    "trigger": "onDamage",
+    "actions": [
+      {
+        "op": "ammoGenerate",
+        "amount": 1,
+        "target": "self"
+      },
+      {
+        "op": "energy",
+        "amount": 2,
+        "target": "self"
+      }
+    ]
+  }
+]

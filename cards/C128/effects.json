@@ -1,0 +1,43 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "ammoRequire",
+        "amount": 3,
+        "target": "self"
+      },
+      {
+        "op": "attackPower",
+        "amount": {
+          "math": "*",
+          "left": {
+            "stat": "ammoSpent",
+            "target": "self"
+          },
+          "right": 3
+        },
+        "target": "self"
+      },
+      {
+        "op": "if",
+        "condition": {
+          "left": {
+            "stat": "ammoSpent",
+            "target": "self"
+          },
+          "cmp": "==",
+          "right": 3
+        },
+        "then": [
+          {
+            "op": "shieldPct",
+            "amount": 50,
+            "target": "self"
+          }
+        ],
+        "else": []
+      }
+    ]
+  }
+]

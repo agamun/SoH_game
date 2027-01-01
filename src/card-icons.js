@@ -57,9 +57,9 @@ const map={
  C040:'shield heart',C041:'shield clock',C042:'cards spade',C043:'cards arrow',C044:'cards loop',C045:'clock cards',C046:'crown spade',C047:'hand spade',C048:'flask bolt',C049:'sword skull',C050:'tune cards',C051:'shield fist',C052:'wall plus',C053:'waves shield',C054:'shield star',C055:'wall loop',C056:'layers shield',
  C090:'fox crack',C091:'sword star',C092:'battery gear',C093:'fork waves',C094:'lantern flame',C095:'mask cards',C096:'shield target',
  C101:'slash sword',C102:'book layers',C103:'wall crack',C104:'battery flame',C105:'bud',C106:'flower',C107:'bloom',C108:'sword gear',C109:'skull fist',C110:'moon shield',C111:'bolt tune',C112:'waves flame',C113:'skull sword',C114:'flame clock',C115:'cards plus',C116:'cards minus',C117:'fist bolt',C118:'hammer waves',C119:'tune waves',C120:'flame loop',C121:'shield sword',C122:'eye cards',C123:'hand sword',C124:'bolt crack',C125:'heart crack',
- C201:'coin paw',C202:'paw',C203:'shield paw',C204:'tail paw',C205:'fist paw',C206:'sword bolt'
+ C126:'target layers',C127:'cannon cards',C128:'cannon wall',C129:'shield cannon',C130:'cannon arrow',C131:'shield battery',C132:'cannon heart',C133:'sword cannon',C134:'target skull',C135:'cannon waves',C136:'drop star',C207:'cannon flame',C208:'waves cannon',C209:'arrow wall',C201:'coin paw',C202:'paw',C203:'shield paw',C204:'tail paw',C205:'fist paw',C206:'sword bolt'
 };
-const concepts={'汎用':'sword','唯一':'star','エーテル':'bolt','振動':'waves','破裂':'crack','火傷':'flame','操作':'cards','要塞':'shield','ねこばば':'paw'};
+const concepts={'汎用':'sword','唯一':'star','エーテル':'bolt','振動':'waves','破裂':'crack','火傷':'flame','操作':'cards','要塞':'shield','ねこばば':'paw','弾丸':'cannon'};
 export function pictogramSpec(v){
  const tag=(v.concepts??[]).flatMap(t=>t.split('・')).find(t=>t!=='コア');
  return (map[v.id]??map[v.artId]??((v.type==='defense'?'shield':v.type==='skill'?'star':concepts[tag]??'sword')+' '+(concepts[tag]??'plus'))).split(' ');

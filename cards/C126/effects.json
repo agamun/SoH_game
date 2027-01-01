@@ -1,0 +1,22 @@
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "ammoPerHit",
+        "amount": 1,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "trigger": "onHit",
+    "actions": [
+      {
+        "op": "staggerDamage",
+        "amount": 2,
+        "target": "target"
+      }
+    ]
+  }
+]

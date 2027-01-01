@@ -1,0 +1,117 @@
+{
+  "id": "E027",
+  "name": "機関調律師",
+  "hp": 180,
+  "stagger": 75,
+  "block": 0,
+  "immune": false,
+  "kind": "elite",
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "オムニドライバー：エーテル消費時に振動を優先、ターン終了時に残エーテルを振動へ変換。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "機関始動",
+          "power": 8,
+          "hits": 1,
+          "kind": "defense",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "vibration",
+              "amount": 5,
+              "target": "self",
+              "when": "afterAction"
+            },
+            {
+              "op": "vibrationCount",
+              "amount": 2,
+              "target": "self",
+              "when": "afterAction"
+            }
+          ]
+        },
+        {
+          "name": "エーテル精製",
+          "power": 10,
+          "hits": 1,
+          "kind": "defense",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "振動伝達",
+          "power": 5,
+          "hits": 2,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "vibration",
+              "amount": 2,
+              "target": "player",
+              "when": "onHit"
+            },
+            {
+              "op": "vibrationCount",
+              "amount": 1,
+              "target": "player",
+              "when": "onHit"
+            }
+          ]
+        },
+        {
+          "name": "高圧放電",
+          "power": 16,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "臨界振動",
+          "power": 24,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "機関冷却",
+          "power": 15,
+          "hits": 1,
+          "kind": "defense",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

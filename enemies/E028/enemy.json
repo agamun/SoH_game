@@ -1,0 +1,82 @@
+{
+  "id": "E028",
+  "name": "血を啜るなり損ない",
+  "hp": 160,
+  "stagger": 65,
+  "block": 0,
+  "immune": false,
+  "kind": "elite",
+  "countsForVictory": true,
+  "fireHealReduction": 50,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "生命吸収：命中ごとHP3回復、1ターン上限12。火傷中は回復半減。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "裂傷",
+          "power": 10,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "rupture",
+              "amount": 4,
+              "target": "player",
+              "when": "onHit"
+            },
+            {
+              "op": "ruptureCount",
+              "amount": 2,
+              "target": "player",
+              "when": "onHit"
+            }
+          ]
+        },
+        {
+          "name": "捕食",
+          "power": 5,
+          "hits": 3,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "肉体再構成",
+          "power": 12,
+          "hits": 1,
+          "kind": "defense",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ],
+      "endActions": [
+        {
+          "name": "飢餓の発露",
+          "power": 8,
+          "hits": 3,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

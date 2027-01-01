@@ -1,1 +1,55 @@
-[]
+[
+  {
+    "trigger": "onUse",
+    "actions": [
+      {
+        "op": "ammoConsume",
+        "amount": 1,
+        "target": "self"
+      },
+      {
+        "op": "if",
+        "condition": {
+          "left": {
+            "stat": "ammoSpent",
+            "target": "self"
+          },
+          "cmp": ">",
+          "right": 0
+        },
+        "then": [
+          {
+            "op": "attackPower",
+            "amount": 5,
+            "target": "self"
+          }
+        ],
+        "else": []
+      }
+    ]
+  },
+  {
+    "trigger": "onHit",
+    "actions": [
+      {
+        "op": "if",
+        "condition": {
+          "left": {
+            "stat": "ammoSpent",
+            "target": "self"
+          },
+          "cmp": ">",
+          "right": 0
+        },
+        "then": [
+          {
+            "op": "staggerDamage",
+            "amount": 5,
+            "target": "target"
+          }
+        ],
+        "else": []
+      }
+    ]
+  }
+]

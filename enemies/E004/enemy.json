@@ -1,46 +1,50 @@
 {
   "id": "E004",
-  "name": "検証用エリート",
-  "kind": "elite",
+  "name": "先読みの執行官",
   "hp": 90,
-  "stagger": 35,
+  "stagger": 40,
   "block": 0,
   "immune": false,
+  "kind": "elite",
   "countsForVictory": true,
   "fireHealReduction": 0,
   "ruptureDamageIncrease": 0,
-  "passiveText": "ブロックが10未満なら防御を優先。条件選択AIの試験用。",
+  "passiveText": "戦術転換：ブロックがあると攻撃威力+3。ブロック10未満なら構え直しを優先。",
   "phases": [
     {
       "name": "通常",
       "threshold": 100,
-      "mode": "priority",
+      "mode": "fixed",
       "actions": [
         {
-          "name": "防御態勢",
-          "kind": "defense",
-          "power": 15,
-          "powerMode": "flat",
+          "name": "構え直し",
+          "power": 12,
           "hits": 1,
+          "kind": "defense",
+          "powerMode": "flat",
           "period": 14,
           "guaranteed": false,
-          "condition": {
-            "left": {
-              "stat": "block",
-              "target": "self"
-            },
-            "cmp": "<",
-            "right": 10
-          },
+          "condition": null,
           "effects": []
         },
         {
-          "name": "連撃",
+          "name": "牽制打撃",
+          "power": 8,
+          "hits": 1,
           "kind": "attack",
-          "power": 6,
           "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "反転斬り",
+          "power": 6,
           "hits": 2,
-          "period": 15,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
           "guaranteed": false,
           "condition": null,
           "effects": []
@@ -48,11 +52,11 @@
       ],
       "endActions": [
         {
-          "name": "終了時攻撃",
-          "kind": "attack",
-          "power": 7,
-          "powerMode": "flat",
+          "name": "制圧行動",
+          "power": 18,
           "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
           "period": 14,
           "guaranteed": false,
           "condition": null,

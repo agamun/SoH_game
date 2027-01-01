@@ -1,0 +1,92 @@
+{
+  "id": "E037",
+  "name": "焼灼機関兵",
+  "hp": 115,
+  "stagger": 50,
+  "block": 0,
+  "immune": false,
+  "kind": "normal",
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "火傷と振動を付与し、烈火に変調して鳴動。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "焼夷砲撃",
+          "power": 10,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "burn",
+              "amount": 4,
+              "target": "player",
+              "when": "onHit"
+            }
+          ]
+        },
+        {
+          "name": "震撃砲撃",
+          "power": 8,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "vibration",
+              "amount": 5,
+              "target": "player",
+              "when": "onHit"
+            },
+            {
+              "op": "vibrationCount",
+              "amount": 2,
+              "target": "player",
+              "when": "onHit"
+            }
+          ]
+        }
+      ],
+      "endActions": [
+        {
+          "name": "烈火の砲弾",
+          "power": 10,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "modulate",
+              "amount": 0,
+              "target": "player",
+              "when": "onHit",
+              "mode": "blaze"
+            },
+            {
+              "op": "burst",
+              "amount": 1,
+              "target": "player",
+              "when": "onHit"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": []
+}

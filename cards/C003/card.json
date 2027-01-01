@@ -12,14 +12,15 @@
   "copyLimit": 3,
   "uniqueCostDelta": 0,
   "tags": [
-    "汎用"
+    "汎用",
+    "弾丸"
   ],
   "exhaust": false,
   "generatedOnly": false,
   "flavor": "怪異狩りとしての基礎技術",
-  "description": "",
-  "descriptionMode": "auto",
-  "descriptionSignature": "",
+  "description": "使用時、弾丸を1枚消費できたならダメージ量+5。的中時、追加混乱ダメージ5。弾丸なしでも攻撃可能。",
+  "descriptionMode": "manual",
+  "descriptionSignature": "v2-266f65f5",
   "visual": {
     "motion": "thrust",
     "effect": "slash",

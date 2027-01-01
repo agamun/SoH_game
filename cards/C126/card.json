@@ -1,0 +1,25 @@
+{
+  "id": "C126",
+  "name": "対象無力化",
+  "cost": 3,
+  "basePower": 6,
+  "hits": 6,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 3,
+  "tags": [
+    "弾丸"
+  ],
+  "draw": 0,
+  "energy": 0,
+  "exhaust": false,
+  "generatedOnly": false,
+  "descriptionMode": "manual",
+  "description": "各攻撃前に弾丸を1枚消費。消費できた攻撃は的中時、追加混乱ダメージ2。弾丸不足の攻撃は不発。",
+  "visual": {
+    "motion": "thrust",
+    "effect": "impact",
+    "duration": 500
+  },
+  "descriptionSignature": "v2-fc1dddd6"
+}

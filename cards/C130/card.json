@@ -1,0 +1,25 @@
+{
+  "id": "C130",
+  "name": "連射",
+  "cost": 1,
+  "basePower": 6,
+  "hits": 3,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 3,
+  "tags": [
+    "弾丸"
+  ],
+  "draw": 0,
+  "energy": 0,
+  "exhaust": false,
+  "generatedOnly": false,
+  "descriptionMode": "manual",
+  "description": "使用時、弾丸を2枚消費。1・2段目に各弾丸の効果を適用。消費できなければ全段不発。",
+  "visual": {
+    "motion": "thrust",
+    "effect": "impact",
+    "duration": 500
+  },
+  "descriptionSignature": "v2-64b49f4d"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "C136",
+  "name": "色彩の奔流",
+  "cost": 2,
+  "basePower": 18,
+  "hits": 1,
+  "type": "attack",
+  "target": "target",
+  "copyLimit": 3,
+  "tags": [
+    "汎用"
+  ],
+  "draw": 0,
+  "energy": 0,
+  "exhaust": false,
+  "generatedOnly": false,
+  "descriptionMode": "manual",
+  "description": "対象に付与されている状態異常1種類につきダメージ量+5。",
+  "visual": {
+    "motion": "slash",
+    "effect": "impact",
+    "duration": 500
+  },
+  "descriptionSignature": "v2-fdfc9968"
+}

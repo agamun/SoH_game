@@ -1,0 +1,90 @@
+{
+  "id": "E035",
+  "name": "組織構成員－調色師",
+  "hp": 95,
+  "stagger": 40,
+  "block": 0,
+  "immune": false,
+  "kind": "normal",
+  "countsForVictory": true,
+  "fireHealReduction": 0,
+  "ruptureDamageIncrease": 0,
+  "passiveText": "ランダムな状態異常と顔料を付与する。",
+  "phases": [
+    {
+      "name": "通常",
+      "threshold": 100,
+      "mode": "fixed",
+      "actions": [
+        {
+          "name": "調色",
+          "power": 7,
+          "hits": 2,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "randomDebuff",
+              "amount": 1,
+              "target": "player",
+              "when": "onHit"
+            }
+          ]
+        },
+        {
+          "name": "混色",
+          "power": 12,
+          "hits": 1,
+          "kind": "defense",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": []
+        },
+        {
+          "name": "顔料飛散",
+          "power": 10,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "randomDebuff",
+              "amount": 1,
+              "target": "player",
+              "when": "onHit"
+            }
+          ]
+        }
+      ],
+      "endActions": [
+        {
+          "name": "塗布",
+          "power": 10,
+          "hits": 1,
+          "kind": "attack",
+          "powerMode": "flat",
+          "period": 14,
+          "guaranteed": false,
+          "condition": null,
+          "effects": [
+            {
+              "op": "randomDebuff",
+              "amount": 2,
+              "target": "player",
+              "when": "onHit"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": []
+}
