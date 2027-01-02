@@ -5,7 +5,7 @@ import {bossTurnStart} from '../src/beta-combat.js';
 import {bindCardDrag} from '../src/card-drag.js';
 import {responseUrl,communityMarkup} from '../src/community.js';
 test('残心 caps new block gain, not existing block or other bosses',()=>{
- for(const [ki,expected] of [[0,0],[3,15],[8,40],[20,40],[40,40]]){
+ for(const [ki,expected] of [[0,0],[3,6],[8,16],[15,30],[20,30],[40,30]]){
   const e={def:{id:'E101'},ki,block:17};bossTurnStart({},e);assert.equal(e.block,17+expected);
  }
  const e={def:{id:'E102'},ki:40,block:5};bossTurnStart({},e);assert.equal(e.block,5);

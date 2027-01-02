@@ -6,9 +6,9 @@ import {normalize} from '../src/rules.js';
 import {makeSpriteMap,pathFor,poseFor,pulse} from '../src/sprites.js';
 const json=p=>JSON.parse(fs.readFileSync(new URL('../'+p,import.meta.url)));
 const list=json('assets/sprites/enemy-map.json').enemies,map=makeSpriteMap(list);
-test('sprite manifest isolates battle IDs, has exactly 23 distinct design IDs, and references real assets',()=>{
- assert.equal(list.length,23);assert.equal(new Set(list.map(x=>x.assetId)).size,23);
- assert.equal(map.get('E001'),'mob_shadow');assert.equal(map.get('E002'),'mob_heavy');assert.equal(map.size,17);
+test('sprite manifest isolates battle IDs, has exactly 47 distinct design IDs, and references real assets',()=>{
+ assert.equal(list.length,47);assert.equal(new Set(list.map(x=>x.assetId)).size,47);
+ assert.equal(map.get('E001'),'mob_shadow');assert.equal(map.get('E002'),'mob_heavy');assert.equal(map.size,41);
  for(const e of list.filter(x=>x.available))for(const pose of ['idle','attack']){
   const p=new URL('../assets/sprites/enemies/'+e.assetId+'/'+pose+'.webp',import.meta.url);
   assert.ok(fs.existsSync(p));assert.ok(fs.statSync(p).size>1000)
@@ -31,11 +31,11 @@ test('real card and enemy action set presentation state without modifying damage
  const e=b.enemies[0];b.enemyHit(e,e.plan);
  assert.equal(e.visualAction.kind,'attack');assert.equal(b.self.visualAction.kind,'hit');
 });
-test('six beta bosses use their own unique idle and attack sprite pairs',()=>{
- const ids=['boss_swordsman','boss_markmaker','boss_electrothorn','boss_fiora','boss_sinful_womb','boss_wax_phoenix'];
+test('nine beta bosses use their own unique idle and attack sprite pairs',()=>{
+ const ids=['boss_swordsman','boss_markmaker','boss_electrothorn','boss_fiora','boss_sinful_womb','boss_wax_phoenix','enemy_e109','enemy_e110','enemy_e111'];
  const contents=new Set();
  for(const [i,id] of ids.entries()){
-  const actor={hp:1,def:{id:'E'+(101+i)}};
+  const actor={hp:1,def:{id:'E'+(i<6?101+i:103+i)}};
   assert.equal(map.get(actor.def.id),id);
   for(const kind of ['idle','attack']){
    const p=pathFor(actor,{kind},map);
@@ -46,7 +46,7 @@ test('six beta bosses use their own unique idle and attack sprite pairs',()=>{
    const signature=bytes.toString('base64');assert.ok(!contents.has(signature));contents.add(signature);
   }
  }
- assert.equal(list.filter(e=>e.kind==='boss').length,6);
+ assert.equal(list.filter(e=>e.kind==='boss').length,9);
 });
 test('new cards have eight distinct dedicated WebP images',()=>{
  const contents=new Set();
@@ -61,4 +61,21 @@ test('new cards have eight distinct dedicated WebP images',()=>{
   const bytes=fs.readFileSync(new URL('../assets/cards/'+file,import.meta.url));
   assert.ok(!contents.has(bytes.toString('base64')),file);
  }
+});
+
+test('every production enemy has two unique illustration assets; six development-only enemies retain fallback',()=>{
+ const debug=new Set(['E003','E005','E006','E007','E008','E010']);
+ const files=fs.readdirSync(new URL('../enemies/',import.meta.url)).filter(x=>/^E\d+$/.test(x));
+ const signatures=new Set();
+ for(const id of files){
+  if(debug.has(id)){assert.equal(map.has(id),false,id);continue}
+  assert.ok(map.has(id),id);
+  for(const kind of ['idle','attack']){
+   const p=pathFor({def:{id}},{kind},map);
+   const bytes=fs.readFileSync(new URL('..'+p,import.meta.url));
+   assert.equal(bytes.subarray(8,12).toString(),'WEBP');
+   const sig=bytes.toString('base64');assert.ok(!signatures.has(sig),id+' '+kind);signatures.add(sig);
+  }
+ }
+ assert.equal(signatures.size,82);
 });

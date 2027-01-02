@@ -28,7 +28,7 @@ test('all defined cards share antique surface and preserve classification, core,
   assert.match(h,/sot-enchanted/);assert.match(h,/sot-holo/);assert.match(h,/sot-desc/);assert(detailMarkup(v).includes('sot-antique-face'));
   if(c.tags.join(' ').includes('コア'))assert.match(h,/sot-core/);
  }
- assert.doesNotMatch(handCardFace(cardView(card('C125'))),/has-illustration/);
+ assert.doesNotMatch(handCardFace({...cardView(card('C125')),artId:'C999999'}),/has-illustration/);
  const css=read('src/card-view.css');for(const kind of ['attack','defense','skill'])assert(css.includes('[data-card-kind="'+kind+'"]'));
  assert.match(css,/html:not\(\[data-card-style="pictogram"\]\) \.has-illustration::after/);
  assert.match(css,/\.sot-antique-face \.sot-desc\{[^}]*#f8edda[^}]*#282017/);

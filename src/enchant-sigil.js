@@ -1,0 +1,2 @@
+import {enchantments} from './enchantments.js';
+export function sigil(key){const n=Object.keys(enchantments).indexOf(key);return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="${17+n%5*4}"/><path d="${Array.from({length:5+n%4},(_,i)=>{const a=i*2*Math.PI/(5+n%4)+n*.23;return `${i?'L':'M'}${50+36*Math.cos(a)} ${50+36*Math.sin(a)}`}).join(' ')} Z"/><path d="M50 8V92 M8 50H92" transform="rotate(${n*17} 50 50)"/></svg>`}

@@ -1,0 +1,307 @@
+/* 0.4.3 Beta — Phone Adapted Version. Desktop rules are untouched. */
+.phone-rotate{display:none}
+@media (orientation:portrait) and (max-width:650px) and (pointer:coarse){
+ .phone-rotate{display:grid;position:fixed;inset:0;z-index:30000;place-items:center;background:#13171c;color:#e8d8b6;text-align:center;padding:24px;touch-action:none}
+ .phone-rotate strong{display:block;font-size:20px;margin:18px 0}.phone-rotate p{font-size:14px;line-height:1.6}
+ .phone-rotate-icon{display:inline-grid;place-items:center;width:90px;height:58px;border:2px solid #c5ab76;border-radius:9px;font-size:36px}
+ html,body{overflow:hidden}
+}
+@media (orientation:landscape) and (max-height:580px) and (max-width:1200px){
+ :root{--phone-h:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));--phone-pad:5px;--phone-line:#55504a;--phone-accent:#d7bf8c}
+ html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+ body{height:100dvh}
+ #app{width:100%;max-width:none;height:var(--phone-h);min-height:0;margin:0;overflow:hidden}
+ #app:has(#battleMain){display:flex;flex-direction:column}
+ #app .phone-off{display:none!important}
+ .phone-pager[hidden]{display:none!important}
+ .phone-pager,.phone-tabs{display:flex;align-items:center;justify-content:center;gap:5px;flex:none;min-width:0}
+ .phone-pager{font-size:11px}
+ .phone-pager button,.phone-tabs button{font-size:11px;padding:3px 10px;min-height:29px;white-space:nowrap}
+ .phone-page-status{min-width:42px;text-align:center;font-variant-numeric:tabular-nums;color:#dac9ab}
+ .phone-tabs{justify-content:flex-start;border-bottom:1px solid var(--phone-line);padding:0 0 3px}
+ .phone-tabs button[aria-pressed=true]{background:#51452f;border-color:#c7aa71;color:#ffedc9}
+ #app button,#app select{max-width:100%}
+ #app header{flex:none;gap:4px;min-height:30px;padding:3px 5px;flex-wrap:nowrap;font-size:10px;line-height:1.1}
+ #app header strong{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+ #app header button,#app header a,#app header select,#app header .audioSettings>summary{font-size:10px;padding:4px 6px;min-height:26px;margin:0}
+ #app header .card-style-control{flex:none;gap:2px;font-size:0}
+ #app header .card-style-control select{font-size:10px}
+ #app header #devLink{display:none}
+ #app header .audioSettings{flex:none}
+ #app header .audioSettings[open]>div{max-height:calc(var(--phone-h) - 36px);overflow:auto}
+ #turn{white-space:nowrap;flex:none;font-size:11px}
+ /* Battle: the HUD is an independent right rail; cards and targets never
+    require a document scroll. Long information opens in the existing modals. */
+ #battleMain{position:relative;flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(122px,19vw,180px);grid-template-rows:auto minmax(0,1fr) minmax(94px,36%) auto;gap:3px;overflow:hidden;padding:3px}
+ #battleMain #tutorial{grid-column:1/-1;grid-row:1;min-height:0;font-size:10px;padding:2px 5px;display:flex;align-items:center;gap:6px;max-height:43px;overflow:hidden}
+ #battleMain #tutorial:empty{display:none}
+ #battleMain #tutorial .guide-head{flex:none;gap:3px;font-size:10px}
+ #battleMain #tutorial .guide-text{font-size:10px;margin:0;line-height:1.2}
+ #battleMain #tutorial p{font-size:10px;margin:0}
+ #battleMain .arena{grid-area:2/1;min-height:0;height:100%;max-height:none;min-width:0;overflow:hidden;gap:3px;padding:3px;align-items:stretch;justify-content:stretch}
+ #battleMain .arena .combatant,#battleMain .arena .combatant:first-child,#battleMain .arena .combatant:last-child{min-width:0;width:0;max-width:none;flex:1 1 0;margin:0;padding:0;gap:1px;display:grid;grid-template-rows:auto minmax(12px,auto) minmax(20px,1fr) auto;align-content:stretch}
+ #battleMain .actor-vitals{grid-template-rows:13px 15px 15px 15px;gap:1px;padding:2px 3px}
+ #battleMain .actor-name{font-size:10px;line-height:1.1}
+ #battleMain .meter-caption{font-size:9px;line-height:1}
+ #battleMain .meter-caption strong{font-size:11px}
+ #battleMain .meter-caption small{font-size:8px}
+ #battleMain .actor-vitals .bar{height:3px;margin-top:1px}
+ #battleMain .actor-resources{font-size:9px;gap:1px;flex-wrap:wrap;overflow:hidden}
+ #battleMain .actor-resource{font-size:9px;padding:0 2px}
+ #battleMain .arena .status{font-size:8px;gap:1px;height:auto;max-height:25px;overflow:hidden;flex-wrap:wrap;align-content:flex-start}
+ #battleMain .arena .status span{padding:0 1px;line-height:1.15}
+ #battleMain .combatant .figure{min-width:0;max-width:100%;height:100%;min-height:0;padding:0;display:flex;align-items:center;justify-content:center}
+ #battleMain .combatant .spriteView{height:100%;width:100%;min-height:0;display:block}
+ #battleMain .combatant .rasterSprite,#battleMain .combatant .vectorSprite{height:100%;width:100%;max-height:100%;object-fit:contain}
+ #battleMain .combatant .forecast,#battleMain .forecast-space{min-height:0;max-height:44px;padding:1px 2px;gap:1px;align-self:end;overflow:hidden}
+ #battleMain .forecast-name{font-size:9px;line-height:1.05;max-height:2.2em;overflow:hidden}
+ #battleMain .forecast-clock,#battleMain .forecast-detail{font-size:9px;line-height:1.05}
+ #battleMain .forecast-clock strong{font-size:12px}
+ #battleMain .forecast-track{height:3px}
+ #battleMain .forecast-detail{min-height:15px;padding:0}
+ #battleMain .sword-warning{font-size:8px;line-height:1;padding:0}
+ #battleMain .hud{grid-area:2/2;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:3px;padding:4px;min-height:0;min-width:0;overflow:hidden;border:1px solid #545354;border-radius:4px;font-size:10px}
+ #battleMain .hud .energy{font-size:11px;text-align:center}
+ #battleMain .hud .energy strong{font-size:19px}
+ #battleMain .hud .pile-labels{font-size:10px;line-height:1.2;text-align:center;white-space:normal}
+ #battleMain .hud .unique-badge,#battleMain .hud .exhaustCount{font-size:9px;line-height:1.1}
+ #battleMain .hud .end-forecast{line-height:1.15;font-size:10px;white-space:normal;min-width:0;padding:3px;overflow-wrap:anywhere}
+ #battleMain .hud .end-forecast b{display:block;font-size:9px;color:#d9c7a7}
+ #battleMain .hud button[data-action=end]{flex:none;min-height:32px;font-size:12px;font-weight:700;padding:3px 4px;background:#51452f;border-color:#be9d62;color:#fff2d1}
+ #battleMain .enemyEquipment{grid-area:3/2;padding:2px!important;min-height:0;overflow:hidden;align-self:stretch}
+ #battleMain .enemyEquipment .leather-pockets{width:100%;height:100%;min-height:0;display:flex;flex-direction:column;gap:2px;padding:2px}
+ #battleMain .enemyEquipment .leather-pocket{flex:1 1 0;min-height:0;padding:1px;display:flex}
+ #battleMain .enemyEquipment .pocket-seam{display:none}
+ #battleMain .enemyEquipment .pocket-empty{font-size:9px}
+ #battleMain .enemyEquipment .pocket-card{width:100%;min-height:0;padding:2px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:2px}
+ #battleMain .enemyEquipment .pocket-card small{font-size:8px;line-height:1;white-space:nowrap}
+ #battleMain .enemyEquipment .pocket-card b{font-size:10px;line-height:1.05;text-align:left}
+ #battleMain .hand{grid-area:3/1;min-height:0;height:100%;padding:2px;gap:4px;display:flex;justify-content:center;align-items:stretch;overflow:hidden;min-width:0}
+ #battleMain .cardSlot{flex:1 1 0;min-width:0;max-width:144px;gap:2px;height:100%;display:flex;flex-direction:column}
+ #battleMain .cardSlot .card{flex:1 1 0;min-height:0;height:0;max-height:none;width:100%;padding:0;margin:0;touch-action:none}
+ #battleMain .cardSlot .inspectCard{flex:none;min-height:23px;padding:2px 4px;font-size:10px}
+ #battleMain .cardSlot .sot-hand-face{height:100%;min-height:0;grid-template-rows:16px minmax(16px,auto) minmax(10px,1fr) 15px;gap:1px;padding:2px}
+ #battleMain .cardSlot .sot-desc{display:none}
+ #battleMain .cardSlot .sot-name{font-size:10px;line-height:1.05;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #battleMain .cardSlot .sot-power{font-size:11px;line-height:1}
+ #battleMain .cardSlot .sot-cost{width:15px;height:15px;flex-basis:15px;font-size:11px}
+ #battleMain .cardSlot .sot-type{font-size:9px}
+ #battleMain footer{grid-area:4/1/5/3;min-height:27px;min-width:0;padding:2px 4px;gap:4px;flex-wrap:nowrap;align-items:center;overflow:hidden}
+ #battleMain footer #message{flex:1 1 0;min-width:0;font-size:10px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #battleMain footer .commands{flex:none;gap:3px;flex-wrap:nowrap}
+ #battleMain footer button{font-size:10px;padding:3px 5px;min-height:25px}
+ #battleMain footer .phone-pager{gap:2px}
+ #battleMain footer .phone-page-status{min-width:28px;font-size:10px}
+ #battleMain #overlay{display:contents}
+ #battleMain #overlay:empty{display:none}
+ #battleMain #overlay .readyOverlay{position:absolute;right:3px;bottom:33px;width:clamp(122px,19vw,180px);height:36%;padding:5px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:4px;z-index:4;border:1px solid #82734e;border-radius:4px}
+ #battleMain #overlay .readyOverlay h2{font-size:12px;color:#dfc899}
+ #battleMain #overlay .readyOverlay p{font-size:10px;line-height:1.2;margin:0;padding:0;flex:none}
+ #battleMain #overlay .readyOverlay button{font-size:12px;min-height:30px}
+ #battleMain #overlay aside:not(.readyOverlay){position:fixed;inset:max(5px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) auto max(7px,env(safe-area-inset-left));max-height:calc(var(--phone-h) - 10px);min-height:0;width:auto;transform:none;padding:10px;overflow:auto;z-index:30}
+ #battleMain #battleLog:not([hidden]){position:fixed;top:32px;right:8px;bottom:35px;width:min(520px,85vw);max-height:none;overflow:auto;z-index:15;border:1px solid #82765f}
+ #battleMain .cardHover{display:none!important}
+ .cardInspection,.beta-modal{padding:5px;z-index:50}
+ .beta-modal>article,.inspectionPanel{max-height:calc(var(--phone-h) - 10px);overflow:auto}
+ /* Exploration and deck: one panel at a time, explicit pages. */
+ #app .phone-run,#app.phone-codex{width:100%;height:100%;max-height:100%;min-height:0;max-width:none;margin:0;padding:4px;border:0;border-radius:0;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+ #app .phone-run>.beta-head,#app.phone-codex>.beta-head{flex:none;min-height:22px;gap:6px;padding:0 4px;flex-wrap:nowrap;font-size:11px;justify-content:flex-start}
+ #app .phone-run>.beta-head h1,#app.phone-codex>.beta-head h1{font-size:15px;margin:0;white-space:nowrap}
+ #app .phone-run>.beta-notice{flex:none;font-size:11px;margin:0;padding:3px 5px;max-height:28px;overflow:hidden}
+ .phone-run-view{flex:1 1 0;min-height:0;min-width:0;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+ .phone-run-view>.beta-panel,#app.phone-codex>.beta-panel{flex:1 1 0;min-height:0;min-width:0;margin:0;padding:6px;overflow:hidden;display:flex;flex-direction:column;gap:5px}
+ .phone-run-view h2,#app.phone-codex h2{font-size:17px;line-height:1.1;margin:0;color:var(--phone-accent)}
+ .phone-run-view h3{font-size:13px;line-height:1.2;margin:0;color:var(--phone-accent)}
+ .phone-run-view p{margin:2px 0;font-size:11px;line-height:1.25}
+ .phone-run-view button{min-height:28px;font-size:12px;padding:3px 7px}
+ .phone-run-view .beta-equip,#app.phone-codex .beta-equip{min-width:0;padding:5px;gap:6px;font-size:11px;line-height:1.15;align-items:center}
+ .phone-run-view .beta-equip small,#app.phone-codex .beta-equip small{display:block;font-size:10px;line-height:1.2;overflow-wrap:anywhere}
+ .phone-run-view .beta-offer{margin:0;padding:7px;min-width:0;overflow-wrap:anywhere}
+ .phone-offer-grid,.phone-passive-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-height:0;flex:1 1 auto;align-content:start}
+ .phone-offer-grid .beta-offer{display:flex;flex-direction:column;gap:4px}
+ .phone-offer-grid .beta-offer button{margin-top:auto}
+ .phone-run-view .route-grid{min-height:0;flex:1}
+ .phone-run-view .route-grid p{font-size:12px}
+ .phone-run-view .phone-rows,#app.phone-codex .phone-rows{min-height:0;flex:1 1 auto;display:flex;flex-direction:column;gap:3px}
+ .phone-map-progress{font-size:12px;color:#d5c49d}
+ .phone-map-rail{display:flex;gap:6px;align-items:center}
+ .phone-map-rail span{flex:1;text-align:center;padding:3px;background:#23292d;border:1px solid #4e5357;border-radius:3px;font-size:10px;color:#9ca1a5}
+ .phone-map-rail span.done{color:#bbd5bf;border-color:#597960;background:#26372c}
+ .phone-map-rail span.current{color:#fce8b5;border-color:#bea46f;background:#50432b}
+ .phone-run-view .phone-map{flex:1 1 auto;display:flex;min-height:0;overflow:hidden;padding:0}
+ .phone-map .beta-column{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;min-width:0;gap:5px}
+ .phone-map .beta-column>small{display:none}
+ .phone-map .beta-column>button{min-height:45px;font-size:15px}
+ .phone-map .elite-preview{padding:4px;gap:3px}
+ .phone-map .elite-preview small{font-size:10px;line-height:1.17}
+ .phone-run-view .phone-shop-content,.phone-run-view .phone-library-content{display:flex;flex-direction:column;flex:1 1 0;min-height:0;gap:4px}
+ .phone-shop-tab,.phone-library-tab{display:flex;flex-direction:column;flex:1 1 0;gap:4px;min-height:0}
+ .phone-run-view .pack-shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;flex:1 1 0;min-height:0;gap:6px;padding:3px;border-bottom:4px solid #594332;background:#241c19}
+ .phone-run-view .pack-shelf article{min-height:0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}
+ .phone-run-view .pack-shelf .pack-wrapper{width:min(88%,84px);height:clamp(60px,27dvh,135px);min-height:0;margin:0;padding:4px 3px;gap:2px;flex:1 1 auto;max-height:135px;border-block-width:5px}
+ .phone-run-view .pack-shelf .pack-wrapper span{font-size:6px;letter-spacing:0}
+ .phone-run-view .pack-shelf .pack-wrapper b{font-size:11px;line-height:1.05}
+ .phone-run-view .pack-shelf .pack-wrapper i{font-size:20px;line-height:1}
+ .phone-run-view .pack-shelf article p{font-size:10px;white-space:normal;line-height:1.1}
+ .phone-room-actions{display:flex;flex:none;justify-content:space-between;gap:5px}
+ .phone-room-actions button[data-run=leave]{margin-left:auto;min-width:112px}
+ .phone-heal-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;flex:none}
+ .phone-passive-options .beta-equip{display:flex;flex-direction:column;align-items:stretch;border:1px solid #5e574b;min-height:0;justify-content:space-between}
+ .phone-passive-options .beta-equip>span{flex:1;min-height:0}
+ .phone-run-view .leather-pockets{min-height:0;padding:4px;gap:4px}
+ .phone-run-view .leather-pocket{min-height:0;padding:3px}
+ .phone-run-view .pocket-card{min-height:0;font-size:11px;padding:3px;gap:2px}
+ .phone-run-view .pocket-card b{font-size:11px}
+ .phone-run-view .pocket-card small{font-size:10px}
+ .phone-run-view .pocket-seam{display:none}
+ .phone-admin footer{display:flex;justify-content:flex-start;gap:6px;padding:0;background:none;border:0}
+ .phone-run-new{justify-content:center;align-items:center;font-size:14px}
+ .phone-run-new h1{margin:0;font-size:31px}
+ #app .phone-run.deck-mode>.visual-deck{padding:4px;min-height:0;margin:0;gap:3px}
+ .phone-run.deck-mode>.visual-deck>.beta-head{flex:none}
+ .phone-run .visual-deck>.beta-head h2{font-size:13px}
+ .phone-run .visual-deck .deck-instruction{font-size:10px;margin:0}
+ .phone-run .deck-workspace{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:5px}
+ .phone-run .deck-workspace:not(:has(.pool-side)){grid-template-columns:1fr}
+ .phone-run .deck-workspace .visual-deck-grid,.phone-run .deck-workspace .pool-side .visual-pool{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);align-content:stretch;gap:3px;padding:1px;overflow:hidden;scrollbar-gutter:auto;touch-action:none}
+ .phone-run .deck-workspace .pool-side .visual-pool{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .phone-run .deck-workspace .visual-card{min-height:0;height:100%;max-width:none;display:flex;flex-direction:column;gap:2px}
+ .phone-run .deck-workspace .visual-card .card{height:0;min-height:0;flex:1 1 0;touch-action:none}
+ .phone-run .deck-workspace .visual-card-tools{flex:none;min-height:24px;padding:0}
+ .phone-run .deck-workspace .visual-card-tools button{font-size:10px;min-height:23px;padding:1px 4px}
+ .phone-run .deck-workspace .visual-card .sot-hand-face{height:100%;min-height:0;grid-template-rows:17px minmax(15px,auto) minmax(10px,1fr) 17px;gap:1px;padding:2px}
+ .phone-run .deck-workspace .sot-desc{display:none}
+ .phone-run .deck-workspace .sot-name{font-size:10px;line-height:1.05}
+ .phone-run .deck-workspace .sot-power{font-size:10px}
+ .phone-run .pool-side{padding-left:5px}
+ .phone-run .pool-side .beta-head{grid-template-columns:minmax(0,1fr) minmax(55px,.6fr) auto auto;gap:2px}
+ .phone-run .pool-side .beta-head h3{display:none}
+ .phone-run .pool-side .beta-head input,.phone-run .pool-side .beta-head select,.phone-run .pool-side .beta-head button{font-size:10px;min-height:25px;padding:2px}
+ .phone-run .deck-analysis-fold{max-height:none;overflow:visible}
+ .phone-run .deck-analysis-fold[open]{position:fixed;z-index:40;inset:5px 10px;overflow:auto;padding:10px;box-shadow:0 0 0 100vmax #000a}
+ .phone-run .deck-analysis-fold summary{font-size:10px;padding:3px 5px}
+ .phone-run .deck-analysis-fold:not([open]){flex:none}
+ .phone-run .reward-card-grid,#app.phone-codex .codex-grid{display:flex;min-height:0;flex:1 1 0;gap:5px;margin:0;align-items:stretch;justify-content:center;overflow:hidden}
+ .phone-run .reward-tile,#app.phone-codex .codex-grid>.card{flex:1 1 0;min-width:0;max-width:145px;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto;gap:2px;height:100%}
+ .phone-run .reward-tile>.sot-face,#app.phone-codex .codex-grid .sot-face{width:100%;height:100%;min-height:0;grid-template-rows:17px minmax(18px,auto) minmax(10px,1fr) 17px;gap:1px;padding:2px}
+ .phone-run .reward-tile>.sot-face .sot-desc,#app.phone-codex .codex-grid .sot-desc{display:none}
+ .phone-run .reward-tile .sot-name,#app.phone-codex .codex-grid .sot-name{font-size:11px;line-height:1.05}
+ .phone-run .reward-tile .sot-power,#app.phone-codex .codex-grid .sot-power{font-size:11px;line-height:1}
+ .phone-run .reward-tile .sot-cost,#app.phone-codex .codex-grid .sot-cost{width:16px;height:16px;flex-basis:16px;font-size:11px}
+ .phone-run .reward-tile .sot-type,#app.phone-codex .codex-grid .sot-type{font-size:9px}
+ .phone-run .reward-tile .concepts,#app.phone-codex .codex-grid .concepts{display:none}
+ #app.phone-codex .codex-grid>.card{display:block;padding:0}
+ #app.phone-codex .beta-head button,#app.phone-codex .beta-head input,#app.phone-codex .beta-head select{font-size:11px;padding:3px 7px;min-height:27px}
+ #app.phone-codex .beta-head input{flex:1;min-width:0}
+ /* Opening ceremony fits in the viewport, including the skipped five-card result. */
+ body>.pack-overlay{box-sizing:border-box;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);padding:6px;display:flex;gap:4px;overflow:hidden;justify-content:center}
+ .pack-overlay .pack-toolbar{flex:none;justify-content:space-between;width:100%;max-width:700px;gap:8px}
+ .pack-overlay .pack-toolbar h2{font-size:17px;margin:0}
+ .pack-overlay button{min-height:29px;font-size:12px;padding:4px 12px}
+ .pack-overlay .pack-stage{flex:1 1 0;min-height:0;height:100%;width:100%;max-width:none;overflow:visible}
+ .pack-overlay .pack-hint{margin:0;font-size:11px;line-height:1.2}
+ .pack-overlay .pack-wrapper.opening{height:min(100%,210px);width:140px;padding:5px}
+ .pack-overlay .pack-back{height:clamp(105px,51dvh,210px);width:clamp(75px,34dvh,145px);font-size:45px}
+ .pack-overlay .pack-extract{width:clamp(75px,34dvh,145px);height:clamp(105px,51dvh,210px)}
+ .pack-overlay .pack-extract .open-wrapper{height:70%;width:calc(100% + 10px);top:34%;left:-5px;padding:4px}
+ .pack-overlay .pack-reveal{width:clamp(85px,36dvh,155px);height:clamp(112px,54dvh,220px)}
+ .pack-overlay .pack-face{height:min(100%,245px);width:clamp(105px,38dvh,166px);min-height:0}
+ .pack-overlay .pack-face .sot-hand-face{height:100%;min-height:0;grid-template-rows:17px minmax(18px,auto) minmax(12px,1fr) 17px minmax(18px,25%);gap:1px;padding:3px}
+ .pack-overlay .pack-face .sot-name{font-size:11px;line-height:1.05}
+ .pack-overlay .pack-face .sot-desc{font-size:9px}
+ .pack-overlay .pack-face .sot-power{font-size:11px}
+ .pack-overlay .pack-face .sot-cost{width:16px;height:16px;flex-basis:16px;font-size:11px}
+ .pack-overlay .pack-results{width:100%;height:100%;min-height:0;display:flex;flex-wrap:nowrap;gap:5px;align-items:center;justify-content:center}
+ .pack-overlay .pack-results .pack-face{flex:1 1 0;min-width:0;max-width:150px;max-height:100%;height:100%}
+ /* Title, including development-only independent combat. */
+ #app .phone-menu{height:100%;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px;gap:0;overflow:hidden}
+ #app .phone-menu .menuhead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto;align-items:center;gap:5px;max-width:780px;width:100%;margin:0;text-align:center}
+ #app .phone-menu .menuhead .eyebrow,#app .phone-menu .menuhead h1,#app .phone-menu .menuhead>p{grid-column:1/-1;text-align:center;margin:0}
+ #app .phone-menu .menuhead h1{font-size:clamp(30px,9dvh,56px);line-height:.93}
+ #app .phone-menu .menuhead h1 br{display:none}
+ #app .phone-menu .menuhead>p{font-size:11px}
+ #app .phone-menu .menuhead>a,#app .phone-menu .menuhead>button,#app .phone-menu .menuhead>.audioSettings,#app .phone-menu .menuhead>.card-style-control{font-size:11px;min-height:28px;padding:4px;margin:0;display:flex;align-items:center;justify-content:center}
+ #app .phone-menu .community-links{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;font-size:10px;margin:0}
+ #app .phone-menu .community-links a{margin:0}
+ #app .phone-menu .setup:not(.phone-off){width:100%;height:100%;min-height:0;max-width:900px;padding:5px;overflow:hidden}
+ .phone-test-tabs{display:flex;flex-direction:column;min-height:0;gap:3px}
+ .phone-test-page{min-height:0}
+ .phone-test-page .enemySlots{display:flex;gap:3px;margin:3px 0}
+ .phone-test-page .enemySlots label{min-width:0;flex:1}
+ .phone-test-page .deckgrid{margin:3px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .phone-test-page .presetPanel,.phone-test-page .cardFilters{margin:2px 0;padding:4px;gap:3px}
+ .phone-test-page h2,.phone-test-page p{margin:3px 0;font-size:13px}
+ .phone-test-page select,.phone-test-page button{font-size:10px;padding:3px}
+ .phone-test-page .deckCell select{font-size:11px}
+}
+@media (orientation:landscape) and (max-height:580px) and (min-width:900px) and (max-width:1200px){
+ .phone-run .deck-workspace .visual-deck-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .phone-run .deck-workspace .pool-side .visual-pool{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (orientation:landscape) and (max-height:340px) and (max-width:1200px){
+ #battleMain{grid-template-rows:auto minmax(0,1fr) minmax(84px,34%) auto;gap:2px;padding:2px}
+ #battleMain .actor-vitals{grid-template-rows:11px 13px 13px 12px;padding:1px 2px;gap:1px}
+ #battleMain .actor-name{font-size:9px}
+ #battleMain .arena .status{max-height:12px;flex-wrap:nowrap}
+ #battleMain .combatant .forecast{max-height:34px}
+ #battleMain .hud{gap:2px;padding:2px}
+ #battleMain .hud .energy strong{font-size:15px}
+ #battleMain .hud button[data-action=end]{min-height:25px}
+ #battleMain .hud .end-forecast{font-size:9px;padding:1px}
+ #battleMain footer{min-height:25px}
+ #battleMain .cardSlot .inspectCard{min-height:21px}
+ #battleMain .cardSlot .sot-hand-face{grid-template-rows:14px minmax(13px,auto) minmax(8px,1fr) 13px}
+ #battleMain .cardSlot .sot-name{font-size:9px}
+ #battleMain .cardSlot .sot-power{font-size:10px}
+ .phone-run-view>.beta-panel,#app.phone-codex>.beta-panel{padding:4px;gap:3px}
+ .phone-run-view .pack-shelf .pack-wrapper{height:clamp(45px,23dvh,84px)}
+ .phone-run-view .beta-equip small{font-size:9px}
+ .phone-run-view .phone-passive-options .beta-equip{padding:3px}
+ #app .phone-menu .menuhead{gap:3px}
+ #app .phone-menu .menuhead>a,#app .phone-menu .menuhead>button{min-height:24px}
+}
+@media (orientation:landscape) and (max-height:580px) and (max-width:1200px){
+ #battleMain .hud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto minmax(0,1fr) auto;align-content:center;align-items:center;justify-items:stretch}
+ #battleMain .hud .energy,#battleMain .hud .pile-labels,#battleMain .hud .end-forecast,#battleMain .hud button[data-action=end]{grid-column:1/-1}
+ #battleMain .hud .uniqueState{font-size:9px;line-height:1.1;padding:1px 2px;justify-content:center;white-space:normal}
+ #battleMain .hud .exhaustCount{font-size:9px;padding:1px 2px;white-space:nowrap;text-align:center}
+ #battleMain .hud .end-forecast{align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+ #battleMain .phone-actor-status{font-size:8px;line-height:1.1;padding:2px 1px;min-width:0;white-space:normal;word-break:normal;min-height:15px;color:#e1c998;border-color:#70644e}
+ #battleMain .phone-actor-status span{color:#cfdfed}
+ #battleMain .forecast-heading{gap:1px;min-width:0}
+ #battleMain .forecast-detail{font-size:8px;line-height:1;min-height:0;padding:1px}
+ #battleMain .forecast-clock{gap:1px}
+ #battleMain .forecast-clock strong{font-size:11px}
+ .phone-info-dialog{max-width:min(650px,90vw);width:90vw;max-height:calc(var(--phone-h) - 16px);background:#20282d;color:#efe3d0;border:1px solid #b49c71;border-radius:7px;padding:9px;overflow:auto}
+ .phone-info-dialog::backdrop{background:#000b}
+ .phone-info-head{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #6b5d49;padding-bottom:5px;margin-bottom:7px;font-size:15px}
+ .phone-info-body{white-space:pre-wrap;font-size:14px;line-height:1.5}
+ .phone-info-body .status{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+ .phone-info-body .status span{padding:4px;border:1px solid #5e5748;border-radius:3px;font-size:13px}
+ .phone-info-body .actor-vitals{display:grid;gap:4px}
+ .phone-map .beta-column{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+ .phone-run-view .phone-passive-options .beta-equip small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .phone-run-view .phone-passive-options .beta-equip{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;gap:2px}
+ .phone-run-view .phone-passive-options .beta-equip>span{grid-column:1/-1}
+ .phone-run-view .phone-passive-options .beta-equip>button{min-height:25px;font-size:10px;padding:2px}
+ .phone-run-view .pack-shelf article p{margin:0}
+ .phone-run-view .pack-shelf .pack-wrapper{height:0;min-height:0;overflow:hidden;flex:1 1 0}
+ .phone-run-view .pack-shelf .pack-wrapper span{display:none}
+ .phone-run-view .pack-shelf .pack-wrapper b{font-size:11px}
+ .phone-shop-tab>h3{display:none}
+ .phone-run .reward-tile:has(>button:nth-child(2)):not(:has(>button:nth-child(3))){grid-template-columns:1fr}
+ .phone-run .reward-tile:not(:has(>button)){grid-template-rows:minmax(0,1fr)}
+}
+@media (orientation:landscape) and (max-height:340px) and (max-width:1200px){
+ #battleMain .hud .energy strong{font-size:15px}
+ #battleMain #tutorial{max-height:27px;line-height:1.1}
+ #battleMain #tutorial .guide-text{font-size:9px;line-height:1.1}
+ #battleMain .arena .combatant{grid-template-rows:auto minmax(12px,auto) minmax(12px,1fr) auto}
+ #battleMain .phone-actor-status{font-size:7.5px;padding:0 1px;min-height:12px}
+ #battleMain .combatant .forecast{max-height:33px}
+}
+@media (orientation:landscape) and (max-height:580px) and (max-width:1200px){
+ .phone-pack-detail .sot-hand-face{height:auto;min-height:0;grid-template-rows:28px auto 75px 26px auto;gap:3px;width:min(420px,100%);margin:auto}
+ .phone-pack-detail .sot-desc{display:block;min-height:0;max-height:none;overflow:visible;-webkit-line-clamp:unset;white-space:pre-wrap;font-size:13px}
+ .pack-overlay .pack-results .pack-face{cursor:pointer}
+}

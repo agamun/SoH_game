@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "description": "旧17体のデザイン素材を保持し、現行6ボスの専用素材を追加。素材IDとゲームIDは別管理。",
+  "version": 3,
+  "description": "既存イラストを保持し、0.4の実戦用敵全41体に専用の待機・攻撃イラストを割り当て。素材IDとゲームIDは別管理。",
   "enemies": [
     {
       "assetId": "mob_shadow",
@@ -448,6 +448,486 @@
       "kind": "boss",
       "gameEnemyId": "E106",
       "plannedGameEnemyId": "E106",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e009",
+      "name": "重装鎮圧兵",
+      "kind": "elite",
+      "gameEnemyId": "E009",
+      "plannedGameEnemyId": "E009",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e024",
+      "name": "路地裏の盗人",
+      "kind": "elite",
+      "gameEnemyId": "E024",
+      "plannedGameEnemyId": "E024",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e025",
+      "name": "孤影の剣士",
+      "kind": "elite",
+      "gameEnemyId": "E025",
+      "plannedGameEnemyId": "E025",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e026",
+      "name": "霊電機関の実験兵",
+      "kind": "elite",
+      "gameEnemyId": "E026",
+      "plannedGameEnemyId": "E026",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e027",
+      "name": "機関調律師",
+      "kind": "elite",
+      "gameEnemyId": "E027",
+      "plannedGameEnemyId": "E027",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e028",
+      "name": "血を啜るなり損ない",
+      "kind": "elite",
+      "gameEnemyId": "E028",
+      "plannedGameEnemyId": "E028",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e029",
+      "name": "燼火の処刑人",
+      "kind": "elite",
+      "gameEnemyId": "E029",
+      "plannedGameEnemyId": "E029",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e030",
+      "name": "戦術指揮官",
+      "kind": "elite",
+      "gameEnemyId": "E030",
+      "plannedGameEnemyId": "E030",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e031",
+      "name": "晶殻の異形",
+      "kind": "elite",
+      "gameEnemyId": "E031",
+      "plannedGameEnemyId": "E031",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e032",
+      "name": "終わらない奏者",
+      "kind": "elite",
+      "gameEnemyId": "E032",
+      "plannedGameEnemyId": "E032",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e033",
+      "name": "指揮官護衛",
+      "kind": "normal",
+      "gameEnemyId": "E033",
+      "plannedGameEnemyId": "E033",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e034",
+      "name": "組織構成員－芸術家",
+      "kind": "normal",
+      "gameEnemyId": "E034",
+      "plannedGameEnemyId": "E034",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e035",
+      "name": "組織構成員－調色師",
+      "kind": "normal",
+      "gameEnemyId": "E035",
+      "plannedGameEnemyId": "E035",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e036",
+      "name": "装填兵",
+      "kind": "normal",
+      "gameEnemyId": "E036",
+      "plannedGameEnemyId": "E036",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e037",
+      "name": "焼灼機関兵",
+      "kind": "normal",
+      "gameEnemyId": "E037",
+      "plannedGameEnemyId": "E037",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e038",
+      "name": "記録係",
+      "kind": "normal",
+      "gameEnemyId": "E038",
+      "plannedGameEnemyId": "E038",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e039",
+      "name": "索引の異形",
+      "kind": "normal",
+      "gameEnemyId": "E039",
+      "plannedGameEnemyId": "E039",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e109",
+      "name": "完成されざる傑作",
+      "kind": "boss",
+      "gameEnemyId": "E109",
+      "plannedGameEnemyId": "E109",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e110",
+      "name": "終戦を知らぬ者",
+      "kind": "boss",
+      "gameEnemyId": "E110",
+      "plannedGameEnemyId": "E110",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e111",
+      "name": "全知を望んだ者",
+      "kind": "boss",
+      "gameEnemyId": "E111",
+      "plannedGameEnemyId": "E111",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e112",
+      "name": "未完成の彫像",
+      "kind": "object",
+      "gameEnemyId": "E112",
+      "plannedGameEnemyId": "E112",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e113",
+      "name": "攻撃の記録",
+      "kind": "object",
+      "gameEnemyId": "E113",
+      "plannedGameEnemyId": "E113",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e114",
+      "name": "防御の記録",
+      "kind": "object",
+      "gameEnemyId": "E114",
+      "plannedGameEnemyId": "E114",
+      "available": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "poses": [
+        "idle",
+        "attack"
+      ]
+    },
+    {
+      "assetId": "enemy_e115",
+      "name": "思考の記録",
+      "kind": "object",
+      "gameEnemyId": "E115",
+      "plannedGameEnemyId": "E115",
       "available": true,
       "canvas": [
         512,

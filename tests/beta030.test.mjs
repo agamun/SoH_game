@@ -42,7 +42,7 @@ test('art switch is persisted, validated and does not alter card rules',()=>{
  const s=memory();assert.equal(cardStyle(s),'art');assert.equal(setCardStyle('pictogram',s),'pictogram');assert.equal(s.getItem(CARD_STYLE_KEY),'pictogram');assert.equal(cardStyle(s),'pictogram');assert.equal(cardStyle(memory()),'art');assert.equal(setCardStyle('bogus',s),'art');assert.equal(cardStyle(s),'art');
  assert.match(cardStyleControl(),/イラスト.*ピクトグラム/);
  const h=artworkMarkup(cardView(card('C001')));assert.match(h,/has-illustration/);assert.match(h,/--card-art:url\(\/assets\/cards\/C001.webp\)/);assert.match(h,/card-pictogram/);
- const missing=artworkMarkup(cardView(card('C125')));assert.doesNotMatch(missing,/has-illustration|--card-art/);assert.match(missing,/card-pictogram/);
+ const missing=artworkMarkup({...cardView(card('C125')),artId:'C999999'});assert.doesNotMatch(missing,/has-illustration|--card-art/);assert.match(missing,/card-pictogram/);
 });
 test('every enemy and player have original inline vector art for each pose',()=>{
  const ids=fs.readdirSync(new URL('../enemies/',import.meta.url)).filter(x=>/^E\d+$/.test(x));const seen=new Set();
